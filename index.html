@@ -13,6 +13,10 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <!-- Firebase Compat SDK for Auth & Cloud Sync -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
     body {
@@ -78,10 +82,16 @@
           </div>
         </div>
 
-        <button type="button" id="btn-open-new" class="inline-flex items-center gap-2 hero-gradient hover:opacity-95 text-white text-sm font-bold px-4 sm:px-5 py-2.5 rounded-2xl shadow-md shadow-indigo-500/25 transition-all active:scale-95 shrink-0">
-          <i data-lucide="plus" class="w-4 h-4"></i>
-          <span>İşlem Ekle</span>
-        </button>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="btn-header-auth" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl border border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-200 text-slate-700 text-xs sm:text-sm font-semibold transition-all shadow-sm" title="Bulut Senkronizasyonu">
+            <span id="header-auth-dot" class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
+            <span id="header-auth-label" class="max-w-[96px] sm:max-w-[140px] truncate">Bulut Giriş</span>
+          </button>
+          <button type="button" id="btn-open-new" class="inline-flex items-center gap-2 hero-gradient hover:opacity-95 text-white text-xs sm:text-sm font-bold px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-2xl shadow-md shadow-indigo-500/25 transition-all active:scale-95 shrink-0">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">İşlem Ekle</span>
+          </button>
+        </div>
       </div>
 
       <!-- Wide Spacious Navigation Bar -->
@@ -497,6 +507,33 @@
 
     <!-- TAB 5: SETTINGS & BACKUP -->
     <section id="view-settings" class="hidden space-y-6">
+      <!-- Cloud Sync Card -->
+      <div class="bg-white/95 rounded-2xl p-5 border border-indigo-200/70 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+            <i data-lucide="cloud" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Google Hesabı ile Bulut Senkronizasyonu</h2>
+            <p id="settings-sync-status" class="text-sm text-slate-500 mt-0.5">Giriş yapılmadı — verilerin yalnızca bu cihazda saklanıyor.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" id="btn-cloud-signin" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl hero-gradient hover:opacity-95 text-white text-sm font-bold shadow-sm transition-all">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            Google ile Giriş Yap
+          </button>
+          <button type="button" id="btn-cloud-sync-now" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-sm font-semibold transition-colors">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            Şimdi Eşitle
+          </button>
+          <button type="button" id="btn-cloud-signout" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-slate-700 text-sm font-semibold transition-colors">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            Çıkış Yap
+          </button>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Categories Management -->
         <div class="bg-white/95 rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
@@ -980,6 +1017,171 @@
       let categoryChartInstance = null;
       let confirmCallback = null;
 
+      // Firebase Config & Cloud Sync
+      const firebaseConfig = {
+        apiKey: "AIzaSyDkGdPxt7o8gSCxcQxm_-KpsRVDefQostU",
+        authDomain: "pararotam-39c34.firebaseapp.com",
+        projectId: "pararotam-39c34",
+        storageBucket: "pararotam-39c34.firebasestorage.app",
+        messagingSenderId: "945995825276",
+        appId: "1:945995825276:web:39667cd21a121c1e6289f9",
+        measurementId: "G-B54VGY8F2M"
+      };
+
+      const CLIENT_ID = 'cli_' + Math.random().toString(36).slice(2, 10);
+      let fbApp = null;
+      let fbAuth = null;
+      let fbDb = null;
+      let currentUser = null;
+      let unsubscribeCloud = null;
+      let cloudSyncTimer = null;
+      let cloudReady = false;
+
+      function getCloudDocRef(uid) {
+        return fbDb.collection('users').doc(uid).collection('pararotam').doc('data');
+      }
+
+      function updateCloudUI(syncText = '') {
+        const dot = document.getElementById('header-auth-dot');
+        const label = document.getElementById('header-auth-label');
+        const statusEl = document.getElementById('settings-sync-status');
+        const btnIn = document.getElementById('btn-cloud-signin');
+        const btnOut = document.getElementById('btn-cloud-signout');
+        const btnSync = document.getElementById('btn-cloud-sync-now');
+
+        if (currentUser) {
+          const shortName = currentUser.displayName || (currentUser.email || '').split('@')[0] || 'Senkron';
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+          if (label) label.textContent = shortName;
+          if (statusEl) statusEl.textContent = syncText || `Bağlı: ${currentUser.email} — tüm cihazlar otomatik senkronize.`;
+          if (btnIn) btnIn.classList.add('hidden');
+          if (btnOut) btnOut.classList.remove('hidden');
+          if (btnSync) btnSync.classList.remove('hidden');
+        } else {
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-slate-300 shrink-0';
+          if (label) label.textContent = 'Bulut Giriş';
+          if (statusEl) statusEl.textContent = syncText || 'Giriş yapılmadı — verilerin yalnızca bu cihazda saklanıyor.';
+          if (btnIn) btnIn.classList.remove('hidden');
+          if (btnOut) btnOut.classList.add('hidden');
+          if (btnSync) btnSync.classList.add('hidden');
+        }
+      }
+
+      function pushToCloud(force = false) {
+        if (!fbDb || !currentUser || !cloudReady) return;
+        const doPush = () => {
+          const payload = {
+            transactions: state.transactions,
+            payments: state.payments,
+            debts: state.debts,
+            categories: state.categories,
+            budgets: state.budgets,
+            isSample: state.isSample,
+            updatedAt: Date.now(),
+            clientId: CLIENT_ID
+          };
+          getCloudDocRef(currentUser.uid).set(payload, { merge: true }).then(() => {
+            updateCloudUI(`Bağlı: ${currentUser.email} — son eşitleme: ${new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}`);
+            if (force) showToast('Bulut ile senkronize edildi ☁️');
+          }).catch(() => {
+            if (force) showToast('Bulut eşitleme hatası. Güvenlik kurallarını kontrol et.', 'error');
+          });
+        };
+        if (force) {
+          if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+          doPush();
+        } else {
+          if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+          cloudSyncTimer = setTimeout(doPush, 500);
+        }
+      }
+
+      function attachCloudListener(user) {
+        if (unsubscribeCloud) { unsubscribeCloud(); unsubscribeCloud = null; }
+        cloudReady = false;
+        const docRef = getCloudDocRef(user.uid);
+        unsubscribeCloud = docRef.onSnapshot(snap => {
+          if (!snap.exists) {
+            cloudReady = true;
+            pushToCloud(true);
+            return;
+          }
+          const data = snap.data();
+          if (data && data.clientId === CLIENT_ID && cloudReady) return;
+          if (Array.isArray(data.transactions)) state.transactions = data.transactions;
+          if (Array.isArray(data.payments)) state.payments = data.payments;
+          if (Array.isArray(data.debts)) state.debts = data.debts;
+          if (data.categories && data.categories.income && data.categories.expense) state.categories = data.categories;
+          if (data.budgets) state.budgets = data.budgets;
+          state.isSample = Boolean(data.isSample);
+          cloudReady = true;
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+              transactions: state.transactions,
+              payments: state.payments,
+              debts: state.debts,
+              categories: state.categories,
+              budgets: state.budgets,
+              isSample: state.isSample
+            }));
+          } catch (e) {}
+          updateCloudUI(`Bağlı: ${user.email} — son güncelleme: ${new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}`);
+          renderAll();
+        }, err => {
+          cloudReady = false;
+          updateCloudUI('Bulut erişim izni bekleniyor (Firestore güvenlik kuralını ekleyin).');
+        });
+      }
+
+      function initFirebase() {
+        try {
+          if (typeof firebase === 'undefined') return;
+          fbApp = firebase.apps && firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+          fbAuth = firebase.auth();
+          fbDb = firebase.firestore();
+          fbAuth.onAuthStateChanged(user => {
+            currentUser = user;
+            updateCloudUI();
+            if (user) {
+              attachCloudListener(user);
+            } else {
+              cloudReady = false;
+              if (unsubscribeCloud) { unsubscribeCloud(); unsubscribeCloud = null; }
+            }
+          });
+        } catch (err) {
+          updateCloudUI('Bulut bağlantısı bu önizlemede kullanılamıyor — yerel mod aktif.');
+        }
+      }
+
+      function signInWithGoogle() {
+        if (!fbAuth) {
+          showToast('Bulut girişi için uygulamayı GitHub Pages linkinden açabilirsin.', 'info');
+          return;
+        }
+        try {
+          const provider = new firebase.auth.GoogleAuthProvider();
+          fbAuth.signInWithPopup(provider).then(() => {
+            showToast('Google hesabınla giriş yapıldı! ☁️');
+          }).catch(err => {
+            if (err && err.code === 'auth/unauthorized-domain') {
+              showToast('Bu alan adı Firebase Yetkili Alan Adları listesinde ekli değil.', 'error');
+            } else if (err && err.code !== 'auth/popup-closed-by-user') {
+              showToast('Giriş yapılamadı: ' + (err.message || ''), 'error');
+            }
+          });
+        } catch (e) {
+          showToast('Giriş penceresi açılamadı.', 'error');
+        }
+      }
+
+      function signOutCloud() {
+        if (!fbAuth) return;
+        fbAuth.signOut().then(() => {
+          showToast('Bulut oturumu kapatıldı.', 'info');
+        });
+      }
+
       // Safe localStorage helpers
       function saveState() {
         try {
@@ -995,6 +1197,7 @@
         } catch (err) {
           // Storage blocked or full
         }
+        pushToCloud(false);
       }
 
       function loadState() {
@@ -2340,6 +2543,18 @@ Türlere Göre Kalan Alacak:
           });
         });
 
+        document.getElementById('btn-header-auth').addEventListener('click', () => {
+          if (currentUser) {
+            state.activeTab = 'settings';
+            renderAll();
+          } else {
+            signInWithGoogle();
+          }
+        });
+        document.getElementById('btn-cloud-signin').addEventListener('click', signInWithGoogle);
+        document.getElementById('btn-cloud-signout').addEventListener('click', signOutCloud);
+        document.getElementById('btn-cloud-sync-now').addEventListener('click', () => pushToCloud(true));
+
         document.getElementById('btn-see-all').addEventListener('click', () => {
           state.activeTab = 'transactions';
           renderAll();
@@ -2784,6 +2999,7 @@ Türlere Göre Kalan Alacak:
       bindEvents();
       updateNotifButtonUI();
       renderAll();
+      initFirebase();
     })();
   </script>
 </body>
