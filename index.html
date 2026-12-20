@@ -869,6 +869,52 @@
     </div>
   </div>
 
+  <!-- Cloud Login Modal -->
+  <div id="cloud-auth-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm overflow-hidden flex flex-col max-h-[90dvh]">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <i data-lucide="cloud" class="w-4 h-4"></i>
+          </span>
+          <h3 class="text-base font-bold text-slate-900">Bulut Giriş</h3>
+        </div>
+        <button type="button" id="btn-close-auth-modal" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 overflow-y-auto">
+        <p class="text-xs text-slate-500 leading-relaxed">iPhone ana ekran uygulamasında kesintisiz çalışması için <strong>E-posta & Şifre</strong> ile giriş yapabilir, bilgisayarda ise <strong>Google</strong> ile devam edebilirsin.</p>
+
+        <form id="form-cloud-email" class="space-y-3">
+          <div>
+            <label for="auth-email" class="block text-xs font-semibold text-slate-600 mb-1">E-posta</label>
+            <input type="email" id="auth-email" required autocomplete="email" placeholder="ornek@gmail.com" class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <div>
+            <label for="auth-password" class="block text-xs font-semibold text-slate-600 mb-1">Şifre</label>
+            <input type="password" id="auth-password" required minlength="6" autocomplete="current-password" placeholder="En az 6 karakter" class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="submit" id="btn-auth-email-signin" class="py-2.5 rounded-xl hero-gradient text-white text-xs sm:text-sm font-bold shadow-sm hover:opacity-95">Giriş Yap</button>
+            <button type="button" id="btn-auth-email-signup" class="py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-bold">Kayıt Ol</button>
+          </div>
+        </form>
+
+        <div class="flex items-center gap-3 text-xs text-slate-400">
+          <div class="flex-1 h-px bg-slate-200"></div>
+          <span>veya</span>
+          <div class="flex-1 h-px bg-slate-200"></div>
+        </div>
+
+        <button type="button" id="btn-auth-google-modal" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-sm font-semibold shadow-sm transition-colors">
+          <i data-lucide="log-in" class="w-4 h-4 text-indigo-600"></i>
+          Google ile Giriş Yap
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Confirm Modal -->
   <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
     <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-5 space-y-4">
@@ -1216,6 +1262,7 @@
             return;
           }
           fbAuth.signInWithPopup(provider).then(() => {
+            closeCloudAuthModal();
             showToast('Google hesabınla giriş yapıldı! ☁️');
           }).catch(err => {
             if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
@@ -1229,6 +1276,64 @@
         } catch (e) {
           showToast('Giriş penceresi açılamadı.', 'error');
         }
+      }
+
+      function openCloudAuthModal() {
+        document.getElementById('cloud-auth-modal').classList.remove('hidden');
+        renderIcons();
+      }
+
+      function closeCloudAuthModal() {
+        document.getElementById('cloud-auth-modal').classList.add('hidden');
+      }
+
+      function signInWithEmail(e) {
+        if (e) e.preventDefault();
+        if (!fbAuth) {
+          showToast('Bulut bağlantısı hazır değil.', 'info');
+          return;
+        }
+        const email = document.getElementById('auth-email').value.trim();
+        const pass = document.getElementById('auth-password').value;
+        if (!email || !pass) {
+          showToast('Lütfen e-posta ve şifrenizi girin.', 'error');
+          return;
+        }
+        fbAuth.signInWithEmailAndPassword(email, pass).then(() => {
+          closeCloudAuthModal();
+          showToast('Bulut hesabına giriş yapıldı! ☁️');
+        }).catch(err => {
+          const msg = err && err.code === 'auth/invalid-credential'
+            ? 'E-posta veya şifre hatalı.'
+            : err && err.code === 'auth/operation-not-allowed'
+              ? 'Firebase’de E-posta/Şifre giriş yöntemini etkinleştirin.'
+              : 'Giriş yapılamadı: ' + (err && err.message ? err.message : '');
+          showToast(msg, 'error');
+        });
+      }
+
+      function signUpWithEmail() {
+        if (!fbAuth) {
+          showToast('Bulut bağlantısı hazır değil.', 'info');
+          return;
+        }
+        const email = document.getElementById('auth-email').value.trim();
+        const pass = document.getElementById('auth-password').value;
+        if (!email || pass.length < 6) {
+          showToast('Geçerli bir e-posta ve en az 6 karakterli şifre girin.', 'error');
+          return;
+        }
+        fbAuth.createUserWithEmailAndPassword(email, pass).then(() => {
+          closeCloudAuthModal();
+          showToast('Bulut hesabınız oluşturuldu ve bağlandı! 🎉');
+        }).catch(err => {
+          const msg = err && err.code === 'auth/email-already-in-use'
+            ? 'Bu e-posta zaten kayıtlı. Giriş Yap butonunu kullanın.'
+            : err && err.code === 'auth/operation-not-allowed'
+              ? 'Firebase’de E-posta/Şifre giriş yöntemini etkinleştirin.'
+              : 'Kayıt yapılamadı: ' + (err && err.message ? err.message : '');
+          showToast(msg, 'error');
+        });
       }
 
       function signOutCloud() {
@@ -2757,10 +2862,17 @@
             state.activeTab = 'settings';
             renderAll();
           } else {
-            signInWithGoogle();
+            openCloudAuthModal();
           }
         });
-        document.getElementById('btn-cloud-signin').addEventListener('click', signInWithGoogle);
+        document.getElementById('btn-cloud-signin').addEventListener('click', openCloudAuthModal);
+        document.getElementById('btn-close-auth-modal').addEventListener('click', closeCloudAuthModal);
+        document.getElementById('cloud-auth-modal').addEventListener('click', e => {
+          if (e.target.id === 'cloud-auth-modal') closeCloudAuthModal();
+        });
+        document.getElementById('form-cloud-email').addEventListener('submit', signInWithEmail);
+        document.getElementById('btn-auth-email-signup').addEventListener('click', signUpWithEmail);
+        document.getElementById('btn-auth-google-modal').addEventListener('click', signInWithGoogle);
         document.getElementById('btn-cloud-signout').addEventListener('click', signOutCloud);
         document.getElementById('btn-cloud-sync-now').addEventListener('click', () => pushToCloud(true));
 
