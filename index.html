@@ -64,9 +64,14 @@
     }
     .nav-scroll::-webkit-scrollbar { display: none; }
     .nav-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+    html, body { max-width: 100%; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+    /* Prevent iOS Safari auto-zoom on input focus */
+    @media (max-width: 640px) {
+      input, select, textarea { font-size: 16px !important; }
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col overflow-x-hidden">
   <!-- Header -->
   <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -108,7 +113,7 @@
           </button>
           <button type="button" data-tab="debts" class="nav-btn relative w-full py-2.5 sm:py-3 px-1.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 text-slate-600 hover:bg-white/70 hover:text-slate-900">
             <i data-lucide="hand-coins" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0"></i>
-            <span class="truncate">Borçlarım</span>
+            <span class="truncate">Borç-Alacak</span>
             <span id="nav-debts-badge" class="hidden absolute top-1 right-1 sm:static text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-indigo-600 text-white leading-none shadow-sm">0</span>
           </button>
           <button type="button" data-tab="transactions" class="nav-btn relative w-full py-2.5 sm:py-3 px-1.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 text-slate-600 hover:bg-white/70 hover:text-slate-900">
@@ -333,86 +338,113 @@
       </div>
     </section>
 
-    <!-- TAB: DEBTS (VERDİĞİM BORÇLAR) -->
-    <section id="view-debts" class="hidden space-y-6">
+    <!-- TAB: DEBTS (BORÇ-ALACAK) -->
+    <section id="view-debts" class="hidden space-y-5">
       <!-- KPI Summary -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="hero-gradient rounded-2xl p-5 text-white shadow-lg shadow-indigo-500/20 card-pop relative overflow-hidden">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="hero-gradient rounded-2xl p-4 sm:p-5 text-white shadow-lg shadow-indigo-500/20 card-pop relative overflow-hidden min-w-0">
           <div class="absolute -right-6 -top-6 w-20 h-20 rounded-full bg-white/15 pointer-events-none"></div>
-          <span class="text-xs font-semibold text-white/85 uppercase tracking-wide relative">Toplam Alacak (Aktif)</span>
-          <p id="debt-kpi-active" class="text-2xl font-extrabold tabular-nums mt-1 relative">₺0,00</p>
-          <p id="debt-kpi-active-count" class="text-xs text-white/85 mt-1 relative">0 bekleyen kayıt</p>
+          <span class="text-[11px] sm:text-xs font-semibold text-white/85 uppercase tracking-wide relative">Alacağım (Aktif)</span>
+          <p id="debt-kpi-active" class="text-lg sm:text-2xl font-extrabold tabular-nums mt-1 relative break-words">₺0,00</p>
+          <p id="debt-kpi-active-count" class="text-[11px] sm:text-xs text-white/85 mt-1 relative">0 bekleyen</p>
         </div>
-        <div class="bg-white/95 rounded-2xl p-5 border border-emerald-200/80 shadow-sm card-pop">
-          <span class="text-xs font-semibold text-emerald-700 uppercase tracking-wide">Tahsil Edilen</span>
-          <p id="debt-kpi-collected" class="text-2xl font-extrabold text-emerald-600 tabular-nums mt-1">₺0,00</p>
-          <p id="debt-kpi-collected-count" class="text-xs text-slate-500 mt-1">0 geri ödendi</p>
+        <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border border-rose-200/80 shadow-sm card-pop min-w-0">
+          <span class="text-[11px] sm:text-xs font-semibold text-rose-600 uppercase tracking-wide">Vereceğim (Borcum)</span>
+          <p id="debt-kpi-owed" class="text-lg sm:text-2xl font-extrabold text-rose-600 tabular-nums mt-1 break-words">₺0,00</p>
+          <p id="debt-kpi-owed-count" class="text-[11px] sm:text-xs text-slate-500 mt-1">0 bekleyen</p>
         </div>
-        <div class="bg-white/95 rounded-2xl p-5 border border-slate-200/80 shadow-sm card-pop">
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Genel Toplam</span>
-          <p id="debt-kpi-total" class="text-2xl font-extrabold text-slate-900 tabular-nums mt-1">₺0,00</p>
-          <p id="debt-kpi-total-count" class="text-xs text-slate-500 mt-1">Tüm verilen borçlar</p>
+        <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border border-emerald-200/80 shadow-sm card-pop min-w-0">
+          <span class="text-[11px] sm:text-xs font-semibold text-emerald-700 uppercase tracking-wide">Kapanan / Ödenen</span>
+          <p id="debt-kpi-collected" class="text-lg sm:text-2xl font-extrabold text-emerald-600 tabular-nums mt-1 break-words">₺0,00</p>
+          <p id="debt-kpi-collected-count" class="text-[11px] sm:text-xs text-slate-500 mt-1">0 tamamlandı</p>
         </div>
-        <div class="bg-white/95 rounded-2xl p-5 border border-indigo-200/70 shadow-sm card-pop">
-          <span class="text-xs font-semibold text-indigo-700 uppercase tracking-wide">Farklı Kişi / Kalem</span>
-          <p id="debt-kpi-people" class="text-2xl font-extrabold text-indigo-700 tabular-nums mt-1">0</p>
-          <p class="text-xs text-slate-500 mt-1">Aktif takip edilen</p>
+        <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border border-indigo-200/70 shadow-sm card-pop min-w-0">
+          <span class="text-[11px] sm:text-xs font-semibold text-indigo-700 uppercase tracking-wide">Net Durum</span>
+          <p id="debt-kpi-net" class="text-lg sm:text-2xl font-extrabold text-slate-900 tabular-nums mt-1 break-words">₺0,00</p>
+          <p id="debt-kpi-people" class="text-[11px] sm:text-xs text-slate-500 mt-1">0 kişi grubu</p>
         </div>
       </div>
 
-      <!-- Toolbar: Search, Filters, Total & Export -->
-      <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-lg font-bold text-slate-900">Verdiğim Borçlar & Alacak Takibi</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Nakit, kart, kredi veya fatura olarak verdiğin borçları tek yerden takip et.</p>
+      <!-- Person Drill-down Header (visible only inside a person group) -->
+      <div id="debt-person-header" class="hidden bg-white/95 rounded-2xl p-4 sm:p-5 border border-indigo-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" id="btn-debt-back" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-sm font-semibold transition-colors shrink-0">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            Geri
+          </button>
+          <div class="min-w-0">
+            <h2 id="debt-person-title" class="text-base sm:text-lg font-extrabold text-slate-900 truncate">Kişi Adı</h2>
+            <p id="debt-person-sub" class="text-xs text-slate-500 truncate">Bu kişiye ait borç ve alacak kayıtları</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="btn-debt-summary" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition-colors">
+        </div>
+        <button type="button" id="btn-debt-add-for-person" class="inline-flex items-center justify-center gap-1.5 hero-gradient hover:opacity-95 text-white text-sm font-bold px-4 py-2 rounded-xl shadow-sm shrink-0">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          Bu Kişiye Ekle
+        </button>
+      </div>
+
+      <!-- Toolbar: Search, View Mode, Filters, Total & Export -->
+      <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <h2 class="text-lg font-bold text-slate-900">Borç-Alacak Takibi</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Kişi bazlı gruplandırarak verdiğin ve aldığın borçları düzenli takip et.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200/70">
+              <button type="button" data-debt-view="grouped" class="debt-view-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-indigo-700 shadow-sm">Gruplu</button>
+              <button type="button" data-debt-view="list" class="debt-view-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600">Liste</button>
+            </div>
+            <button type="button" id="btn-debt-summary" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition-colors">
               <i data-lucide="calculator" class="w-4 h-4"></i>
-              Toplam Özeti
+              Özet
             </button>
-            <button type="button" id="btn-debt-export-csv" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 text-slate-700 transition-colors">
+            <button type="button" id="btn-debt-export-csv" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 text-slate-700 transition-colors">
               <i data-lucide="download" class="w-4 h-4"></i>
-              CSV İndir
+              CSV
             </button>
-            <button type="button" id="btn-open-new-debt" class="inline-flex items-center gap-1.5 hero-gradient hover:opacity-95 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-md shadow-indigo-500/20 transition-all active:scale-95">
+            <button type="button" id="btn-open-new-debt" class="inline-flex items-center gap-1.5 hero-gradient hover:opacity-95 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow-md shadow-indigo-500/20 transition-all active:scale-95">
               <i data-lucide="plus" class="w-4 h-4"></i>
-              Borç Ekle
+              Kayıt Ekle
             </button>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="relative">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+          <div class="relative min-w-0">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input type="text" id="debt-filter-search" placeholder="Kişi adı veya açıklama ara..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+            <input type="text" id="debt-filter-search" placeholder="Kişi, banka veya not ara..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
           </div>
+          <select id="debt-filter-direction" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+            <option value="all">Tüm Hareketler</option>
+            <option value="lent">Verdiğim Borç (Alacağım)</option>
+            <option value="borrowed">Aldığım Borç (Vereceğim)</option>
+          </select>
           <select id="debt-filter-type" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
-            <option value="all">Tüm Borç Türleri</option>
+            <option value="all">Tüm Türler</option>
           </select>
           <select id="debt-filter-status" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
             <option value="all">Tüm Durumlar</option>
-            <option value="pending">Sadece Bekleyenler</option>
+            <option value="pending">Bekleyenler</option>
             <option value="partial">Kısmi Ödenenler</option>
-            <option value="collected">Tahsil Edilenler</option>
+            <option value="collected">Tamamlananlar</option>
           </select>
         </div>
 
         <!-- Live Filtered Total Strip -->
-        <div class="flex flex-wrap items-center gap-4 pt-2 text-xs sm:text-sm border-t border-slate-100">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 text-xs sm:text-sm border-t border-slate-100">
           <span class="text-slate-500">Gösterilen: <strong id="debt-filter-count" class="text-slate-800">0</strong> kayıt</span>
           <span class="text-indigo-700 font-semibold">Kalan Alacak: <strong id="debt-filter-remaining" class="tabular-nums">₺0,00</strong></span>
-          <span class="text-emerald-600 font-medium">Tahsil Edilen: <strong id="debt-filter-collected" class="tabular-nums">₺0,00</strong></span>
-          <span class="text-slate-700 font-medium">Toplam Tutar: <strong id="debt-filter-total" class="tabular-nums">₺0,00</strong></span>
+          <span class="text-rose-600 font-semibold">Kalan Borcum: <strong id="debt-filter-owed" class="tabular-nums">₺0,00</strong></span>
+          <span class="text-emerald-600 font-medium">Kapanan: <strong id="debt-filter-collected" class="tabular-nums">₺0,00</strong></span>
         </div>
       </div>
 
-      <!-- Debts Cards Grid -->
+      <!-- Debts Grid (Grouped or List) -->
       <div id="debts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       <div id="debts-empty" class="hidden bg-white/90 rounded-2xl border border-dashed border-slate-300 py-14 text-center text-slate-400">
         <i data-lucide="hand-coins" class="w-10 h-10 mx-auto mb-2 opacity-60"></i>
-        <p class="text-sm font-medium">Bu kriterlere uygun verilen borç kaydı bulunamadı.</p>
+        <p class="text-sm font-medium">Bu kriterlere uygun borç-alacak kaydı bulunamadı.</p>
       </div>
     </section>
 
@@ -731,25 +763,32 @@
   </div>
 
   <!-- Debt Modal -->
-  <div id="debt-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-        <h3 id="debt-modal-title" class="text-base font-bold text-slate-900">Verilen Borç Ekle</h3>
+  <div id="debt-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden flex flex-col max-h-[90dvh]">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+        <h3 id="debt-modal-title" class="text-base font-bold text-slate-900">Borç-Alacak Kaydı Ekle</h3>
         <button type="button" id="btn-close-debt-modal" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <form id="form-debt" class="p-5 space-y-3.5 max-h-[82vh] overflow-y-auto">
+      <form id="form-debt" class="p-5 space-y-3.5 overflow-y-auto flex-1">
         <input type="hidden" id="debt-id" />
 
+        <!-- Direction Toggle -->
+        <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-2xl">
+          <button type="button" data-debt-dir="lent" class="debt-dir-btn py-2 px-2 text-xs sm:text-sm font-bold rounded-xl transition-colors bg-white text-indigo-700 shadow-sm">Verdiğim Borç</button>
+          <button type="button" data-debt-dir="borrowed" class="debt-dir-btn py-2 px-2 text-xs sm:text-sm font-bold rounded-xl transition-colors text-slate-600">Aldığım Borç</button>
+        </div>
+
         <div>
-          <label for="debt-person" class="block text-xs font-semibold text-slate-600 mb-1">Kime Verildi? (Kişi / Ad Soyad)</label>
-          <input type="text" id="debt-person" required placeholder="Örn: Ahmet Yılmaz" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          <label for="debt-person" class="block text-xs font-semibold text-slate-600 mb-1">Kişi / Grup Adı</label>
+          <input type="text" id="debt-person" list="debt-people-datalist" required placeholder="Örn: Ahmet Yılmaz" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          <datalist id="debt-people-datalist"></datalist>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="debt-type" class="block text-xs font-semibold text-slate-600 mb-1">Verilen Borç Türü</label>
+            <label for="debt-type" class="block text-xs font-semibold text-slate-600 mb-1">İşlem Türü</label>
             <select id="debt-type" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"></select>
           </div>
           <div>
@@ -758,13 +797,20 @@
           </div>
         </div>
 
+        <div id="debt-bank-wrap">
+          <label for="debt-bank" class="block text-xs font-semibold text-slate-600 mb-1">Banka / Kurum <span class="text-slate-400 font-normal">(opsiyonel)</span></label>
+          <select id="debt-bank" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+            <option value="">Banka seçilmedi</option>
+          </select>
+        </div>
+
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="debt-date" class="block text-xs font-semibold text-slate-600 mb-1">Verilen Tarih</label>
+            <label for="debt-date" class="block text-xs font-semibold text-slate-600 mb-1">Tarih</label>
             <input type="date" id="debt-date" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
           </div>
           <div>
-            <label for="debt-due" class="block text-xs font-semibold text-slate-600 mb-1">Söz / Vade Tarihi (Ops.)</label>
+            <label for="debt-due" class="block text-xs font-semibold text-slate-600 mb-1">Vade / Söz Tarihi</label>
             <input type="date" id="debt-due" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
           </div>
         </div>
@@ -775,18 +821,18 @@
             <select id="debt-status" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
               <option value="pending">Bekliyor</option>
               <option value="partial">Kısmi Ödendi</option>
-              <option value="collected">Tahsil Edildi</option>
+              <option value="collected">Tamamlandı</option>
             </select>
           </div>
           <div>
-            <label for="debt-paid-amount" class="block text-xs font-semibold text-slate-600 mb-1">Geri Ödenen (₺)</label>
+            <label for="debt-paid-amount" class="block text-xs font-semibold text-slate-600 mb-1">Ödenen Tutar (₺)</label>
             <input type="number" id="debt-paid-amount" step="0.01" min="0" value="0" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 tabular-nums" />
           </div>
         </div>
 
         <div>
           <label for="debt-note" class="block text-xs font-semibold text-slate-600 mb-1">Açıklama / Not</label>
-          <textarea id="debt-note" rows="3" placeholder="Örn: Kredi kartı ekstre desteği, hafta sonu elden verildi..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 resize-none"></textarea>
+          <textarea id="debt-note" rows="3" placeholder="Örn: Havale ile gönderildi, kredi kartı ekstre desteği..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 resize-none"></textarea>
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-2">
@@ -801,7 +847,7 @@
   <div id="debt-summary-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
     <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900">Borç Toplam Özeti</h3>
+        <h3 class="text-base font-bold text-slate-900">Borç-Alacak Toplam Özeti</h3>
         <button type="button" id="btn-close-debt-summary" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
@@ -909,6 +955,14 @@
         { id: 'diger_odeme', label: 'Diğer Ödeme', emoji: '📌', color: 'bg-slate-100 text-slate-700', category: 'Diğer' }
       ];
 
+      const BANK_LIST = [
+        'Garanti BBVA', 'Yapı Kredi', 'İş Bankası', 'Ziraat Bankası',
+        'Akbank', 'VakıfBank', 'Halkbank', 'QNB', 'DenizBank',
+        'TEB', 'ING', 'Enpara', 'Kuveyt Türk', 'Papara', 'Diğer Banka'
+      ];
+
+      const BANK_TYPES = ['havale_eft', 'kredi_karti', 'kredi_odemesi'];
+
       const DEBT_TYPES = [
         { id: 'nakit', label: 'Nakit', emoji: '💵', color: 'bg-emerald-100 text-emerald-700' },
         { id: 'kredi_karti', label: 'Kredi Kartı', emoji: '💳', color: 'bg-pink-100 text-pink-700' },
@@ -925,30 +979,13 @@
 
       function getSampleDebts() {
         return [
-          { id: 'd1', person: 'Ahmet Yılmaz', type: 'nakit', amount: 5000, paidAmount: 0, date: '2026-12-10', dueDate: '2026-12-30', status: 'pending', note: 'Elden acil nakit desteği verildi.' },
-          { id: 'd2', person: 'Mehmet Demir', type: 'kredi_karti', amount: 3400, paidAmount: 1000, date: '2026-12-04', dueDate: '2027-01-05', status: 'partial', note: 'Telefon aksesuarı karttan çekildi, 1.000 TL geri alındı.' },
-          { id: 'd3', person: 'Zeynep Kaya', type: 'fatura_odemesi', amount: 1250, paidAmount: 0, date: '2026-12-15', dueDate: '', status: 'pending', note: 'Elektrik ve internet faturası ödendi.' },
-          { id: 'd4', person: 'Can Özkan', type: 'kredi_odemesi', amount: 4500, paidAmount: 4500, date: '2026-11-20', dueDate: '2026-12-01', status: 'collected', note: 'Kasım ayı kredi taksiti desteği — tamamı alındı.' }
+          { id: 'd1', direction: 'lent', person: 'Ahmet Yılmaz', type: 'nakit', bank: '', amount: 5000, paidAmount: 0, date: '2026-12-10', dueDate: '2026-12-30', status: 'pending', note: 'Elden acil nakit desteği verildi.' },
+          { id: 'd2', direction: 'borrowed', person: 'Ahmet Yılmaz', type: 'havale_eft', bank: 'Garanti BBVA', amount: 1500, paidAmount: 0, date: '2026-12-18', dueDate: '', status: 'pending', note: 'Yemek ve ortak gider payı.' },
+          { id: 'd3', direction: 'lent', person: 'Mehmet Demir', type: 'kredi_karti', bank: 'Yapı Kredi', amount: 3400, paidAmount: 1000, date: '2026-12-04', dueDate: '2027-01-05', status: 'partial', note: 'Telefon aksesuarı karttan çekildi, 1.000 TL geri alındı.' },
+          { id: 'd4', direction: 'lent', person: 'Zeynep Kaya', type: 'fatura_odemesi', bank: 'Ziraat Bankası', amount: 1250, paidAmount: 0, date: '2026-12-15', dueDate: '', status: 'pending', note: 'Elektrik ve internet faturası ödendi.' },
+          { id: 'd5', direction: 'lent', person: 'Can Özkan', type: 'kredi_odemesi', bank: 'İş Bankası', amount: 4500, paidAmount: 4500, date: '2026-11-20', dueDate: '2026-12-01', status: 'collected', note: 'Kasım ayı kredi taksiti desteği — tamamı alındı.' }
         ];
       }
-
-      const DEFAULT_CATEGORIES = {
-        income: ['Maaş', 'Freelance', 'Yatırım', 'Kira Geliri', 'Diğer Gelir'],
-        expense: ['Kira', 'Market', 'Faturalar', 'Ulaşım', 'Yeme-İçme', 'Sağlık', 'Eğlence', 'Alışveriş', 'Taksit / Kredi', 'Diğer']
-      };
-
-      const DEFAULT_BUDGETS = {
-        'Kira': 18000,
-        'Market': 8500,
-        'Faturalar': 3000,
-        'Ulaşım': 2000,
-        'Yeme-İçme': 4000,
-        'Sağlık': 1500,
-        'Eğlence': 2500,
-        'Alışveriş': 3500,
-        'Taksit / Kredi': 10000,
-        'Diğer': 1500
-      };
 
       function getSampleTransactions() {
         return [
@@ -1010,7 +1047,10 @@
         isSample: false,
         modalTxType: 'expense',
         payFilterStatus: 'all',
-        payFilterType: 'all'
+        payFilterType: 'all',
+        debtViewMode: 'grouped',
+        selectedDebtPerson: null,
+        modalDebtDir: 'lent'
       };
 
       let trendChartInstance = null;
@@ -1807,16 +1847,20 @@
         }
       }
 
-      // DEBTS TAB (VERDİĞİM BORÇLAR)
+      // DEBTS TAB (BORÇ-ALACAK)
       function getDebtTypeMeta(typeId) {
         return DEBT_TYPES.find(t => t.id === typeId) || DEBT_TYPES[DEBT_TYPES.length - 1];
+      }
+
+      function getDebtDirection(d) {
+        return d && d.direction === 'borrowed' ? 'borrowed' : 'lent';
       }
 
       function populateDebtTypeSelects() {
         const filterEl = document.getElementById('debt-filter-type');
         if (filterEl) {
           const cur = filterEl.value;
-          filterEl.innerHTML = '<option value="all">Tüm Borç Türleri</option>' +
+          filterEl.innerHTML = '<option value="all">Tüm Türler</option>' +
             DEBT_TYPES.map(t => `<option value="${t.id}">${t.emoji} ${t.label}</option>`).join('');
           if ([...filterEl.options].some(o => o.value === cur)) filterEl.value = cur;
         }
@@ -1826,20 +1870,62 @@
           modalEl.innerHTML = DEBT_TYPES.map(t => `<option value="${t.id}">${t.emoji} ${t.label}</option>`).join('');
           if ([...modalEl.options].some(o => o.value === curM)) modalEl.value = curM;
         }
+        const bankEl = document.getElementById('debt-bank');
+        if (bankEl) {
+          const curB = bankEl.value;
+          bankEl.innerHTML = '<option value="">Banka seçilmedi</option>' +
+            BANK_LIST.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+          if ([...bankEl.options].some(o => o.value === curB)) bankEl.value = curB;
+        }
+        const datalist = document.getElementById('debt-people-datalist');
+        if (datalist) {
+          const people = [...new Set(state.debts.map(d => (d.person || '').trim()).filter(Boolean))];
+          datalist.innerHTML = people.map(p => `<option value="${escapeHtml(p)}"></option>`).join('');
+        }
+      }
+
+      function updateDebtBankVisibility() {
+        const type = document.getElementById('debt-type').value;
+        const wrap = document.getElementById('debt-bank-wrap');
+        const label = wrap.querySelector('label');
+        if (BANK_TYPES.includes(type)) {
+          label.innerHTML = 'Banka / Kurum <span class="text-indigo-600 font-semibold">(önerilen)</span>';
+          wrap.classList.add('ring-1', 'ring-indigo-100', 'bg-indigo-50/40', 'p-2.5', 'rounded-2xl');
+        } else {
+          label.innerHTML = 'Banka / Kurum <span class="text-slate-400 font-normal">(opsiyonel)</span>';
+          wrap.classList.remove('ring-1', 'ring-indigo-100', 'bg-indigo-50/40', 'p-2.5', 'rounded-2xl');
+        }
+      }
+
+      function updateDebtDirUI(dir) {
+        state.modalDebtDir = dir === 'borrowed' ? 'borrowed' : 'lent';
+        document.querySelectorAll('.debt-dir-btn').forEach(btn => {
+          const active = btn.dataset.debtDir === state.modalDebtDir;
+          btn.className = active
+            ? `debt-dir-btn py-2 px-2 text-xs sm:text-sm font-bold rounded-xl transition-colors bg-white shadow-sm ${state.modalDebtDir === 'borrowed' ? 'text-rose-600' : 'text-indigo-700'}`
+            : 'debt-dir-btn py-2 px-2 text-xs sm:text-sm font-bold rounded-xl transition-colors text-slate-600';
+        });
       }
 
       function getFilteredDebts() {
         const q = (document.getElementById('debt-filter-search').value || '').trim().toLowerCase();
+        const fDir = document.getElementById('debt-filter-direction').value;
         const fType = document.getElementById('debt-filter-type').value;
         const fStatus = document.getElementById('debt-filter-status').value;
 
         let list = [...state.debts];
+        if (state.selectedDebtPerson) {
+          const target = state.selectedDebtPerson.trim().toLowerCase();
+          list = list.filter(d => (d.person || '').trim().toLowerCase() === target);
+        }
+        if (fDir !== 'all') list = list.filter(d => getDebtDirection(d) === fDir);
         if (fType !== 'all') list = list.filter(d => d.type === fType);
         if (fStatus !== 'all') list = list.filter(d => d.status === fStatus);
         if (q) {
           list = list.filter(d =>
             (d.person || '').toLowerCase().includes(q) ||
             (d.note || '').toLowerCase().includes(q) ||
+            (d.bank || '').toLowerCase().includes(q) ||
             getDebtTypeMeta(d.type).label.toLowerCase().includes(q)
           );
         }
@@ -1854,34 +1940,69 @@
         populateDebtTypeSelects();
 
         // Overall KPIs
-        const totalAll = state.debts.reduce((s, d) => s + Number(d.amount || 0), 0);
-        const collectedAll = state.debts.reduce((s, d) => {
-          if (d.status === 'collected') return s + Number(d.amount || 0);
-          return s + Math.min(Number(d.paidAmount || 0), Number(d.amount || 0));
-        }, 0);
-        const remainingAll = Math.max(0, totalAll - collectedAll);
-        const activeList = state.debts.filter(d => d.status !== 'collected');
-        const collectedCount = state.debts.filter(d => d.status === 'collected').length;
-        const uniquePeople = new Set(activeList.map(d => (d.person || '').trim().toLowerCase()).filter(Boolean)).size;
+        let lentRem = 0, lentCnt = 0, owedRem = 0, owedCnt = 0, closedSum = 0, closedCnt = 0;
+        const peopleSet = new Set();
 
-        document.getElementById('debt-kpi-active').textContent = formatCurrency(remainingAll);
-        document.getElementById('debt-kpi-active-count').textContent = `${activeList.length} bekleyen kayıt`;
-        document.getElementById('debt-kpi-collected').textContent = formatCurrency(collectedAll);
-        document.getElementById('debt-kpi-collected-count').textContent = `${collectedCount} tamamlandı`;
-        document.getElementById('debt-kpi-total').textContent = formatCurrency(totalAll);
-        document.getElementById('debt-kpi-total-count').textContent = `Toplam ${state.debts.length} kayıt`;
-        document.getElementById('debt-kpi-people').textContent = uniquePeople;
+        state.debts.forEach(d => {
+          const amt = Number(d.amount || 0);
+          const paid = d.status === 'collected' ? amt : Math.min(Number(d.paidAmount || 0), amt);
+          const rem = Math.max(0, amt - paid);
+          const dir = getDebtDirection(d);
+          if ((d.person || '').trim()) peopleSet.add(d.person.trim().toLowerCase());
+          closedSum += paid;
+          if (d.status === 'collected') closedCnt++;
+          if (rem > 0) {
+            if (dir === 'borrowed') { owedRem += rem; owedCnt++; }
+            else { lentRem += rem; lentCnt++; }
+          }
+        });
 
-        // Filtered list & live strip
+        const netAll = lentRem - owedRem;
+        document.getElementById('debt-kpi-active').textContent = formatCurrency(lentRem);
+        document.getElementById('debt-kpi-active-count').textContent = `${lentCnt} bekleyen alacak`;
+        document.getElementById('debt-kpi-owed').textContent = formatCurrency(owedRem);
+        document.getElementById('debt-kpi-owed-count').textContent = `${owedCnt} bekleyen borcum`;
+        document.getElementById('debt-kpi-collected').textContent = formatCurrency(closedSum);
+        document.getElementById('debt-kpi-collected-count').textContent = `${closedCnt} tamamlandı`;
+        const netEl = document.getElementById('debt-kpi-net');
+        netEl.textContent = `${netAll >= 0 ? '+' : ''}${formatCurrency(netAll)}`;
+        netEl.className = `text-lg sm:text-2xl font-extrabold tabular-nums mt-1 break-words ${netAll >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+        document.getElementById('debt-kpi-people').textContent = `${peopleSet.size} kişi grubu`;
+
+        // View toggle buttons
+        document.querySelectorAll('.debt-view-btn').forEach(btn => {
+          const active = btn.dataset.debtView === state.debtViewMode;
+          btn.className = active
+            ? 'debt-view-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-indigo-700 shadow-sm'
+            : 'debt-view-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900';
+        });
+
+        // Person drill-down header
+        const pHeader = document.getElementById('debt-person-header');
+        if (state.selectedDebtPerson) {
+          pHeader.classList.remove('hidden');
+          document.getElementById('debt-person-title').textContent = state.selectedDebtPerson;
+          document.getElementById('debt-person-sub').textContent = 'Bu kişiye ait tüm borç ve alacak kayıtları';
+        } else {
+          pHeader.classList.add('hidden');
+        }
+
+        // Filtered list & strip
         const list = getFilteredDebts();
-        const fTotal = list.reduce((s, d) => s + Number(d.amount || 0), 0);
-        const fCollected = list.reduce((s, d) => s + (d.status === 'collected' ? Number(d.amount || 0) : Math.min(Number(d.paidAmount || 0), Number(d.amount || 0))), 0);
-        const fRemaining = Math.max(0, fTotal - fCollected);
+        let fLentRem = 0, fOwedRem = 0, fClosed = 0;
+        list.forEach(d => {
+          const amt = Number(d.amount || 0);
+          const paid = d.status === 'collected' ? amt : Math.min(Number(d.paidAmount || 0), amt);
+          const rem = Math.max(0, amt - paid);
+          fClosed += paid;
+          if (getDebtDirection(d) === 'borrowed') fOwedRem += rem;
+          else fLentRem += rem;
+        });
 
         document.getElementById('debt-filter-count').textContent = list.length;
-        document.getElementById('debt-filter-remaining').textContent = formatCurrency(fRemaining);
-        document.getElementById('debt-filter-collected').textContent = formatCurrency(fCollected);
-        document.getElementById('debt-filter-total').textContent = formatCurrency(fTotal);
+        document.getElementById('debt-filter-remaining').textContent = formatCurrency(fLentRem);
+        document.getElementById('debt-filter-owed').textContent = formatCurrency(fOwedRem);
+        document.getElementById('debt-filter-collected').textContent = formatCurrency(fClosed);
 
         const grid = document.getElementById('debts-grid');
         const emptyEl = document.getElementById('debts-empty');
@@ -1892,8 +2013,81 @@
         }
         emptyEl.classList.add('hidden');
 
+        // GROUPED VIEW (when no specific person is opened)
+        if (state.debtViewMode === 'grouped' && !state.selectedDebtPerson) {
+          const groups = {};
+          list.forEach(d => {
+            const key = (d.person || 'İsimsiz').trim();
+            if (!groups[key]) {
+              groups[key] = { person: key, count: 0, activeCount: 0, lentRem: 0, owedRem: 0, closed: 0, lastDate: '', banks: new Set() };
+            }
+            const g = groups[key];
+            const amt = Number(d.amount || 0);
+            const paid = d.status === 'collected' ? amt : Math.min(Number(d.paidAmount || 0), amt);
+            const rem = Math.max(0, amt - paid);
+            g.count++;
+            g.closed += paid;
+            if (rem > 0) {
+              g.activeCount++;
+              if (getDebtDirection(d) === 'borrowed') g.owedRem += rem;
+              else g.lentRem += rem;
+            }
+            if ((d.date || '') > g.lastDate) g.lastDate = d.date || '';
+            if (d.bank) g.banks.add(d.bank);
+          });
+
+          const sortedGroups = Object.values(groups).sort((a, b) => Math.abs(b.lentRem - b.owedRem) - Math.abs(a.lentRem - a.owedRem));
+          grid.innerHTML = sortedGroups.map(g => {
+            const net = g.lentRem - g.owedRem;
+            const bankTags = [...g.banks].slice(0, 2).map(b => `<span class="text-[10px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">${escapeHtml(b)}</span>`).join('');
+            const statusCls = net > 0
+              ? 'border-indigo-200/80 bg-white'
+              : net < 0
+                ? 'border-rose-200/80 bg-white'
+                : 'border-emerald-200/80 bg-emerald-50/30';
+
+            return `
+              <button type="button" data-action="open-person" data-person="${escapeHtml(g.person)}" class="text-left rounded-2xl p-5 border shadow-sm card-pop flex flex-col justify-between gap-4 w-full transition-all hover:border-indigo-400 ${statusCls}">
+                <div class="flex items-start justify-between gap-2 w-full">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-2xl hero-gradient text-white font-extrabold text-base flex items-center justify-center shrink-0 shadow-sm">
+                      ${escapeHtml(g.person.charAt(0).toUpperCase())}
+                    </div>
+                    <div class="min-w-0">
+                      <h3 class="text-sm sm:text-base font-bold text-slate-900 truncate">${escapeHtml(g.person)}</h3>
+                      <p class="text-xs text-slate-500">${g.count} kayıt · ${g.activeCount} açık${g.lastDate ? ' · ' + formatDateTR(g.lastDate) : ''}</p>
+                    </div>
+                  </div>
+                  <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 shrink-0 mt-1"></i>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 w-full text-xs">
+                  <div class="bg-indigo-50/70 rounded-xl px-3 py-2">
+                    <span class="block text-[10px] font-semibold text-indigo-600">Alacağım</span>
+                    <strong class="text-indigo-900 tabular-nums">${formatCurrency(g.lentRem)}</strong>
+                  </div>
+                  <div class="bg-rose-50/70 rounded-xl px-3 py-2">
+                    <span class="block text-[10px] font-semibold text-rose-600">Borcum</span>
+                    <strong class="text-rose-900 tabular-nums">${formatCurrency(g.owedRem)}</strong>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 w-full pt-2 border-t border-slate-100">
+                  <div class="flex flex-wrap gap-1">${bankTags}</div>
+                  <span class="text-sm font-extrabold tabular-nums shrink-0 ${net > 0 ? 'text-indigo-700' : net < 0 ? 'text-rose-600' : 'text-emerald-600'}">
+                    Net: ${net >= 0 ? '+' : ''}${formatCurrency(net)}
+                  </span>
+                </div>
+              </button>`;
+          }).join('');
+          return;
+        }
+
+        // LIST / PERSON DETAIL VIEW
         grid.innerHTML = list.map(d => {
           const meta = getDebtTypeMeta(d.type);
+          const dir = getDebtDirection(d);
+          const isBorrowed = dir === 'borrowed';
           const amt = Number(d.amount || 0);
           const paid = d.status === 'collected' ? amt : Math.min(Number(d.paidAmount || 0), amt);
           const rem = Math.max(0, amt - paid);
@@ -1903,19 +2097,23 @@
 
           const borderCls = isCollected
             ? 'border-emerald-200/80 bg-emerald-50/30'
-            : isPartial
-              ? 'border-amber-200 bg-white'
-              : 'border-slate-200/80 bg-white';
+            : isBorrowed
+              ? 'border-rose-200/80 bg-white'
+              : isPartial
+                ? 'border-amber-200 bg-white'
+                : 'border-slate-200/80 bg-white';
 
           const badge = isCollected
-            ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✓ Tahsil Edildi</span>`
+            ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✓ Tamamlandı</span>`
             : isPartial
               ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Kısmi (%${pct})</span>`
-              : `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Bekliyor</span>`;
+              : isBorrowed
+                ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-600">Borcum</span>`
+                : `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Alacağım</span>`;
 
           return `
-            <div class="rounded-2xl p-5 border shadow-sm card-pop flex flex-col justify-between gap-4 ${borderCls}">
-              <div class="space-y-3">
+            <div class="rounded-2xl p-4 sm:p-5 border shadow-sm card-pop flex flex-col justify-between gap-3.5 min-w-0 ${borderCls}">
+              <div class="space-y-3 min-w-0">
                 <div class="flex items-start justify-between gap-2">
                   <div class="flex items-center gap-2.5 min-w-0">
                     <span class="w-10 h-10 rounded-2xl shrink-0 flex items-center justify-center text-lg ${meta.color}">${meta.emoji}</span>
@@ -1927,12 +2125,15 @@
                   ${badge}
                 </div>
 
-                <div class="flex items-baseline justify-between gap-2">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
                   <div>
-                    <p class="text-2xl font-extrabold tabular-nums ${isCollected ? 'text-emerald-700' : 'text-slate-900'}">${formatCurrency(amt)}</p>
-                    ${!isCollected && paid > 0 ? `<p class="text-xs font-semibold text-amber-700 mt-0.5">Kalan: ${formatCurrency(rem)} (Alınan: ${formatCurrency(paid)})</p>` : ''}
+                    <p class="text-xl sm:text-2xl font-extrabold tabular-nums ${isCollected ? 'text-emerald-700' : isBorrowed ? 'text-rose-600' : 'text-slate-900'}">${isBorrowed ? '-' : '+'}${formatCurrency(amt)}</p>
+                    ${!isCollected && paid > 0 ? `<p class="text-xs font-semibold text-amber-700 mt-0.5">Kalan: ${formatCurrency(rem)} (Ödenen: ${formatCurrency(paid)})</p>` : ''}
                   </div>
-                  ${d.dueDate ? `<span class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">Vade: ${formatDateTR(d.dueDate)}</span>` : ''}
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    ${d.bank ? `<span class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded-full">🏦 ${escapeHtml(d.bank)}</span>` : ''}
+                    ${d.dueDate ? `<span class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">Vade: ${formatDateTR(d.dueDate)}</span>` : ''}
+                  </div>
                 </div>
 
                 ${isPartial ? `
@@ -1941,7 +2142,7 @@
                   </div>
                 ` : ''}
 
-                ${d.note ? `<p class="text-xs text-slate-600 bg-slate-50 rounded-xl px-3 py-2 border border-slate-100 leading-relaxed">${escapeHtml(d.note)}</p>` : ''}
+                ${d.note ? `<p class="text-xs text-slate-600 bg-slate-50 rounded-xl px-3 py-2 border border-slate-100 leading-relaxed break-words">${escapeHtml(d.note)}</p>` : ''}
               </div>
 
               <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
@@ -1961,7 +2162,7 @@
                 ` : `
                   <button type="button" data-action="collect-debt" data-id="${escapeHtml(d.id)}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-all active:scale-95">
                     <i data-lucide="check" class="w-3.5 h-3.5"></i>
-                    Tahsil Edildi
+                    ${isBorrowed ? 'Ödendi' : 'Tahsil Edildi'}
                   </button>
                 `}
               </div>
@@ -1969,15 +2170,17 @@
         }).join('');
       }
 
-      function openDebtModal(debt = null) {
+      function openDebtModal(debt = null, defaultPerson = '') {
         populateDebtTypeSelects();
         const modal = document.getElementById('debt-modal');
         document.getElementById('form-debt').reset();
         if (debt) {
-          document.getElementById('debt-modal-title').textContent = 'Borç Kaydını Düzenle';
+          document.getElementById('debt-modal-title').textContent = 'Borç-Alacak Kaydını Düzenle';
           document.getElementById('debt-id').value = debt.id;
+          updateDebtDirUI(getDebtDirection(debt));
           document.getElementById('debt-person').value = debt.person;
           document.getElementById('debt-type').value = debt.type;
+          document.getElementById('debt-bank').value = debt.bank || '';
           document.getElementById('debt-amount').value = debt.amount;
           document.getElementById('debt-date').value = debt.date;
           document.getElementById('debt-due').value = debt.dueDate || '';
@@ -1985,14 +2188,17 @@
           document.getElementById('debt-paid-amount').value = debt.paidAmount || 0;
           document.getElementById('debt-note').value = debt.note || '';
         } else {
-          document.getElementById('debt-modal-title').textContent = 'Verilen Borç Ekle';
+          document.getElementById('debt-modal-title').textContent = 'Borç-Alacak Kaydı Ekle';
           document.getElementById('debt-id').value = '';
+          updateDebtDirUI('lent');
+          document.getElementById('debt-person').value = defaultPerson || state.selectedDebtPerson || '';
+          document.getElementById('debt-bank').value = '';
           document.getElementById('debt-date').value = TODAY_ISO;
           document.getElementById('debt-status').value = 'pending';
           document.getElementById('debt-paid-amount').value = 0;
         }
+        updateDebtBankVisibility();
         modal.classList.remove('hidden');
-        document.getElementById('debt-person').focus();
       }
 
       function closeDebtModal() {
@@ -2001,97 +2207,82 @@
 
       function buildDebtSummaryText() {
         const list = getFilteredDebts();
-        const active = list.filter(d => d.status !== 'collected');
         const byPerson = {};
-        const byType = {};
-        let totalRemaining = 0;
-        let totalAll = 0;
-        let totalCollected = 0;
+        let lentRem = 0, owedRem = 0, closedSum = 0;
 
         list.forEach(d => {
           const amt = Number(d.amount || 0);
           const paid = d.status === 'collected' ? amt : Math.min(Number(d.paidAmount || 0), amt);
           const rem = Math.max(0, amt - paid);
-          totalAll += amt;
-          totalCollected += paid;
-          totalRemaining += rem;
+          const dir = getDebtDirection(d);
+          closedSum += paid;
+          if (dir === 'borrowed') owedRem += rem;
+          else lentRem += rem;
 
-          if (rem > 0) {
-            const pKey = d.person.trim();
-            byPerson[pKey] = (byPerson[pKey] || 0) + rem;
-            const tLabel = getDebtTypeMeta(d.type).label;
-            byType[tLabel] = (byType[tLabel] || 0) + rem;
-          }
+          const pKey = (d.person || 'İsimsiz').trim();
+          if (!byPerson[pKey]) byPerson[pKey] = { lent: 0, owed: 0 };
+          if (dir === 'borrowed') byPerson[pKey].owed += rem;
+          else byPerson[pKey].lent += rem;
         });
 
-        let txt = `ParaRotam — Verdiğim Borçlar Özeti (${formatDateTR(TODAY_ISO)})
+        const net = lentRem - owedRem;
+        let txt = `ParaRotam — Borç-Alacak Özeti (${formatDateTR(TODAY_ISO)})
 `;
-        txt += `Toplam Verilen: ${formatCurrency(totalAll)}
+        txt += `Toplam Alacağım: ${formatCurrency(lentRem)}
 `;
-        txt += `Tahsil Edilen: ${formatCurrency(totalCollected)}
+        txt += `Toplam Borcum: ${formatCurrency(owedRem)}
 `;
-        txt += `Kalan Alacak: ${formatCurrency(totalRemaining)}
+        txt += `Net Durum: ${net >= 0 ? '+' : ''}${formatCurrency(net)}
+`;
+        txt += `Kapanan / Ödenen: ${formatCurrency(closedSum)}
 
 `;
 
-        if (active.length > 0) {
-          txt += `Kişilere Göre Kalan Alacak:
+        const rows = Object.entries(byPerson).filter(([, v]) => v.lent > 0 || v.owed > 0);
+        if (rows.length > 0) {
+          txt += `Kişilere Göre Net Bakiye:
 `;
-          Object.entries(byPerson).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => {
-            txt += `- ${k}: ${formatCurrency(v)}
-`;
-          });
-          txt += `
-Türlere Göre Kalan Alacak:
-`;
-          Object.entries(byType).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => {
-            txt += `- ${k}: ${formatCurrency(v)}
+          rows.forEach(([k, v]) => {
+            const pNet = v.lent - v.owed;
+            txt += `- ${k}: ${pNet >= 0 ? '+' : ''}${formatCurrency(pNet)} (Alacak: ${formatCurrency(v.lent)} / Borç: ${formatCurrency(v.owed)})
 `;
           });
         }
-        return { txt, byPerson, byType, totalAll, totalCollected, totalRemaining };
+        return { txt, byPerson, lentRem, owedRem, closedSum, net };
       }
 
       function openDebtSummaryModal() {
         const s = buildDebtSummaryText();
         const el = document.getElementById('debt-summary-content');
-        const personRows = Object.entries(s.byPerson).sort((a, b) => b[1] - a[1]);
-        const typeRows = Object.entries(s.byType).sort((a, b) => b[1] - a[1]);
+        const rows = Object.entries(s.byPerson).filter(([, v]) => v.lent > 0 || v.owed > 0);
 
         el.innerHTML = `
           <div class="grid grid-cols-3 gap-2 text-center">
-            <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100">
-              <span class="block text-[11px] text-slate-500">Verilen</span>
-              <strong class="text-xs sm:text-sm text-slate-900 tabular-nums">${formatCurrency(s.totalAll)}</strong>
+            <div class="bg-indigo-50 rounded-2xl p-3 border border-indigo-100">
+              <span class="block text-[11px] text-indigo-700">Alacağım</span>
+              <strong class="text-xs sm:text-sm text-indigo-800 tabular-nums">${formatCurrency(s.lentRem)}</strong>
+            </div>
+            <div class="bg-rose-50 rounded-2xl p-3 border border-rose-100">
+              <span class="block text-[11px] text-rose-700">Borcum</span>
+              <strong class="text-xs sm:text-sm text-rose-700 tabular-nums">${formatCurrency(s.owedRem)}</strong>
             </div>
             <div class="bg-emerald-50 rounded-2xl p-3 border border-emerald-100">
-              <span class="block text-[11px] text-emerald-700">Alınan</span>
-              <strong class="text-xs sm:text-sm text-emerald-700 tabular-nums">${formatCurrency(s.totalCollected)}</strong>
-            </div>
-            <div class="bg-indigo-50 rounded-2xl p-3 border border-indigo-100">
-              <span class="block text-[11px] text-indigo-700">Kalan</span>
-              <strong class="text-xs sm:text-sm text-indigo-700 tabular-nums">${formatCurrency(s.totalRemaining)}</strong>
+              <span class="block text-[11px] text-emerald-700">Net</span>
+              <strong class="text-xs sm:text-sm tabular-nums ${s.net >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${s.net >= 0 ? '+' : ''}${formatCurrency(s.net)}</strong>
             </div>
           </div>
 
           <div>
-            <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Kişilere Göre Kalan Alacak</h4>
-            ${personRows.length === 0 ? '<p class="text-xs text-slate-400">Bekleyen alacak yok.</p>' :
-              `<div class="space-y-1.5">${personRows.map(([p, v]) => `
-                <div class="flex items-center justify-between bg-slate-50 rounded-xl px-3 py-2">
-                  <span class="font-semibold text-slate-800">${escapeHtml(p)}</span>
-                  <strong class="tabular-nums text-indigo-700">${formatCurrency(v)}</strong>
-                </div>`).join('')}</div>`}
-          </div>
-
-          <div>
-            <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Türlere Göre Kalan Alacak</h4>
-            ${typeRows.length === 0 ? '<p class="text-xs text-slate-400">Bekleyen alacak yok.</p>' :
-              `<div class="space-y-1.5">${typeRows.map(([t, v]) => `
-                <div class="flex items-center justify-between bg-slate-50 rounded-xl px-3 py-2">
-                  <span class="font-medium text-slate-700">${escapeHtml(t)}</span>
-                  <strong class="tabular-nums text-slate-900">${formatCurrency(v)}</strong>
-                </div>`).join('')}</div>`}
+            <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Kişilere Göre Net Durum</h4>
+            ${rows.length === 0 ? '<p class="text-xs text-slate-400">Açık borç-alacak kaydı yok.</p>' :
+              `<div class="space-y-1.5">${rows.map(([p, v]) => {
+                const pNet = v.lent - v.owed;
+                return `
+                <div class="flex items-center justify-between bg-slate-50 rounded-xl px-3 py-2 gap-2">
+                  <span class="font-semibold text-slate-800 truncate">${escapeHtml(p)}</span>
+                  <strong class="tabular-nums shrink-0 ${pNet >= 0 ? 'text-indigo-700' : 'text-rose-600'}">${pNet >= 0 ? '+' : ''}${formatCurrency(pNet)}</strong>
+                </div>`;
+              }).join('')}</div>`}
           </div>`;
 
         document.getElementById('debt-summary-modal').classList.remove('hidden');
@@ -2099,17 +2290,19 @@ Türlere Göre Kalan Alacak:
       }
 
       function exportDebtsCSV() {
-        const headers = ['Verilen Tarih', 'Kişi', 'Tür', 'Durum', 'Tutar (TRY)', 'Geri Ödenen (TRY)', 'Kalan (TRY)', 'Vade Tarihi', 'Açıklama'];
+        const headers = ['Tarih', 'Yön', 'Kişi', 'Tür', 'Banka', 'Durum', 'Tutar (TRY)', 'Ödenen (TRY)', 'Kalan (TRY)', 'Vade', 'Açıklama'];
         const list = getFilteredDebts();
-        const statusMap = { pending: 'Bekliyor', partial: 'Kısmi Ödendi', collected: 'Tahsil Edildi' };
+        const statusMap = { pending: 'Bekliyor', partial: 'Kısmi Ödendi', collected: 'Tamamlandı' };
         const rows = list.map(d => {
           const amt = Number(d.amount || 0);
           const paid = d.status === 'collected' ? amt : Math.min(Number(d.paidAmount || 0), amt);
           const rem = Math.max(0, amt - paid);
           return [
             d.date || '',
+            getDebtDirection(d) === 'borrowed' ? 'Borcum' : 'Alacağım',
             d.person || '',
             getDebtTypeMeta(d.type).label,
+            d.bank || '',
             statusMap[d.status] || d.status,
             String(amt).replace('.', ','),
             String(paid).replace('.', ','),
@@ -2123,19 +2316,19 @@ Türlere Göre Kalan Alacak:
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `pararotam-borclar-${TODAY_ISO}.csv`;
+        a.download = `pararotam-borc-alacak-${TODAY_ISO}.csv`;
         document.body.appendChild(a);
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        showToast('Borç listesi CSV olarak indirildi');
+        showToast('Borç-Alacak listesi CSV olarak indirildi');
       }
 
       function copyDebtSummary() {
         const { txt } = buildDebtSummaryText();
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(txt).then(() => {
-            showToast('Borç özeti panoya kopyalandı!');
+            showToast('Özet panoya kopyalandı!');
           }).catch(() => fallbackCopy(txt));
         } else {
           fallbackCopy(txt);
@@ -2151,7 +2344,7 @@ Türlere Göre Kalan Alacak:
         ta.select();
         try {
           document.execCommand('copy');
-          showToast('Borç özeti panoya kopyalandı!');
+          showToast('Özet panoya kopyalandı!');
         } catch (e) {
           showToast('Kopyalama desteklenmedi', 'error');
         }
@@ -2731,11 +2924,32 @@ Türlere Göre Kalan Alacak:
 
         // Debt events
         document.getElementById('btn-open-new-debt').addEventListener('click', () => openDebtModal(null));
+        document.getElementById('btn-debt-add-for-person').addEventListener('click', () => openDebtModal(null, state.selectedDebtPerson));
+        document.getElementById('btn-debt-back').addEventListener('click', () => {
+          state.selectedDebtPerson = null;
+          renderDebts();
+          renderIcons();
+        });
         document.getElementById('btn-close-debt-modal').addEventListener('click', closeDebtModal);
         document.getElementById('btn-cancel-debt').addEventListener('click', closeDebtModal);
         document.getElementById('debt-modal').addEventListener('click', e => {
           if (e.target.id === 'debt-modal') closeDebtModal();
         });
+
+        document.querySelectorAll('.debt-dir-btn').forEach(btn => {
+          btn.addEventListener('click', () => updateDebtDirUI(btn.dataset.debtDir));
+        });
+
+        document.querySelectorAll('.debt-view-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.debtViewMode = btn.dataset.debtView;
+            if (state.debtViewMode === 'grouped') state.selectedDebtPerson = null;
+            renderDebts();
+            renderIcons();
+          });
+        });
+
+        document.getElementById('debt-type').addEventListener('change', updateDebtBankVisibility);
 
         document.getElementById('debt-status').addEventListener('change', e => {
           const amt = parseFloat(document.getElementById('debt-amount').value) || 0;
@@ -2751,6 +2965,7 @@ Türlere Göre Kalan Alacak:
           const id = document.getElementById('debt-id').value;
           const person = document.getElementById('debt-person').value.trim();
           const type = document.getElementById('debt-type').value;
+          const bank = document.getElementById('debt-bank').value;
           const amount = parseFloat(document.getElementById('debt-amount').value);
           const date = document.getElementById('debt-date').value;
           const dueDate = document.getElementById('debt-due').value;
@@ -2767,14 +2982,18 @@ Türlere Göre Kalan Alacak:
           if (status === 'partial' && paidAmount >= amount) status = 'collected';
           if (status === 'partial' && paidAmount <= 0) status = 'pending';
 
-          const obj = { id: id || ('debt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5)), person, type, amount, paidAmount, date, dueDate, status, note };
+          const obj = {
+            id: id || ('debt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5)),
+            direction: state.modalDebtDir,
+            person, type, bank, amount, paidAmount, date, dueDate, status, note
+          };
           if (id) {
             const idx = state.debts.findIndex(d => d.id === id);
             if (idx !== -1) state.debts[idx] = obj;
-            showToast('Borç kaydı güncellendi');
+            showToast('Kayıt güncellendi');
           } else {
             state.debts.push(obj);
-            showToast('Verilen borç kaydedildi');
+            showToast('Borç-alacak kaydı eklendi');
           }
           state.isSample = false;
           saveState();
@@ -2782,7 +3001,7 @@ Türlere Göre Kalan Alacak:
           renderAll();
         });
 
-        ['debt-filter-search', 'debt-filter-type', 'debt-filter-status'].forEach(id => {
+        ['debt-filter-search', 'debt-filter-direction', 'debt-filter-type', 'debt-filter-status'].forEach(id => {
           document.getElementById(id).addEventListener('input', () => { renderDebts(); renderIcons(); });
           document.getElementById(id).addEventListener('change', () => { renderDebts(); renderIcons(); });
         });
@@ -2790,6 +3009,12 @@ Türlere Göre Kalan Alacak:
         document.getElementById('debts-grid').addEventListener('click', e => {
           const btn = e.target.closest('button[data-action]');
           if (!btn) return;
+          if (btn.dataset.action === 'open-person') {
+            state.selectedDebtPerson = btn.dataset.person;
+            renderDebts();
+            renderIcons();
+            return;
+          }
           const id = btn.dataset.id;
           const d = state.debts.find(item => item.id === id);
           if (!d) return;
@@ -2801,7 +3026,7 @@ Türlere Göre Kalan Alacak:
             saveState();
             celebrate();
             renderAll();
-            showToast(`${d.person} borcu tahsil edildi! 🎉`);
+            showToast(`${d.person} kaydı tamamlandı! 🎉`);
           } else if (btn.dataset.action === 'reopen-debt') {
             d.status = 'pending';
             d.paidAmount = 0;
@@ -2811,11 +3036,11 @@ Türlere Göre Kalan Alacak:
           } else if (btn.dataset.action === 'edit-debt') {
             openDebtModal(d);
           } else if (btn.dataset.action === 'delete-debt') {
-            openConfirm('Borç Kaydını Sil', `"${d.person}" adına kayıtlı ${formatCurrency(d.amount)} tutarındaki borç silinecek. Emin misiniz?`, () => {
+            openConfirm('Kaydı Sil', `"${d.person}" adına kayıtlı ${formatCurrency(d.amount)} tutarındaki kayıt silinecek. Emin misiniz?`, () => {
               state.debts = state.debts.filter(item => item.id !== id);
               saveState();
               renderAll();
-              showToast('Borç kaydı silindi');
+              showToast('Kayıt silindi');
             });
           }
         });
