@@ -80,23 +80,29 @@
   <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Top Row: Brand & Primary Action -->
-      <div class="flex items-center justify-between h-16 gap-3">
-        <div class="flex items-center gap-3 shrink-0">
-          <div class="w-10 h-10 rounded-2xl overflow-hidden shadow-md shadow-indigo-500/25 shrink-0 ring-1 ring-indigo-200/60">
+      <div class="flex items-center justify-between h-14 sm:h-16 gap-1.5 sm:gap-3">
+        <button type="button" id="btn-brand-home" class="flex items-center gap-2 sm:gap-3 min-w-0 shrink text-left rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30 transition-transform active:scale-95" title="Ana sayfaya dön">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl overflow-hidden shadow-md shadow-indigo-500/25 shrink-0 ring-1 ring-indigo-200/60">
             <img src="data:image/jpeg;base64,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" alt="ParaRotam Logo" class="w-full h-full object-cover" />
           </div>
-          <div class="leading-tight">
-            <h1 class="text-lg font-extrabold bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-600 bg-clip-text text-transparent">ParaRotam</h1>
-            <p class="text-[11px] font-medium text-slate-500">Finansal Pusulan & Ödeme Radarı</p>
+          <div class="leading-tight min-w-0">
+            <h1 class="text-sm sm:text-lg font-extrabold bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-600 bg-clip-text text-transparent truncate">ParaRotam</h1>
+            <p class="text-[11px] font-medium text-slate-500 hidden sm:block">Finansal Pusulan & Ödeme Radarı</p>
           </div>
-        </div>
+        </button>
 
-        <div class="flex items-center gap-2 shrink-0">
-          <button type="button" id="btn-header-auth" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl border border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-200 text-slate-700 text-xs sm:text-sm font-semibold transition-all shadow-sm" title="Bulut Senkronizasyonu">
-            <span id="header-auth-dot" class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
-            <span id="header-auth-label" class="max-w-[96px] sm:max-w-[140px] truncate">Bulut Giriş</span>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button type="button" id="btn-toggle-privacy" class="inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl border border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-200 text-slate-600 hover:text-indigo-700 transition-all shadow-sm shrink-0" title="Tutarları Gizle / Göster" aria-label="Tutarları gizle veya göster">
+            <i data-lucide="eye" id="privacy-icon" class="w-4 h-4"></i>
           </button>
-          <button type="button" id="btn-open-new" class="inline-flex items-center gap-2 hero-gradient hover:opacity-95 text-white text-xs sm:text-sm font-bold px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-2xl shadow-md shadow-indigo-500/25 transition-all active:scale-95 shrink-0">
+          <button type="button" id="btn-header-lock" class="hidden inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl border border-slate-200 bg-white hover:bg-rose-50 hover:border-rose-200 text-slate-600 hover:text-rose-600 transition-all shadow-sm shrink-0" title="Uygulamayı Kilitle" aria-label="Uygulamayı kilitle">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+          </button>
+          <button type="button" id="btn-header-auth" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl border border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-200 text-slate-700 text-[11px] sm:text-sm font-semibold transition-all shadow-sm" title="Bulut Senkronizasyonu">
+            <span id="header-auth-dot" class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
+            <span id="header-auth-label" class="max-w-[68px] sm:max-w-[140px] truncate">Bulut Giriş</span>
+          </button>
+          <button type="button" id="btn-open-new" class="inline-flex items-center justify-center gap-1.5 hero-gradient hover:opacity-95 text-white w-8 h-8 sm:w-auto sm:h-10 sm:px-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold shadow-md shadow-indigo-500/25 transition-all active:scale-95 shrink-0" title="İşlem Ekle" aria-label="İşlem Ekle">
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span class="hidden sm:inline">İşlem Ekle</span>
           </button>
@@ -161,9 +167,9 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
     <!-- TAB 1: DASHBOARD -->
-    <section id="view-dashboard" class="space-y-6">
+    <section id="view-dashboard" class="space-y-3 sm:space-y-4">
       <!-- LIVE CRITICAL UPCOMING PAYMENTS BAR -->
-      <div id="live-payments-bar" class="rounded-2xl p-4 sm:p-5 text-white shadow-xl shadow-indigo-900/15 live-bar-bg relative overflow-hidden">
+      <div id="live-payments-bar" class="rounded-2xl p-3.5 sm:p-4 text-white shadow-xl shadow-indigo-900/15 live-bar-bg relative overflow-hidden">
         <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
         <div class="absolute left-1/3 -bottom-16 w-48 h-48 rounded-full bg-pink-500/20 blur-2xl pointer-events-none"></div>
 
@@ -196,81 +202,105 @@
           </div>
         </div>
 
-        <!-- Upcoming Payment Pills -->
-        <div id="live-payments-pills" class="relative mt-4 flex gap-2.5 overflow-x-auto nav-scroll pb-1"></div>
-      </div>
-
-      <!-- KPI Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="hero-gradient rounded-2xl p-5 text-white shadow-lg shadow-indigo-500/20 card-pop relative overflow-hidden">
-          <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/15 pointer-events-none"></div>
-          <div class="flex items-center justify-between mb-3 relative">
-            <span class="text-xs font-semibold text-white/85 uppercase tracking-wide">Net Bakiye</span>
-            <span class="w-9 h-9 rounded-xl bg-white/20 backdrop-blur flex items-center justify-center">
-              <i data-lucide="landmark" class="w-4 h-4"></i>
-            </span>
-          </div>
-          <p id="kpi-total-balance" class="text-2xl font-extrabold tabular-nums relative">₺0,00</p>
-          <p id="kpi-month-net" class="text-xs text-white/85 mt-1.5 font-medium relative">Bu ay net: ₺0,00</p>
-        </div>
-
-        <div class="bg-white/95 backdrop-blur rounded-2xl p-5 border border-emerald-100 shadow-sm card-pop">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Aylık Gelir</span>
-            <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
-              <i data-lucide="trending-up" class="w-4 h-4"></i>
-            </span>
-          </div>
-          <p id="kpi-income" class="text-2xl font-extrabold text-emerald-600 tabular-nums">₺0,00</p>
-          <p id="kpi-income-count" class="text-xs text-slate-500 mt-1.5 font-medium">0 işlem</p>
-        </div>
-
-        <div class="bg-white/95 backdrop-blur rounded-2xl p-5 border border-rose-100 shadow-sm card-pop">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Aylık Gider</span>
-            <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
-              <i data-lucide="trending-down" class="w-4 h-4"></i>
-            </span>
-          </div>
-          <p id="kpi-expense" class="text-2xl font-extrabold text-rose-600 tabular-nums">₺0,00</p>
-          <p id="kpi-expense-count" class="text-xs text-slate-500 mt-1.5 font-medium">0 işlem</p>
-        </div>
-
-        <div class="bg-white/95 backdrop-blur rounded-2xl p-5 border border-sky-100 shadow-sm card-pop">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Tasarruf Oranı</span>
-            <span class="w-9 h-9 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center">
-              <i data-lucide="piggy-bank" class="w-4 h-4"></i>
-            </span>
-          </div>
-          <p id="kpi-savings-rate" class="text-2xl font-extrabold text-slate-900 tabular-nums">%0</p>
-          <p id="kpi-savings-note" class="text-xs text-slate-500 mt-1.5 font-medium">Gelirin giderden fazlası</p>
+        <!-- Upcoming Payment Pills (Scrollable) -->
+        <div class="relative mt-3 flex items-center gap-1.5">
+          <button type="button" id="btn-radar-scroll-left" aria-label="Sola kaydır" class="hidden sm:flex shrink-0 w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 border border-white/15 items-center justify-center text-white transition-colors">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <div id="live-payments-pills" class="flex-1 min-w-0 flex gap-2.5 overflow-x-auto nav-scroll snap-x snap-mandatory scroll-smooth pb-1" style="-webkit-overflow-scrolling: touch;"></div>
+          <button type="button" id="btn-radar-scroll-right" aria-label="Sağa kaydır" class="hidden sm:flex shrink-0 w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 border border-white/15 items-center justify-center text-white transition-colors">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
         </div>
       </div>
 
-      <!-- Charts Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 bg-white/95 backdrop-blur rounded-2xl p-5 border border-slate-200/80 shadow-sm card-pop">
-          <div class="flex items-center justify-between mb-4">
-            <h2 class="text-base font-bold text-slate-900">Gelir ve Gider Trendi</h2>
-            <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">Son 6 ay</span>
+      <!-- KPI Cards (Compact Scale) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
+        <button type="button" data-kpi-nav="balance" class="text-left hero-gradient rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 text-white shadow-md shadow-indigo-500/20 card-pop relative overflow-hidden min-w-0 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+          <div class="absolute -right-6 -top-6 w-20 h-20 rounded-full bg-white/15 pointer-events-none"></div>
+          <div class="flex items-center justify-between mb-1.5 relative gap-1">
+            <span class="text-[10px] sm:text-[11px] font-semibold text-white/85 uppercase tracking-wide">Net Bakiye</span>
+            <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-white/20 backdrop-blur flex items-center justify-center shrink-0">
+              <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
+            </span>
           </div>
-          <div class="relative h-72 w-full">
+          <p id="kpi-total-balance" class="text-base sm:text-xl font-extrabold tabular-nums relative leading-tight break-words">₺0,00</p>
+          <p id="kpi-month-net" class="text-[10px] sm:text-[11px] text-white/85 mt-0.5 font-medium relative truncate">Bu ay net: ₺0,00</p>
+        </button>
+
+        <button type="button" data-kpi-nav="income" class="text-left bg-white/95 backdrop-blur rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 border border-emerald-100 shadow-sm card-pop min-w-0 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+          <div class="flex items-center justify-between mb-1.5 gap-1">
+            <span class="text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Aylık Gelir</span>
+            <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+              <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+          <p id="kpi-income" class="text-base sm:text-xl font-extrabold text-emerald-600 tabular-nums leading-tight break-words">₺0,00</p>
+          <p id="kpi-income-count" class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 font-medium">0 işlem</p>
+        </button>
+
+        <button type="button" data-kpi-nav="expense" class="text-left bg-white/95 backdrop-blur rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 border border-rose-100 shadow-sm card-pop min-w-0 focus:outline-none focus:ring-2 focus:ring-rose-400">
+          <div class="flex items-center justify-between mb-1.5 gap-1">
+            <span class="text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Aylık Gider</span>
+            <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+              <i data-lucide="trending-down" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+          <p id="kpi-expense" class="text-base sm:text-xl font-extrabold text-rose-600 tabular-nums leading-tight break-words">₺0,00</p>
+          <p id="kpi-expense-count" class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 font-medium">0 işlem</p>
+        </button>
+
+        <button type="button" data-kpi-nav="budget" class="text-left bg-white/95 backdrop-blur rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 border border-sky-100 shadow-sm card-pop min-w-0 focus:outline-none focus:ring-2 focus:ring-sky-400">
+          <div class="flex items-center justify-between mb-1.5 gap-1">
+            <span class="text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Tasarruf Oranı</span>
+            <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center shrink-0">
+              <i data-lucide="piggy-bank" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+          <p id="kpi-savings-rate" class="text-base sm:text-xl font-extrabold text-slate-900 tabular-nums leading-tight">%0</p>
+          <p id="kpi-savings-note" class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 font-medium truncate">Gelirin giderden fazlası</p>
+        </button>
+      </div>
+
+      <!-- Charts Grid (Ultra-Compact & Dynamic) -->
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-2.5 sm:gap-3">
+        <div class="lg:col-span-3 bg-white/95 backdrop-blur rounded-xl sm:rounded-2xl p-3 sm:p-3.5 border border-slate-200/80 shadow-sm card-pop">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <h2 class="text-xs sm:text-sm font-bold text-slate-900 truncate">Gelir ve Gider</h2>
+              <span class="hidden sm:inline-flex items-center gap-2 text-[10px] font-semibold text-slate-500">
+                <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Gelir</span>
+                <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Gider</span>
+              </span>
+            </div>
+            <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-lg shrink-0" role="group" aria-label="Grafik tipi">
+              <button type="button" data-trend-mode="bar" class="trend-mode-btn px-2 py-0.5 rounded-md text-[10px] font-bold transition-all bg-white text-indigo-700 shadow-sm">Çubuk</button>
+              <button type="button" data-trend-mode="line" class="trend-mode-btn px-2 py-0.5 rounded-md text-[10px] font-bold transition-all text-slate-500 hover:text-slate-700">Çizgi</button>
+            </div>
+          </div>
+          <div class="relative h-32 sm:h-36 w-full">
             <canvas id="trendChart"></canvas>
           </div>
         </div>
 
-        <div class="bg-white/95 backdrop-blur rounded-2xl p-5 border border-slate-200/80 shadow-sm card-pop flex flex-col">
-          <div class="flex items-center justify-between mb-4">
-            <h2 class="text-base font-bold text-slate-900">Kategori Dağılımı</h2>
-            <span class="text-xs font-semibold text-pink-600 bg-pink-50 px-2.5 py-1 rounded-full">Giderler</span>
+        <div class="lg:col-span-2 bg-white/95 backdrop-blur rounded-xl sm:rounded-2xl p-3 sm:p-3.5 border border-slate-200/80 shadow-sm card-pop flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h2 class="text-xs sm:text-sm font-bold text-slate-900">Kategori Dağılımı</h2>
+            <span class="text-[10px] font-semibold text-pink-600 bg-pink-50 px-2 py-0.5 rounded-full">Giderler</span>
           </div>
-          <div class="relative h-64 w-full flex-1 flex items-center justify-center">
-            <canvas id="categoryChart"></canvas>
-            <div id="category-empty" class="hidden absolute inset-0 flex flex-col items-center justify-center text-slate-400 text-sm text-center px-4">
-              <i data-lucide="pie-chart" class="w-8 h-8 mb-2 opacity-50"></i>
-              Bu ay henüz gider kaydı yok.
+          <div id="category-content" class="flex items-center gap-3 min-h-[6rem] sm:min-h-[7rem]">
+            <div class="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 flex items-center justify-center">
+              <canvas id="categoryChart"></canvas>
+              <div id="category-center" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center px-1.5">
+                <span class="text-[8px] font-semibold uppercase tracking-wider text-slate-400">Toplam</span>
+                <span id="category-total" class="text-[10px] sm:text-[11px] font-extrabold text-slate-800 tabular-nums leading-tight mt-0.5">₺0</span>
+              </div>
             </div>
+            <div id="category-legend" class="flex-1 min-w-0 space-y-1"></div>
+          </div>
+          <div id="category-empty" class="hidden min-h-[6rem] sm:min-h-[7rem] flex flex-col items-center justify-center text-slate-400 text-[11px] text-center px-3 py-2 bg-slate-50/70 rounded-xl border border-dashed border-slate-200/80">
+            <i data-lucide="pie-chart" class="w-5 h-5 mb-1 opacity-50"></i>
+            <span>Bu ay henüz gider kaydı yok.</span>
           </div>
         </div>
       </div>
@@ -279,10 +309,16 @@
       <div class="bg-white/95 backdrop-blur rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
           <h2 class="text-base font-bold text-slate-900">Son İşlemler</h2>
-          <button type="button" id="btn-see-all" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700 flex items-center gap-1">
-            Tümünü Gör
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-dashboard-export-csv" class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 text-slate-600 transition-colors" title="Bu ayın özetini CSV olarak indir">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Dışa Aktar</span>
+            </button>
+            <button type="button" id="btn-see-all" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700 flex items-center gap-1">
+              Tümünü Gör
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
         </div>
         <div id="recent-list" class="divide-y divide-slate-100"></div>
       </div>
@@ -327,6 +363,10 @@
           <select id="pay-filter-type" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
             <option value="all">Tüm Ödeme Türleri</option>
           </select>
+          <button type="button" id="btn-payments-export-csv" class="inline-flex items-center gap-1.5 text-sm font-semibold px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 text-slate-700 transition-colors">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>CSV İndir</span>
+          </button>
           <button type="button" id="btn-open-new-payment" class="inline-flex items-center gap-1.5 hero-gradient hover:opacity-95 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-md shadow-indigo-500/20 transition-all active:scale-95">
             <i data-lucide="plus" class="w-4 h-4"></i>
             Yeni Ödeme Planla
@@ -535,6 +575,11 @@
             <span class="block text-xs text-slate-500">Harcanan</span>
             <strong id="budget-total-spent" class="text-rose-600 tabular-nums">₺0,00</strong>
           </div>
+          <div class="w-px h-8 bg-slate-200"></div>
+          <button type="button" id="btn-budgets-export-csv" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 text-slate-700 transition-colors">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>CSV İndir</span>
+          </button>
         </div>
       </div>
 
@@ -570,6 +615,75 @@
         </div>
       </div>
 
+      <!-- App Lock & Security Card -->
+      <div class="bg-white/95 rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Uygulama Şifresi ve Güvenlik Paneli</h2>
+              <p id="security-status-text" class="text-xs sm:text-sm text-slate-500 mt-0.5">Uygulama kilidi kapalı. İstersen girişe şifre koyabilirsin.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="btn-lock-now" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-colors">
+              <i data-lucide="lock" class="w-4 h-4"></i>
+              Şimdi Kilitle
+            </button>
+            <button type="button" id="btn-disable-lock" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-semibold transition-colors">
+              Kilidi Kapat
+            </button>
+          </div>
+        </div>
+
+        <form id="form-security-lock" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+          <div>
+            <label for="sec-new-pin" class="block text-xs font-semibold text-slate-600 mb-1">Uygulama Şifresi / PIN</label>
+            <input type="password" id="sec-new-pin" minlength="4" placeholder="En az 4 karakter" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <div>
+            <label for="sec-new-pin-confirm" class="block text-xs font-semibold text-slate-600 mb-1">Şifre Tekrar</label>
+            <input type="password" id="sec-new-pin-confirm" minlength="4" placeholder="Şifreyi tekrar yaz" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <div>
+            <label for="sec-question" class="block text-xs font-semibold text-slate-600 mb-1">Güvenlik Sorusu (Şifremi Unuttum için)</label>
+            <select id="sec-question" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+              <option value="İlk evcil hayvanınızın adı nedir?">İlk evcil hayvanınızın adı nedir?</option>
+              <option value="Doğduğunuz şehir neresidir?">Doğduğunuz şehir neresidir?</option>
+              <option value="İlkokul öğretmeninizin adı nedir?">İlkokul öğretmeninizin adı nedir?</option>
+              <option value="En sevdiğiniz film veya kitap nedir?">En sevdiğiniz film veya kitap nedir?</option>
+              <option value="Annenizin kızlık soyadı nedir?">Annenizin kızlık soyadı nedir?</option>
+            </select>
+          </div>
+          <div>
+            <label for="sec-answer" class="block text-xs font-semibold text-slate-600 mb-1">Güvenlik Sorusu Cevabı</label>
+            <input type="text" id="sec-answer" placeholder="Cevabınızı yazın" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span class="text-[11px] text-slate-400">Şifren ve güvenlik cevabın açık metin değil, SHA-256 özeti olarak saklanır.</span>
+            <button type="submit" class="px-5 py-2 rounded-xl hero-gradient hover:opacity-95 text-white text-sm font-bold shadow-sm">Şifreyi Kaydet ve Etkinleştir</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Reminder Settings Shortcut Card -->
+      <div class="bg-white/95 rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+            <i data-lucide="bell-ring" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Otomatik Ödeme Bildirimi ve Hatırlatıcı</h2>
+            <p id="settings-notif-summary" class="text-xs sm:text-sm text-slate-500 mt-0.5">Ödeme günü sabahı ve 1 gün öncesi için hatırlatıcı ayarlayabilirsin.</p>
+          </div>
+        </div>
+        <button type="button" id="btn-settings-open-notif" class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-sm font-semibold transition-colors shrink-0">
+          Hatırlatıcı Ayarla
+        </button>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Categories Management -->
         <div class="bg-white/95 rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
@@ -598,9 +712,13 @@
         <!-- Backup & Data Management -->
         <div class="bg-white/95 rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
           <h2 class="text-base font-bold text-slate-900">Yedekleme ve Veri Yönetimi</h2>
-          <p class="text-sm text-slate-500">Tüm işlemleriniz, ödeme planlarınız, kategorileriniz ve bütçe limitleriniz bu tarayıcıda saklanır. İsterseniz JSON dosyası olarak yedekleyebilirsiniz.</p>
+          <p class="text-sm text-slate-500">Tüm uygulamadaki işlemler, ödeme planları, borç-alacak kayıtları, kategoriler ve bütçe limitleri tek tıkla dışa aktarılabilir.</p>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <button type="button" id="btn-export-all-csv" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm font-semibold transition-colors">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+              Tüm Verileri CSV İndir
+            </button>
             <button type="button" id="btn-export-json" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 text-slate-700 text-sm font-semibold transition-colors">
               <i data-lucide="download" class="w-4 h-4"></i>
               JSON Yedek İndir
@@ -869,6 +987,114 @@
     </div>
   </div>
 
+  <!-- Notification & Reminder Settings Modal -->
+  <div id="notif-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/55 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden flex flex-col max-h-[90dvh]">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+            <i data-lucide="bell-ring" class="w-4 h-4"></i>
+          </span>
+          <h3 class="text-base font-bold text-slate-900">Bildirim & Hatırlatıcı</h3>
+        </div>
+        <button type="button" id="btn-close-notif-modal" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="form-notif-prefs" class="p-5 space-y-4 overflow-y-auto">
+        <div class="flex items-center justify-between bg-slate-50 border border-slate-200/70 rounded-2xl p-3">
+          <div>
+            <p class="text-xs font-bold text-slate-800">Tarayıcı Bildirim İzni</p>
+            <p id="notif-perm-text" class="text-[11px] text-slate-500 mt-0.5">Durum kontrol ediliyor...</p>
+          </div>
+          <button type="button" id="btn-notif-request-perm" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">İzin Ver</button>
+        </div>
+
+        <div class="space-y-3">
+          <label class="flex items-center gap-2.5 text-sm font-medium text-slate-700 cursor-pointer">
+            <input type="checkbox" id="notif-enabled" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 w-4 h-4" />
+            <span>Otomatik ödeme hatırlatıcılarını aktif et</span>
+          </label>
+
+          <div>
+            <label for="notif-lead" class="block text-xs font-semibold text-slate-600 mb-1">Ne zaman hatırlatılsın?</label>
+            <select id="notif-lead" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+              <option value="day_of">Ödeme günü sabahı</option>
+              <option value="1_day">1 gün öncesinden</option>
+              <option value="both" selected>1 gün önce + Ödeme günü sabahı</option>
+              <option value="3_days">3 gün öncesinden itibaren</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="notif-freq" class="block text-xs font-semibold text-slate-600 mb-1">Hatırlatma sıklığı</label>
+            <select id="notif-freq" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+              <option value="once">Günde 1 kez</option>
+              <option value="daily_until_paid">Ödenene kadar her gün</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="notif-custom-date" class="block text-xs font-semibold text-slate-600 mb-1">Özel Tarih <span class="text-slate-400 font-normal">(ops.)</span></label>
+              <input type="date" id="notif-custom-date" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+            </div>
+            <div>
+              <label for="notif-time" class="block text-xs font-semibold text-slate-600 mb-1">Saat</label>
+              <input type="time" id="notif-time" value="09:00" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+            </div>
+          </div>
+
+          <div>
+            <label for="notif-custom-note" class="block text-xs font-semibold text-slate-600 mb-1">Özel Hatırlatma Notu <span class="text-slate-400 font-normal">(ops.)</span></label>
+            <input type="text" id="notif-custom-note" placeholder="Örn: Kira ve kart ekstresini kontrol et" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+        </div>
+
+        <p class="text-[11px] text-slate-400 leading-relaxed">Tarayıcı bildirimleri uygulama açıldığında otomatik çalışır. Uygulama tamamen kapalıyken bildirim almak için Ödemelerim kartındaki zil ikonuyla Google Takvim'e ekleyebilirsin.</p>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" id="btn-notif-test" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700">Test Et</button>
+          <button type="submit" class="px-5 py-2 rounded-xl hero-gradient hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-sm">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Full-Screen App Lock Overlay -->
+  <div id="app-lock-screen" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4" style="background: linear-gradient(135deg, #312e81 0%, #5b21b6 55%, #9d174d 100%);">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-6 space-y-5">
+      <div class="flex flex-col items-center text-center gap-2">
+        <div class="w-16 h-16 rounded-2xl overflow-hidden shadow-lg ring-2 ring-indigo-100">
+          <img src="{logo_uri}" alt="ParaRotam Logo" class="w-full h-full object-cover" />
+        </div>
+        <h2 class="text-xl font-extrabold bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-600 bg-clip-text text-transparent">ParaRotam</h2>
+        <p id="lock-screen-sub" class="text-xs text-slate-500">Devam etmek için uygulama şifreni gir.</p>
+      </div>
+
+      <!-- Unlock Form -->
+      <form id="form-unlock" class="space-y-3">
+        <input type="password" id="unlock-pin-input" required placeholder="Uygulama şifresi" autocomplete="current-password" class="w-full px-4 py-3 text-center text-base font-bold tracking-widest rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500" />
+        <p id="unlock-error" class="hidden text-xs font-semibold text-rose-600 text-center">Şifre hatalı, tekrar dene.</p>
+        <button type="submit" class="w-full py-3 rounded-2xl hero-gradient hover:opacity-95 text-white text-sm font-bold shadow-md">Kilidi Aç</button>
+        <button type="button" id="btn-show-forgot" class="w-full py-2 text-xs font-semibold text-indigo-600 hover:text-indigo-800">Şifremi Unuttum</button>
+      </form>
+
+      <!-- Forgot Password Form -->
+      <form id="form-forgot-reset" class="hidden space-y-3">
+        <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-3 text-center">
+          <span class="block text-[11px] font-semibold text-indigo-600 mb-0.5">Güvenlik Sorusu</span>
+          <p id="forgot-question-text" class="text-sm font-bold text-slate-900"></p>
+        </div>
+        <input type="text" id="forgot-answer-input" required placeholder="Güvenlik cevabınız" class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500" />
+        <input type="password" id="forgot-new-pin" required minlength="4" placeholder="Yeni şifre (en az 4 karakter)" class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500" />
+        <p id="forgot-error" class="hidden text-xs font-semibold text-rose-600 text-center">Güvenlik cevabı hatalı.</p>
+        <button type="submit" class="w-full py-2.5 rounded-2xl hero-gradient hover:opacity-95 text-white text-sm font-bold shadow-md">Şifreyi Sıfırla ve Giriş Yap</button>
+        <button type="button" id="btn-back-to-unlock" class="w-full py-1.5 text-xs font-semibold text-slate-500 hover:text-slate-700">Geri Dön</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Cloud Login Modal -->
   <div id="cloud-auth-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
     <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm overflow-hidden flex flex-col max-h-[90dvh]">
@@ -1027,6 +1253,24 @@
         { id: 'diger', label: 'Diğer', emoji: '📌', color: 'bg-slate-100 text-slate-700' }
       ];
 
+      const DEFAULT_CATEGORIES = {
+        income: ['Maaş', 'Freelance', 'Yatırım', 'Kira Geliri', 'Diğer Gelir'],
+        expense: ['Kira', 'Market', 'Faturalar', 'Ulaşım', 'Yeme-İçme', 'Sağlık', 'Eğlence', 'Alışveriş', 'Taksit / Kredi', 'Diğer']
+      };
+
+      const DEFAULT_BUDGETS = {
+        'Kira': 18000,
+        'Market': 8500,
+        'Faturalar': 3000,
+        'Ulaşım': 2000,
+        'Yeme-İçme': 4000,
+        'Sağlık': 1500,
+        'Eğlence': 2500,
+        'Alışveriş': 3500,
+        'Taksit / Kredi': 10000,
+        'Diğer': 1500
+      };
+
       function getSampleDebts() {
         return [
           { id: 'd1', direction: 'lent', person: 'Ahmet Yılmaz', type: 'nakit', bank: '', amount: 5000, paidAmount: 0, date: '2026-12-10', dueDate: '2026-12-30', status: 'pending', note: 'Elden acil nakit desteği verildi.' },
@@ -1100,7 +1344,11 @@
         payFilterType: 'all',
         debtViewMode: 'grouped',
         selectedDebtPerson: null,
-        modalDebtDir: 'lent'
+        modalDebtDir: 'lent',
+        privacyMode: false,
+        trendChartMode: 'bar',
+        notifPrefs: { enabled: true, lead: 'both', freq: 'once', customDate: '', time: '09:00', customNote: '', lastFiredDate: '' },
+        appLock: { enabled: false, pinHash: '', question: '', answerHash: '' }
       };
 
       let trendChartInstance = null;
@@ -1167,6 +1415,8 @@
             categories: state.categories,
             budgets: state.budgets,
             isSample: state.isSample,
+            notifPrefs: state.notifPrefs,
+            appLock: state.appLock,
             updatedAt: Date.now(),
             clientId: CLIENT_ID
           };
@@ -1201,9 +1451,11 @@
           if (Array.isArray(data.transactions)) state.transactions = data.transactions;
           if (Array.isArray(data.payments)) state.payments = data.payments;
           if (Array.isArray(data.debts)) state.debts = data.debts;
-          if (data.categories && data.categories.income && data.categories.expense) state.categories = data.categories;
+          if (data.categories && Array.isArray(data.categories.income) && data.categories.income.length > 0 && Array.isArray(data.categories.expense) && data.categories.expense.length > 0) state.categories = data.categories;
           if (data.budgets) state.budgets = data.budgets;
           state.isSample = Boolean(data.isSample);
+          if (data.notifPrefs) state.notifPrefs = { ...state.notifPrefs, ...data.notifPrefs };
+          if (data.appLock) state.appLock = { ...state.appLock, ...data.appLock };
           cloudReady = true;
           try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -1352,7 +1604,9 @@
             debts: state.debts,
             categories: state.categories,
             budgets: state.budgets,
-            isSample: state.isSample
+            isSample: state.isSample,
+            notifPrefs: state.notifPrefs,
+            appLock: state.appLock
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         } catch (err) {
@@ -1370,10 +1624,13 @@
               state.transactions = parsed.transactions;
               state.payments = Array.isArray(parsed.payments) ? parsed.payments : getSamplePayments();
               state.debts = Array.isArray(parsed.debts) ? parsed.debts : getSampleDebts();
-              state.categories = parsed.categories && parsed.categories.income && parsed.categories.expense
+              state.categories = parsed.categories && Array.isArray(parsed.categories.income) && parsed.categories.income.length > 0 && Array.isArray(parsed.categories.expense) && parsed.categories.expense.length > 0
                 ? parsed.categories
                 : JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
               state.budgets = parsed.budgets || { ...DEFAULT_BUDGETS };
+              if (parsed.notifPrefs) state.notifPrefs = { ...state.notifPrefs, ...parsed.notifPrefs };
+              if (parsed.appLock) state.appLock = { ...state.appLock, ...parsed.appLock };
+              state.privacyMode = localStorage.getItem('pararotam_privacy') === '1';
               state.isSample = Boolean(parsed.isSample);
               return;
             }
@@ -1392,7 +1649,7 @@
       }
 
       // Date & Currency Helpers
-      function formatCurrency(val) {
+      function formatCurrencyRaw(val) {
         const num = Number(val) || 0;
         return new Intl.NumberFormat('tr-TR', {
           style: 'currency',
@@ -1400,6 +1657,11 @@
           minimumFractionDigits: 2,
           maximumFractionDigits: 2
         }).format(num);
+      }
+
+      function formatCurrency(val) {
+        if (state.privacyMode) return '₺••••';
+        return formatCurrencyRaw(val);
       }
 
       function formatDateTR(isoDate) {
@@ -1579,7 +1841,7 @@
           headline.textContent = 'Önümüzdeki 7 gün içinde kritik ödeme görünmüyor 🎉';
         }
 
-        const displayItems = critical.length > 0 ? critical : pending.slice(0, 3);
+        const displayItems = pending; // All upcoming & overdue payments, horizontally scrollable
         if (displayItems.length === 0) {
           pillsContainer.innerHTML = `<span class="text-xs text-white/75">Yeni bir kredi taksiti, fatura veya abonelik ekleyerek takibi başlatabilirsin.</span>`;
           return;
@@ -1595,7 +1857,7 @@
               : 'bg-white/20 text-white';
 
           return `
-            <div class="shrink-0 bg-white/12 hover:bg-white/20 border border-white/15 backdrop-blur-sm rounded-2xl px-3.5 py-2.5 flex items-center gap-3 transition-colors min-w-[240px]">
+            <div data-action="open-payments-tab" class="shrink-0 snap-start cursor-pointer bg-white/12 hover:bg-white/20 border border-white/15 backdrop-blur-sm rounded-xl px-3 py-2 flex items-center gap-2.5 transition-colors min-w-[215px] sm:min-w-[235px]">
               <span class="text-xl leading-none">${meta.emoji}</span>
               <div class="min-w-0 flex-1">
                 <p class="text-xs font-bold text-white truncate">${escapeHtml(p.title)}</p>
@@ -1633,7 +1895,7 @@
         document.getElementById('kpi-income-count').textContent = `${mIncomeList.length} işlem`;
         document.getElementById('kpi-expense').textContent = formatCurrency(mExpense);
         document.getElementById('kpi-expense-count').textContent = `${mExpenseList.length} işlem`;
-        document.getElementById('kpi-savings-rate').textContent = `%${savingsRate}`;
+        document.getElementById('kpi-savings-rate').textContent = state.privacyMode ? '%••' : `%${savingsRate}`;
         document.getElementById('kpi-savings-rate').className = `text-2xl font-extrabold tabular-nums ${savingsRate >= 0 ? 'text-slate-900' : 'text-rose-600'}`;
         document.getElementById('kpi-savings-note').textContent = mIncome === 0
           ? 'Bu ay gelir kaydı yok'
@@ -1656,45 +1918,98 @@
           const d = new Date(state.year, state.month - i, 1);
           const y = d.getFullYear();
           const m = d.getMonth();
-          labels.push(`${MONTHS_TR[m].slice(0, 3)} ${String(y).slice(2)}`);
+          labels.push(`${MONTHS_TR[m].slice(0, 3)}`);
           const list = getTransactionsForMonth(y, m);
           incomeData.push(list.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount), 0));
           expenseData.push(list.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0));
         }
 
+        const ctx = canvas.getContext('2d');
+        const isLine = state.trendChartMode === 'line';
+        const incomeGrad = ctx.createLinearGradient(0, 0, 0, 150);
+        incomeGrad.addColorStop(0, isLine ? 'rgba(16,185,129,0.28)' : '#10b981');
+        incomeGrad.addColorStop(1, isLine ? 'rgba(16,185,129,0.01)' : '#6ee7b7');
+        const expenseGrad = ctx.createLinearGradient(0, 0, 0, 150);
+        expenseGrad.addColorStop(0, isLine ? 'rgba(244,63,94,0.26)' : '#f43f5e');
+        expenseGrad.addColorStop(1, isLine ? 'rgba(244,63,94,0.01)' : '#fda4af');
+
+        document.querySelectorAll('.trend-mode-btn').forEach(btn => {
+          const active = btn.getAttribute('data-trend-mode') === state.trendChartMode;
+          btn.className = active
+            ? 'trend-mode-btn px-2 py-0.5 rounded-md text-[10px] font-bold transition-all bg-white text-indigo-700 shadow-sm'
+            : 'trend-mode-btn px-2 py-0.5 rounded-md text-[10px] font-bold transition-all text-slate-500 hover:text-slate-700';
+        });
+
+        const datasets = isLine
+          ? [
+              { label: 'Gelir', data: incomeData, borderColor: '#10b981', backgroundColor: incomeGrad, borderWidth: 2.5, fill: true, tension: 0.42, pointRadius: 3, pointHoverRadius: 5, pointBackgroundColor: '#10b981', pointBorderColor: '#fff', pointBorderWidth: 1.5 },
+              { label: 'Gider', data: expenseData, borderColor: '#f43f5e', backgroundColor: expenseGrad, borderWidth: 2.5, fill: true, tension: 0.42, pointRadius: 3, pointHoverRadius: 5, pointBackgroundColor: '#f43f5e', pointBorderColor: '#fff', pointBorderWidth: 1.5 }
+            ]
+          : [
+              { label: 'Gelir', data: incomeData, backgroundColor: incomeGrad, borderRadius: 99, borderSkipped: false, maxBarThickness: 14, barPercentage: 0.72, categoryPercentage: 0.56 },
+              { label: 'Gider', data: expenseData, backgroundColor: expenseGrad, borderRadius: 99, borderSkipped: false, maxBarThickness: 14, barPercentage: 0.72, categoryPercentage: 0.56 }
+            ];
+
         if (trendChartInstance) trendChartInstance.destroy();
         trendChartInstance = new Chart(canvas, {
-          type: 'bar',
-          data: {
-            labels,
-            datasets: [
-              { label: 'Gelir', data: incomeData, backgroundColor: '#10b981', borderRadius: 8, maxBarThickness: 28 },
-              { label: 'Gider', data: expenseData, backgroundColor: '#f43f5e', borderRadius: 8, maxBarThickness: 28 }
-            ]
-          },
+          type: isLine ? 'line' : 'bar',
+          data: { labels, datasets },
           options: {
             responsive: true,
             maintainAspectRatio: false,
+            animation: { duration: 420, easing: 'easeOutQuart' },
             interaction: { mode: 'index', intersect: false },
             plugins: {
-              legend: { position: 'top', align: 'end', labels: { usePointStyle: true, boxWidth: 8 } },
-              tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${formatCurrency(ctx.raw)}` } }
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                padding: 10,
+                cornerRadius: 10,
+                titleFont: { size: 11, weight: 'bold' },
+                bodyFont: { size: 11 },
+                callbacks: { label: c => ` ${c.dataset.label}: ${formatCurrency(c.raw)}` }
+              }
             },
             scales: {
               y: {
                 beginAtZero: true,
+                border: { display: false, dash: [4, 4] },
                 grid: { color: '#f1f5f9' },
-                ticks: { callback: v => v >= 1000 ? `₺${(v / 1000).toFixed(0)}b` : `₺${v}` }
+                ticks: {
+                  maxTicksLimit: 4,
+                  font: { size: 10, weight: '500' },
+                  color: '#94a3b8',
+                  callback: v => state.privacyMode ? '•••' : (v >= 1000 ? `₺${(v / 1000).toFixed(v % 1000 === 0 ? 0 : 1)}b` : `₺${v}`)
+                }
               },
-              x: { grid: { display: false } }
+              x: {
+                border: { display: false },
+                grid: { display: false },
+                ticks: { font: { size: 11, weight: '600' }, color: '#64748b' }
+              }
             }
           }
         });
       }
 
+      function jumpToExpenseCategory(label) {
+        if (!label) return;
+        state.activeTab = 'transactions';
+        renderAll();
+        document.getElementById('filter-type').value = 'expense';
+        document.getElementById('filter-scope').value = 'month';
+        populateFilterCategories();
+        document.getElementById('filter-category').value = label;
+        renderTransactionsTable();
+        renderIcons();
+      }
+
       function renderCategoryChart(expenseList) {
         const canvas = document.getElementById('categoryChart');
+        const contentEl = document.getElementById('category-content');
         const emptyEl = document.getElementById('category-empty');
+        const legendEl = document.getElementById('category-legend');
+        const totalEl = document.getElementById('category-total');
         if (!canvas || typeof Chart === 'undefined') return;
 
         const map = {};
@@ -1704,8 +2019,9 @@
         const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
 
         if (entries.length === 0) {
-          canvas.classList.add('hidden');
-          emptyEl.classList.remove('hidden');
+          if (contentEl) contentEl.classList.add('hidden');
+          if (emptyEl) emptyEl.classList.remove('hidden');
+          if (legendEl) legendEl.innerHTML = '';
           if (categoryChartInstance) {
             categoryChartInstance.destroy();
             categoryChartInstance = null;
@@ -1713,8 +2029,52 @@
           return;
         }
 
-        canvas.classList.remove('hidden');
-        emptyEl.classList.add('hidden');
+        if (contentEl) contentEl.classList.remove('hidden');
+        if (emptyEl) emptyEl.classList.add('hidden');
+
+        const total = entries.reduce((s, e) => s + e[1], 0);
+        if (totalEl) {
+          if (state.privacyMode) {
+            totalEl.textContent = '₺••••';
+          } else if (total >= 100000) {
+            totalEl.textContent = `₺${(total / 1000).toFixed(0)}b`;
+          } else {
+            totalEl.textContent = formatCurrency(total).replace(',00', '');
+          }
+        }
+
+        // Compact legend: top 4 categories + optional 'Diğer' rollup
+        const topItems = entries.slice(0, 4).map(([label, amount], i) => ({
+          label,
+          amount,
+          color: CHART_COLORS[i % CHART_COLORS.length],
+          clickable: true
+        }));
+        const rest = entries.slice(4);
+        if (rest.length > 0) {
+          topItems.push({
+            label: `Diğer (${rest.length})`,
+            amount: rest.reduce((s, e) => s + e[1], 0),
+            color: '#cbd5e1',
+            clickable: false
+          });
+        }
+
+        if (legendEl) {
+          legendEl.innerHTML = topItems.map(item => {
+            const pct = total > 0 ? Math.round((item.amount / total) * 100) : 0;
+            const amountText = state.privacyMode ? '•••' : formatCurrency(item.amount).replace(',00', '');
+            return `<button type="button" ${item.clickable ? `data-cat-jump="${escapeHtml(item.label)}"` : 'disabled'} class="w-full flex items-center gap-2 text-left rounded-lg px-1.5 py-0.5 transition ${item.clickable ? 'hover:bg-slate-100/80 cursor-pointer' : 'cursor-default'}">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color}"></span>
+              <span class="text-[11px] font-semibold text-slate-700 truncate flex-1">${escapeHtml(item.label)}</span>
+              <span class="text-[10px] font-bold text-slate-400 tabular-nums shrink-0">%${pct}</span>
+              <span class="text-[11px] font-bold text-slate-800 tabular-nums shrink-0">${amountText}</span>
+            </button>`;
+          }).join('');
+          legendEl.querySelectorAll('[data-cat-jump]').forEach(btn => {
+            btn.addEventListener('click', () => jumpToExpenseCategory(btn.getAttribute('data-cat-jump')));
+          });
+        }
 
         if (categoryChartInstance) categoryChartInstance.destroy();
         categoryChartInstance = new Chart(canvas, {
@@ -1724,17 +2084,29 @@
             datasets: [{
               data: entries.map(e => e[1]),
               backgroundColor: entries.map((_, i) => CHART_COLORS[i % CHART_COLORS.length]),
-              borderWidth: 3,
-              borderColor: '#ffffff'
+              borderWidth: 2,
+              borderColor: '#ffffff',
+              hoverOffset: 5
             }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            cutout: '66%',
+            cutout: '74%',
+            onClick: (evt, elems) => {
+              if (!elems || !elems.length) return;
+              const label = entries[elems[0].index] && entries[elems[0].index][0];
+              jumpToExpenseCategory(label);
+            },
             plugins: {
-              legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, padding: 12, font: { size: 11 } } },
-              tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${formatCurrency(ctx.raw)}` } }
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                padding: 8,
+                cornerRadius: 8,
+                bodyFont: { size: 11 },
+                callbacks: { label: c => ` ${c.label}: ${formatCurrency(c.raw)}` }
+              }
             }
           }
         });
@@ -1753,7 +2125,7 @@
           const isInc = tx.type === 'income';
           const emoji = CATEGORY_EMOJI[tx.category] || (isInc ? '💰' : '💸');
           return `
-            <div class="px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-indigo-50/30 transition-colors">
+            <button type="button" data-action="open-tx" data-id="${escapeHtml(tx.id)}" class="w-full text-left px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-indigo-50/40 transition-colors">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-2xl shrink-0 flex items-center justify-center text-lg ${isInc ? 'bg-emerald-50' : 'bg-slate-100'}">
                   ${emoji}
@@ -1767,7 +2139,7 @@
                 <p class="text-sm font-bold tabular-nums ${isInc ? 'text-emerald-600' : 'text-rose-600'}">${isInc ? '+' : '-'}${formatCurrency(tx.amount)}</p>
                 <p class="text-[11px] text-slate-400">${escapeHtml(tx.method || '')}</p>
               </div>
-            </div>`;
+            </button>`;
         }).join('');
       }
 
@@ -2561,6 +2933,12 @@
         let totalLimit = 0;
         let totalSpent = 0;
 
+        if (!state.categories || !Array.isArray(state.categories.expense) || state.categories.expense.length === 0) {
+          state.categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+        }
+        if (!state.budgets || Object.keys(state.budgets).length === 0) {
+          state.budgets = { ...DEFAULT_BUDGETS };
+        }
         const grid = document.getElementById('budget-grid');
         grid.innerHTML = state.categories.expense.map(cat => {
           const limit = Number(state.budgets[cat] || 0);
@@ -2714,30 +3092,198 @@
       }
 
       // Export helpers
+      function csvRow(values) {
+        return values.map(val => `"${String(val ?? '').replace(/"/g, '""')}"`).join(';');
+      }
+
+      function csvNum(n) {
+        return String(Number(n || 0)).replace('.', ',');
+      }
+
+      function downloadCSVFile(filename, lines, toastMsg) {
+        const csv = '\uFEFF' + lines.join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(toastMsg);
+      }
+
       function exportCSV() {
         const headers = ['Tarih', 'Tür', 'Kategori', 'Açıklama', 'Yöntem', 'Tutar (TRY)'];
         const rows = [...state.transactions]
           .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
-          .map(t => [
+          .map(t => csvRow([
             t.date,
             t.type === 'income' ? 'Gelir' : 'Gider',
             t.category,
             t.desc,
             t.method || '',
-            String(t.amount).replace('.', ',')
-          ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(';'));
+            csvNum(t.amount)
+          ]));
+        downloadCSVFile(`pararotam-islemler-${getMonthKey(state.year, state.month)}.csv`, [csvRow(headers), ...rows], 'İşlemler CSV olarak indirildi');
+      }
 
-        const csv = '\uFEFF' + [headers.join(';'), ...rows].join('\n');
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `pararotam-rapor-${getMonthKey(state.year, state.month)}.csv`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast('CSV dosyası indirildi');
+      function exportDashboardCSV() {
+        const monthKey = getMonthKey(state.year, state.month);
+        const monthTx = getTransactionsForMonth(state.year, state.month);
+        const totalInc = monthTx.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount), 0);
+        const totalExp = monthTx.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0);
+        const net = totalInc - totalExp;
+        const rate = totalInc > 0 ? Math.round(((totalInc - totalExp) / totalInc) * 100) : 0;
+
+        const lines = [];
+        lines.push(csvRow(['ÖZET RAPOR', `${MONTHS_TR[state.month]} ${state.year}`]));
+        lines.push(csvRow(['Metrik', 'Değer']));
+        lines.push(csvRow(['Aylık Gelir (TRY)', csvNum(totalInc)]));
+        lines.push(csvRow(['Aylık Gider (TRY)', csvNum(totalExp)]));
+        lines.push(csvRow(['Net Bakiye (TRY)', csvNum(net)]));
+        lines.push(csvRow(['Tasarruf Oranı (%)', rate]));
+        lines.push('');
+
+        // Category breakdown
+        const catMap = {};
+        monthTx.filter(t => t.type === 'expense').forEach(t => {
+          catMap[t.category] = (catMap[t.category] || 0) + Number(t.amount);
+        });
+        lines.push(csvRow(['KATEGORİ DAĞILIMI (GİDERLER)']));
+        lines.push(csvRow(['Kategori', 'Tutar (TRY)', 'Oran (%)']));
+        Object.entries(catMap).sort((a, b) => b[1] - a[1]).forEach(([cat, amt]) => {
+          const pct = totalExp > 0 ? Math.round((amt / totalExp) * 100) : 0;
+          lines.push(csvRow([cat, csvNum(amt), pct]));
+        });
+        lines.push('');
+
+        // Pending payments
+        const pendingPay = (state.payments || []).filter(p => p.status !== 'paid').sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || ''));
+        lines.push(csvRow(['YAKLAŞAN ÖDEMELER']));
+        lines.push(csvRow(['Başlık', 'Tür', 'Vade Tarihi', 'Tutar (TRY)']));
+        pendingPay.forEach(p => {
+          lines.push(csvRow([p.title || '', getPaymentTypeMeta(p.type).label, p.dueDate || '', csvNum(p.amount)]));
+        });
+        lines.push('');
+
+        // Month transactions
+        lines.push(csvRow(['SEÇİLİ AYIN İŞLEMLERİ']));
+        lines.push(csvRow(['Tarih', 'Tür', 'Kategori', 'Açıklama', 'Yöntem', 'Tutar (TRY)']));
+        [...monthTx].sort((a, b) => (b.date || '').localeCompare(a.date || '')).forEach(t => {
+          lines.push(csvRow([t.date, t.type === 'income' ? 'Gelir' : 'Gider', t.category, t.desc, t.method || '', csvNum(t.amount)]));
+        });
+
+        downloadCSVFile(`pararotam-ozet-${monthKey}.csv`, lines, 'Özet raporu CSV olarak indirildi');
+      }
+
+      function exportPaymentsCSV() {
+        const headers = ['Başlık', 'Tür', 'Kurum', 'Vade Tarihi', 'Tutar (TRY)', 'Taksit', 'Tekrar', 'Durum', 'Oto Gider'];
+        const repeatMap = { once: 'Tek Sefer', monthly: 'Aylık', yearly: 'Yıllık' };
+        const rows = [...(state.payments || [])]
+          .sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || ''))
+          .map(p => {
+            const inst = Number(p.instTotal || 0) > 0 ? `${p.instCurrent || 0}/${p.instTotal}` : '-';
+            const st = p.status === 'paid' ? 'Ödendi' : ((p.dueDate && p.dueDate < TODAY_ISO) ? 'Gecikmiş' : 'Bekliyor');
+            return csvRow([
+              p.title || '',
+              getPaymentTypeMeta(p.type).label,
+              p.institution || '',
+              p.dueDate || '',
+              csvNum(p.amount),
+              inst,
+              repeatMap[p.repeat] || p.repeat || '',
+              st,
+              p.autoLog ? 'Evet' : 'Hayır'
+            ]);
+          });
+        downloadCSVFile(`pararotam-odemeler-${TODAY_ISO}.csv`, [csvRow(headers), ...rows], 'Ödemelerim CSV olarak indirildi');
+      }
+
+      function exportBudgetsCSV() {
+        const monthKey = getMonthKey(state.year, state.month);
+        const monthExpenses = getTransactionsForMonth(state.year, state.month).filter(t => t.type === 'expense');
+        const spentMap = {};
+        monthExpenses.forEach(t => {
+          spentMap[t.category] = (spentMap[t.category] || 0) + Number(t.amount);
+        });
+        const expCats = (state.categories && Array.isArray(state.categories.expense) && state.categories.expense.length > 0)
+          ? state.categories.expense
+          : DEFAULT_CATEGORIES.expense;
+
+        const headers = ['Kategori', 'Dönem', 'Bütçe Limiti (TRY)', 'Harcanan (TRY)', 'Kalan (TRY)', 'Kullanım Oranı (%)'];
+        const rows = expCats.map(cat => {
+          const limit = Number((state.budgets && state.budgets[cat]) || 0);
+          const spent = Number(spentMap[cat] || 0);
+          const rem = limit - spent;
+          const pct = limit > 0 ? Math.round((spent / limit) * 100) : 0;
+          return csvRow([cat, `${MONTHS_TR[state.month]} ${state.year}`, csvNum(limit), csvNum(spent), csvNum(rem), pct]);
+        });
+        downloadCSVFile(`pararotam-butce-${monthKey}.csv`, [csvRow(headers), ...rows], 'Bütçe tablosu CSV olarak indirildi');
+      }
+
+      function exportAllCSV() {
+        const lines = [];
+        lines.push(csvRow(['PARAROTAM - TÜM VERİLER DIŞA AKTARIMI']));
+        lines.push(csvRow(['Dışa Aktarma Tarihi', new Date().toLocaleString('tr-TR')]));
+        lines.push(csvRow(['İşlem Sayısı', (state.transactions || []).length]));
+        lines.push(csvRow(['Ödeme Planı Sayısı', (state.payments || []).length]));
+        lines.push(csvRow(['Borç-Alacak Sayısı', (state.debts || []).length]));
+        lines.push('');
+
+        // 1. Transactions
+        lines.push(csvRow(['=== 1. İŞLEMLER (GELİR & GİDER) ===']));
+        lines.push(csvRow(['Tarih', 'Tür', 'Kategori', 'Açıklama', 'Yöntem', 'Tutar (TRY)']));
+        [...(state.transactions || [])].sort((a, b) => (b.date || '').localeCompare(a.date || '')).forEach(t => {
+          lines.push(csvRow([t.date, t.type === 'income' ? 'Gelir' : 'Gider', t.category, t.desc, t.method || '', csvNum(t.amount)]));
+        });
+        lines.push('');
+
+        // 2. Payments
+        lines.push(csvRow(['=== 2. ÖDEMELERİM & TAKSİTLER ===']));
+        lines.push(csvRow(['Başlık', 'Tür', 'Kurum', 'Vade Tarihi', 'Tutar (TRY)', 'Taksit', 'Tekrar', 'Durum', 'Oto Gider']));
+        const repeatMap = { once: 'Tek Sefer', monthly: 'Aylık', yearly: 'Yıllık' };
+        [...(state.payments || [])].sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || '')).forEach(p => {
+          const inst = Number(p.instTotal || 0) > 0 ? `${p.instCurrent || 0}/${p.instTotal}` : '-';
+          const st = p.status === 'paid' ? 'Ödendi' : ((p.dueDate && p.dueDate < TODAY_ISO) ? 'Gecikmiş' : 'Bekliyor');
+          lines.push(csvRow([p.title || '', getPaymentTypeMeta(p.type).label, p.institution || '', p.dueDate || '', csvNum(p.amount), inst, repeatMap[p.repeat] || p.repeat || '', st, p.autoLog ? 'Evet' : 'Hayır']));
+        });
+        lines.push('');
+
+        // 3. Debts
+        lines.push(csvRow(['=== 3. BORÇ-ALACAK KAYITLARI ===']));
+        lines.push(csvRow(['Tarih', 'Yön', 'Kişi', 'Tür', 'Banka', 'Durum', 'Tutar (TRY)', 'Ödenen (TRY)', 'Kalan (TRY)', 'Vade', 'Açıklama']));
+        const dStatusMap = { pending: 'Bekliyor', partial: 'Kısmi Ödendi', collected: 'Tamamlandı' };
+        [...(state.debts || [])].forEach(d => {
+          const amt = Number(d.amount || 0);
+          const paid = d.status === 'collected' ? amt : Math.min(Number(d.paidAmount || 0), amt);
+          const rem = Math.max(0, amt - paid);
+          lines.push(csvRow([d.date || '', getDebtDirection(d) === 'borrowed' ? 'Borcum' : 'Alacağım', d.person || '', getDebtTypeMeta(d.type).label, d.bank || '', dStatusMap[d.status] || d.status, csvNum(amt), csvNum(paid), csvNum(rem), d.dueDate || '', d.note || '']));
+        });
+        lines.push('');
+
+        // 4. Budgets
+        lines.push(csvRow(['=== 4. BÜTÇE LİMİTLERİ ===']));
+        lines.push(csvRow(['Kategori', 'Aylık Limit (TRY)']));
+        const expCats = (state.categories && Array.isArray(state.categories.expense) && state.categories.expense.length > 0)
+          ? state.categories.expense
+          : DEFAULT_CATEGORIES.expense;
+        expCats.forEach(cat => {
+          lines.push(csvRow([cat, csvNum((state.budgets && state.budgets[cat]) || 0)]));
+        });
+        lines.push('');
+
+        // 5. Categories
+        lines.push(csvRow(['=== 5. KATEGORİLER ===']));
+        lines.push(csvRow(['Tür', 'Kategori']));
+        const incCats = (state.categories && Array.isArray(state.categories.income) && state.categories.income.length > 0)
+          ? state.categories.income
+          : DEFAULT_CATEGORIES.income;
+        incCats.forEach(cat => lines.push(csvRow(['Gelir', cat])));
+        expCats.forEach(cat => lines.push(csvRow(['Gider', cat])));
+
+        downloadCSVFile(`pararotam-tum-veriler-${TODAY_ISO}.csv`, lines, 'Tüm uygulama verileri CSV olarak indirildi');
       }
 
       function exportJSON() {
@@ -2747,18 +3293,171 @@
           payments: state.payments,
           debts: state.debts,
           categories: state.categories,
-          budgets: state.budgets
+          budgets: state.budgets,
+          notifPrefs: state.notifPrefs
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `pararotam-yedek-${getMonthKey(state.year, state.month)}.json`;
+        a.download = `pararotam-tum-yedek-${TODAY_ISO}.json`;
         document.body.appendChild(a);
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        showToast('JSON yedeği indirildi');
+        showToast('Tüm veriler JSON yedeği olarak indirildi');
+      }
+
+      // Privacy Toggle
+      function updatePrivacyUI() {
+        const icon = document.getElementById('privacy-icon');
+        if (icon) icon.setAttribute('data-lucide', state.privacyMode ? 'eye-off' : 'eye');
+        const btn = document.getElementById('btn-toggle-privacy');
+        if (btn) {
+          btn.classList.toggle('bg-indigo-50', state.privacyMode);
+          btn.classList.toggle('text-indigo-700', state.privacyMode);
+          btn.classList.toggle('border-indigo-200', state.privacyMode);
+        }
+      }
+
+      function togglePrivacyMode() {
+        state.privacyMode = !state.privacyMode;
+        try { localStorage.setItem('pararotam_privacy', state.privacyMode ? '1' : '0'); } catch (e) {}
+        updatePrivacyUI();
+        renderAll();
+        showToast(state.privacyMode ? 'Tutarlar gizlendi' : 'Tutarlar gösteriliyor', 'info');
+      }
+
+      // Password Hashing (SHA-256 with safe fallback)
+      async function hashSecret(str) {
+        const normalized = String(str || '').trim();
+        try {
+          if (window.crypto && window.crypto.subtle) {
+            const buf = new TextEncoder().encode('pararotam_salt_' + normalized);
+            const digest = await window.crypto.subtle.digest('SHA-256', buf);
+            return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+          }
+        } catch (e) {}
+        // Fallback deterministic hash for non-HTTPS preview contexts
+        let h = 2166136261;
+        for (let i = 0; i < normalized.length; i++) {
+          h ^= normalized.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return 'fb_' + (h >>> 0).toString(16);
+      }
+
+      function updateSecurityUI() {
+        const enabled = Boolean(state.appLock && state.appLock.enabled && state.appLock.pinHash);
+        const statusEl = document.getElementById('security-status-text');
+        const btnLockNow = document.getElementById('btn-lock-now');
+        const btnDisable = document.getElementById('btn-disable-lock');
+        const headerLock = document.getElementById('btn-header-lock');
+
+        if (statusEl) {
+          statusEl.textContent = enabled
+            ? `Uygulama kilidi AKTİF. Güvenlik sorusu: "${state.appLock.question}"`
+            : 'Uygulama kilidi kapalı. İstersen girişe şifre koyabilirsin.';
+        }
+        if (btnLockNow) btnLockNow.classList.toggle('hidden', !enabled);
+        if (btnDisable) btnDisable.classList.toggle('hidden', !enabled);
+        if (headerLock) headerLock.classList.toggle('hidden', !enabled);
+      }
+
+      function showLockScreen() {
+        if (!state.appLock || !state.appLock.enabled || !state.appLock.pinHash) return;
+        document.getElementById('form-unlock').classList.remove('hidden');
+        document.getElementById('form-forgot-reset').classList.add('hidden');
+        document.getElementById('unlock-error').classList.add('hidden');
+        document.getElementById('unlock-pin-input').value = '';
+        document.getElementById('app-lock-screen').classList.remove('hidden');
+      }
+
+      function hideLockScreen() {
+        document.getElementById('app-lock-screen').classList.add('hidden');
+      }
+
+      // Notification & Reminder Preferences Modal
+      function updateNotifModalUI() {
+        const permEl = document.getElementById('notif-perm-text');
+        const reqBtn = document.getElementById('btn-notif-request-perm');
+        if (permEl) {
+          if (!('Notification' in window)) {
+            permEl.textContent = 'Bu tarayıcı bildirimleri desteklemiyor.';
+            if (reqBtn) reqBtn.classList.add('hidden');
+          } else if (Notification.permission === 'granted') {
+            permEl.textContent = 'İzin verildi — bildirimler aktif.';
+            if (reqBtn) reqBtn.classList.add('hidden');
+          } else if (Notification.permission === 'denied') {
+            permEl.textContent = 'Tarayıcı ayarlarından engellenmiş.';
+            if (reqBtn) reqBtn.classList.add('hidden');
+          } else {
+            permEl.textContent = 'Henüz izin verilmedi.';
+            if (reqBtn) reqBtn.classList.remove('hidden');
+          }
+        }
+        const p = state.notifPrefs || {};
+        const elEn = document.getElementById('notif-enabled');
+        if (elEn) elEn.checked = p.enabled !== false;
+        const elLead = document.getElementById('notif-lead');
+        if (elLead) elLead.value = p.lead || 'both';
+        const elFreq = document.getElementById('notif-freq');
+        if (elFreq) elFreq.value = p.freq || 'once';
+        const elDate = document.getElementById('notif-custom-date');
+        if (elDate) elDate.value = p.customDate || '';
+        const elTime = document.getElementById('notif-time');
+        if (elTime) elTime.value = p.time || '09:00';
+        const elNote = document.getElementById('notif-custom-note');
+        if (elNote) elNote.value = p.customNote || '';
+
+        const sSummary = document.getElementById('settings-notif-summary');
+        if (sSummary) {
+          const leadMap = { day_of: 'Ödeme günü sabahı', '1_day': '1 gün önce', both: '1 gün önce ve ödeme günü', '3_days': '3 gün öncesinden' };
+          sSummary.textContent = p.enabled === false
+            ? 'Otomatik hatırlatıcılar kapalı.'
+            : `Aktif: ${leadMap[p.lead] || 'Ödeme günü'} (${p.time || '09:00'})${p.customDate ? ' · Özel: ' + formatDateTR(p.customDate) : ''}`;
+        }
+      }
+
+      function openNotifModal() {
+        updateNotifModalUI();
+        document.getElementById('notif-modal').classList.remove('hidden');
+        renderIcons();
+      }
+
+      function closeNotifModal() {
+        document.getElementById('notif-modal').classList.add('hidden');
+      }
+
+      function checkAutoPaymentReminder() {
+        const p = state.notifPrefs || {};
+        if (!p.enabled) return;
+        const today = new Date().toISOString().slice(0, 10);
+        if (p.lastFiredDate === today) return;
+
+        // Custom date reminder
+        const customHit = p.customDate && p.customDate === today;
+
+        const maxDays = p.lead === 'day_of' ? 0 : p.lead === '3_days' ? 3 : 1;
+        const matching = state.payments
+          .filter(item => item.status !== 'paid')
+          .map(item => ({ ...item, days: daysUntil(item.dueDate) }))
+          .filter(item => item.days <= maxDays);
+
+        if (!customHit && matching.length === 0) return;
+
+        state.notifPrefs.lastFiredDate = today;
+        saveState();
+
+        const title = 'ParaRotam — Ödeme Hatırlatıcısı';
+        const body = customHit && p.customNote
+          ? p.customNote
+          : `${matching.length} yaklaşan/gecikmiş ödemen var! İlk sırada: ${matching[0].title} (${getDueBadgeText(matching[0].days)}).`;
+
+        showToast(body, 'info');
+        if ('Notification' in window && Notification.permission === 'granted') {
+          try { new Notification(title, { body }); } catch (e) {}
+        }
       }
 
       // Notifications & Calendar Reminders
@@ -2857,6 +3556,178 @@
           });
         });
 
+        // Brand Logo -> Home
+        document.getElementById('btn-brand-home').addEventListener('click', () => {
+          state.activeTab = 'dashboard';
+          state.selectedDebtPerson = null;
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Privacy Eye Toggle
+        document.getElementById('btn-toggle-privacy').addEventListener('click', togglePrivacyMode);
+
+        // Header quick lock button
+        document.getElementById('btn-header-lock').addEventListener('click', showLockScreen);
+
+        // Clickable KPI Cards
+        document.querySelectorAll('[data-kpi-nav]').forEach(card => {
+          card.addEventListener('click', () => {
+            const target = card.dataset.kpiNav;
+            if (target === 'budget') {
+              state.activeTab = 'budgets';
+              renderAll();
+            } else {
+              state.activeTab = 'transactions';
+              renderAll();
+              if (target === 'balance') {
+                document.getElementById('filter-type').value = 'all';
+                document.getElementById('filter-scope').value = 'all';
+              } else if (target === 'income') {
+                document.getElementById('filter-type').value = 'income';
+                document.getElementById('filter-scope').value = 'month';
+              } else if (target === 'expense') {
+                document.getElementById('filter-type').value = 'expense';
+                document.getElementById('filter-scope').value = 'month';
+              }
+              document.getElementById('filter-category').value = 'all';
+              renderTransactionsTable();
+              renderIcons();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+
+        // Clickable Recent Transactions rows
+        document.getElementById('recent-list').addEventListener('click', e => {
+          const btn = e.target.closest('button[data-action="open-tx"]');
+          if (!btn) return;
+          const tx = state.transactions.find(t => t.id === btn.dataset.id);
+          if (tx) openTxModal(tx);
+        });
+
+        // Notification Settings Modal bindings
+        document.getElementById('btn-settings-open-notif').addEventListener('click', openNotifModal);
+        document.getElementById('btn-close-notif-modal').addEventListener('click', closeNotifModal);
+        document.getElementById('notif-modal').addEventListener('click', e => {
+          if (e.target.id === 'notif-modal') closeNotifModal();
+        });
+        document.getElementById('btn-notif-request-perm').addEventListener('click', () => {
+          requestNotifications();
+          setTimeout(updateNotifModalUI, 600);
+        });
+        document.getElementById('btn-notif-test').addEventListener('click', () => {
+          if ('Notification' in window && Notification.permission === 'granted') {
+            sendPaymentNotification(true);
+          } else {
+            showToast('Test hatırlatması: Yaklaşan ödemelerini kontrol et!', 'info');
+          }
+        });
+        document.getElementById('form-notif-prefs').addEventListener('submit', e => {
+          e.preventDefault();
+          state.notifPrefs = {
+            ...state.notifPrefs,
+            enabled: document.getElementById('notif-enabled').checked,
+            lead: document.getElementById('notif-lead').value,
+            freq: document.getElementById('notif-freq').value,
+            customDate: document.getElementById('notif-custom-date').value,
+            time: document.getElementById('notif-time').value || '09:00',
+            customNote: document.getElementById('notif-custom-note').value.trim(),
+            lastFiredDate: ''
+          };
+          saveState();
+          updateNotifModalUI();
+          closeNotifModal();
+          showToast('Hatırlatıcı ayarları kaydedildi! 🔔');
+        });
+
+        // Security Lock Form & Buttons
+        document.getElementById('form-security-lock').addEventListener('submit', async e => {
+          e.preventDefault();
+          const pin = document.getElementById('sec-new-pin').value;
+          const pin2 = document.getElementById('sec-new-pin-confirm').value;
+          const question = document.getElementById('sec-question').value;
+          const answer = document.getElementById('sec-answer').value.trim().toLowerCase();
+
+          if (!pin || pin.length < 4) {
+            showToast('Şifre en az 4 karakter olmalıdır.', 'error');
+            return;
+          }
+          if (pin !== pin2) {
+            showToast('Şifreler birbiriyle eşleşmiyor.', 'error');
+            return;
+          }
+          if (!answer) {
+            showToast('Şifremi Unuttum için bir güvenlik cevabı girin.', 'error');
+            return;
+          }
+          const pinHash = await hashSecret(pin);
+          const answerHash = await hashSecret(answer);
+          state.appLock = { enabled: true, pinHash, question, answerHash };
+          saveState();
+          updateSecurityUI();
+          renderIcons();
+          document.getElementById('form-security-lock').reset();
+          showToast('Uygulama kilidi etkinleştirildi 🔒');
+        });
+
+        document.getElementById('btn-lock-now').addEventListener('click', showLockScreen);
+        document.getElementById('btn-disable-lock').addEventListener('click', () => {
+          openConfirm('Uygulama Kilidini Kapat', 'Girişte şifre sorulması kapatılacak. Emin misiniz?', () => {
+            state.appLock = { enabled: false, pinHash: '', question: '', answerHash: '' };
+            saveState();
+            updateSecurityUI();
+            renderIcons();
+            showToast('Uygulama kilidi kapatıldı', 'info');
+          });
+        });
+
+        // Lock Screen Unlock & Forgot Password
+        document.getElementById('form-unlock').addEventListener('submit', async e => {
+          e.preventDefault();
+          const pin = document.getElementById('unlock-pin-input').value;
+          const hashed = await hashSecret(pin);
+          if (hashed === state.appLock.pinHash) {
+            document.getElementById('unlock-error').classList.add('hidden');
+            hideLockScreen();
+          } else {
+            document.getElementById('unlock-error').classList.remove('hidden');
+          }
+        });
+
+        document.getElementById('btn-show-forgot').addEventListener('click', () => {
+          document.getElementById('forgot-question-text').textContent = state.appLock.question || 'Güvenlik sorusu';
+          document.getElementById('forgot-error').classList.add('hidden');
+          document.getElementById('forgot-answer-input').value = '';
+          document.getElementById('forgot-new-pin').value = '';
+          document.getElementById('form-unlock').classList.add('hidden');
+          document.getElementById('form-forgot-reset').classList.remove('hidden');
+        });
+
+        document.getElementById('btn-back-to-unlock').addEventListener('click', () => {
+          document.getElementById('form-forgot-reset').classList.add('hidden');
+          document.getElementById('form-unlock').classList.remove('hidden');
+        });
+
+        document.getElementById('form-forgot-reset').addEventListener('submit', async e => {
+          e.preventDefault();
+          const ans = document.getElementById('forgot-answer-input').value.trim().toLowerCase();
+          const newPin = document.getElementById('forgot-new-pin').value;
+          if (newPin.length < 4) {
+            showToast('Yeni şifre en az 4 karakter olmalıdır.', 'error');
+            return;
+          }
+          const ansHash = await hashSecret(ans);
+          if (ansHash !== state.appLock.answerHash) {
+            document.getElementById('forgot-error').classList.remove('hidden');
+            return;
+          }
+          state.appLock.pinHash = await hashSecret(newPin);
+          saveState();
+          hideLockScreen();
+          showToast('Şifreniz sıfırlandı ve giriş yapıldı! 🎉');
+        });
+
         document.getElementById('btn-header-auth').addEventListener('click', () => {
           if (currentUser) {
             state.activeTab = 'settings';
@@ -2886,15 +3757,23 @@
           renderAll();
         });
 
-        document.getElementById('btn-enable-notifications').addEventListener('click', requestNotifications);
+        document.getElementById('btn-enable-notifications').addEventListener('click', openNotifModal);
         document.getElementById('btn-live-quick-add-pay').addEventListener('click', () => openPaymentModal(null));
         document.getElementById('btn-open-new-payment').addEventListener('click', () => openPaymentModal(null));
 
         // Quick pay button inside live bar
         document.getElementById('live-payments-pills').addEventListener('click', e => {
           const btn = e.target.closest('button[data-action="quick-pay"]');
-          if (!btn) return;
-          markPaymentPaid(btn.dataset.id);
+          if (btn) {
+            markPaymentPaid(btn.dataset.id);
+            return;
+          }
+          const card = e.target.closest('[data-action="open-payments-tab"]');
+          if (card) {
+            state.activeTab = 'payments';
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
         });
 
         // Month navigation
@@ -3285,7 +4164,24 @@
           });
         });
 
-        // Export & Import
+        // Export & Import (per-page & full app)
+        const radarPills = document.getElementById('live-payments-pills');
+        const radarLeft = document.getElementById('btn-radar-scroll-left');
+        const radarRight = document.getElementById('btn-radar-scroll-right');
+        if (radarLeft && radarPills) radarLeft.addEventListener('click', () => radarPills.scrollBy({ left: -240, behavior: 'smooth' }));
+        if (radarRight && radarPills) radarRight.addEventListener('click', () => radarPills.scrollBy({ left: 240, behavior: 'smooth' }));
+
+        document.querySelectorAll('.trend-mode-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.trendChartMode = btn.getAttribute('data-trend-mode') || 'bar';
+            renderTrendChart();
+          });
+        });
+
+        document.getElementById('btn-dashboard-export-csv').addEventListener('click', exportDashboardCSV);
+        document.getElementById('btn-payments-export-csv').addEventListener('click', exportPaymentsCSV);
+        document.getElementById('btn-budgets-export-csv').addEventListener('click', exportBudgetsCSV);
+        document.getElementById('btn-export-all-csv').addEventListener('click', exportAllCSV);
         document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
         document.getElementById('btn-export-json').addEventListener('click', exportJSON);
 
@@ -3351,9 +4247,14 @@
       function startApp() {
         try { loadState(); } catch (e) {}
         try { bindEvents(); } catch (e) {}
+        try { updatePrivacyUI(); } catch (e) {}
+        try { updateSecurityUI(); } catch (e) {}
         try { updateNotifButtonUI(); } catch (e) {}
+        try { updateNotifModalUI(); } catch (e) {}
         try { renderAll(); } catch (e) {}
+        try { if (state.appLock && state.appLock.enabled && state.appLock.pinHash) showLockScreen(); } catch (e) {}
         try { initFirebase(); } catch (e) {}
+        try { setTimeout(checkAutoPaymentReminder, 1200); } catch (e) {}
       }
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', startApp);
