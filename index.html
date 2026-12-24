@@ -74,6 +74,110 @@
     @media (max-width: 640px) {
       input, select, textarea { font-size: 16px !important; }
     }
+    @keyframes tabSlideInRight {
+      from { opacity: 0.2; transform: translateX(36px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes tabSlideInLeft {
+      from { opacity: 0.2; transform: translateX(-36px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .tab-anim-right {
+      animation: tabSlideInRight 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+    .tab-anim-left {
+      animation: tabSlideInLeft 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+    .tab-dragging {
+      transition: none !important;
+      will-change: transform, opacity;
+    }
+    .tab-snap-back {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    /* Dynamic Color Palettes (controlled via body[data-palette]) */
+    body[data-palette="ocean"] .hero-gradient { background: linear-gradient(135deg, #0284c7 0%, #2563eb 55%, #06b6d4 100%) !important; }
+    body[data-palette="ocean"] .live-bar-bg { background: linear-gradient(125deg, #082f49 0%, #075985 52%, #0284c7 100%) !important; }
+
+    body[data-palette="emerald"] .hero-gradient { background: linear-gradient(135deg, #059669 0%, #0d9488 55%, #10b981 100%) !important; }
+    body[data-palette="emerald"] .live-bar-bg { background: linear-gradient(125deg, #022c22 0%, #065f46 52%, #0f766e 100%) !important; }
+
+    body[data-palette="sunset"] .hero-gradient { background: linear-gradient(135deg, #ea580c 0%, #e11d48 55%, #c026d3 100%) !important; }
+    body[data-palette="sunset"] .live-bar-bg { background: linear-gradient(125deg, #431407 0%, #9a3412 50%, #9f1239 100%) !important; }
+
+    body[data-palette="royal"] .hero-gradient { background: linear-gradient(135deg, #4338ca 0%, #6d28d9 52%, #a21caf 100%) !important; }
+    body[data-palette="royal"] .live-bar-bg { background: linear-gradient(125deg, #1e1b4b 0%, #3b0764 52%, #701a75 100%) !important; }
+
+    body[data-palette="slate"] .hero-gradient { background: linear-gradient(135deg, #1e293b 0%, #334155 55%, #475569 100%) !important; }
+    body[data-palette="slate"] .live-bar-bg { background: linear-gradient(125deg, #0f172a 0%, #1e293b 52%, #334155 100%) !important; }
+
+    /* Phone-like Edit Mode */
+    .dash-edit-bar { display: none; }
+    body.edit-mode .dash-edit-bar { display: flex; }
+    body.edit-mode [data-dash-block] {
+      position: relative;
+      outline: 2px dashed rgba(99, 102, 241, 0.55);
+      outline-offset: 4px;
+      border-radius: 1rem;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    body.edit-mode [data-dash-block].dash-hidden-block {
+      display: block !important;
+      opacity: 0.42;
+      filter: grayscale(0.4);
+    }
+    body:not(.edit-mode) [data-dash-block].dash-hidden-block {
+      display: none !important;
+    }
+    details.settings-acc > summary { list-style: none; }
+    details.settings-acc > summary::-webkit-details-marker { display: none; }
+    details.settings-acc[open] .acc-chevron { transform: rotate(180deg); }
+    body.edit-mode [data-edit-block] {
+      position: relative;
+      outline: 2px dashed rgba(99, 102, 241, 0.52);
+      outline-offset: 4px;
+      border-radius: 1rem;
+      transition: opacity 0.18s ease, box-shadow 0.18s ease;
+    }
+    body.edit-mode [data-edit-block].drag-active {
+      opacity: 0.85;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.22);
+      z-index: 35;
+      transform: scale(1.01);
+    }
+    body.edit-mode [data-edit-block].dash-hidden-block {
+      display: block !important;
+      opacity: 0.4;
+      filter: grayscale(0.45);
+    }
+    body:not(.edit-mode) [data-edit-block].dash-hidden-block {
+      display: none !important;
+    }
+    body.edit-mode .edit-block-bar { display: flex; }
+    .edit-block-bar { display: none; }
+    .edit-resize-handle { display: none; }
+    body.edit-mode .edit-resize-handle {
+      display: flex;
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: #4f46e5;
+      color: #fff;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      cursor: nwse-resize;
+      touch-action: none;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.35);
+      z-index: 20;
+    }
+    .edit-drag-handle { cursor: grab; touch-action: none; }
+    .edit-drag-handle:active { cursor: grabbing; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -181,9 +285,42 @@
       </div>
     </div>
     <!-- TAB 1: DASHBOARD -->
+    <!-- Global Edit Mode Floating Toolbar (works on EVERY page) -->
+    <div id="edit-mode-toolbar" class="hidden sticky top-14 sm:top-16 z-40 mb-3 rounded-2xl bg-slate-900/95 backdrop-blur-md text-white p-3 shadow-2xl border border-white/15 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+          <span class="text-xs sm:text-sm font-extrabold truncate">Düzenleme Modu</span>
+          <span class="hidden md:inline text-[11px] text-white/65">⋮⋮ ile sürükle, ⤢ veya −/+ ile boyutlandır</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="btn-edit-reset" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold transition-colors">Orijinale Dön</button>
+          <button type="button" id="btn-edit-cancel" class="px-2.5 py-1.5 rounded-xl bg-rose-500/85 hover:bg-rose-500 text-white text-[11px] font-bold transition-colors">İptal Et</button>
+          <button type="button" id="btn-edit-done" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-extrabold shadow-sm transition-colors">Kaydet</button>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-white/10">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-white/60 mr-1">Palet:</span>
+        <button type="button" data-palette-pick="default" class="palette-chip inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-white/10 hover:bg-white/20 transition-all"><span class="w-2.5 h-2.5 rounded-full" style="background:linear-gradient(135deg,#4f46e5,#ec4899)"></span>Orijinal</button>
+        <button type="button" data-palette-pick="ocean" class="palette-chip inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-white/10 hover:bg-white/20 transition-all"><span class="w-2.5 h-2.5 rounded-full" style="background:linear-gradient(135deg,#0284c7,#06b6d4)"></span>Okyanus</button>
+        <button type="button" data-palette-pick="emerald" class="palette-chip inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-white/10 hover:bg-white/20 transition-all"><span class="w-2.5 h-2.5 rounded-full" style="background:linear-gradient(135deg,#059669,#10b981)"></span>Zümrüt</button>
+        <button type="button" data-palette-pick="sunset" class="palette-chip inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-white/10 hover:bg-white/20 transition-all"><span class="w-2.5 h-2.5 rounded-full" style="background:linear-gradient(135deg,#ea580c,#e11d48)"></span>Gün Batımı</button>
+        <button type="button" data-palette-pick="royal" class="palette-chip inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-white/10 hover:bg-white/20 transition-all"><span class="w-2.5 h-2.5 rounded-full" style="background:linear-gradient(135deg,#4338ca,#a21caf)"></span>Gece Moru</button>
+        <button type="button" data-palette-pick="slate" class="palette-chip inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-white/10 hover:bg-white/20 transition-all"><span class="w-2.5 h-2.5 rounded-full" style="background:linear-gradient(135deg,#1e293b,#475569)"></span>Arduvaz</button>
+      </div>
+    </div>
     <section id="view-dashboard" class="space-y-3 sm:space-y-4">
       <!-- LIVE CRITICAL UPCOMING PAYMENTS BAR -->
-      <div id="live-payments-bar" class="rounded-2xl p-3.5 sm:p-4 text-white shadow-xl shadow-indigo-900/15 live-bar-bg relative overflow-hidden">
+      <div data-dash-block="radar" class="space-y-1">
+        <div class="dash-edit-bar items-center justify-between px-2 py-1 rounded-lg bg-indigo-50 border border-indigo-200/80 text-[11px] font-bold text-indigo-800">
+          <span>Canlı Ödeme Radarı</span>
+          <div class="flex items-center gap-1">
+            <button type="button" data-block-move="up" data-block-key="radar" class="w-6 h-6 rounded bg-white hover:bg-indigo-100 flex items-center justify-center" title="Yukarı taşı">↑</button>
+            <button type="button" data-block-move="down" data-block-key="radar" class="w-6 h-6 rounded bg-white hover:bg-indigo-100 flex items-center justify-center" title="Aşağı taşı">↓</button>
+            <button type="button" data-block-toggle="radar" class="px-2 h-6 rounded bg-white hover:bg-indigo-100 text-[10px]">Gizle</button>
+          </div>
+        </div>
+      <div id="live-payments-bar" class="rounded-2xl p-3 sm:p-3.5 text-white shadow-lg shadow-indigo-900/15 live-bar-bg relative overflow-hidden">
         <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
         <div class="absolute left-1/3 -bottom-16 w-48 h-48 rounded-full bg-pink-500/20 blur-2xl pointer-events-none"></div>
 
@@ -229,54 +366,61 @@
         </div>
       </div>
 
-      <!-- KPI Cards (Compact Scale) -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
-        <button type="button" data-kpi-nav="balance" class="text-left hero-gradient rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 text-white shadow-md shadow-indigo-500/20 card-pop relative overflow-hidden min-w-0 focus:outline-none focus:ring-2 focus:ring-indigo-400">
-          <div class="absolute -right-6 -top-6 w-20 h-20 rounded-full bg-white/15 pointer-events-none"></div>
-          <div class="flex items-center justify-between mb-1.5 relative gap-1">
-            <span class="text-[10px] sm:text-[11px] font-semibold text-white/85 uppercase tracking-wide">Net Bakiye</span>
-            <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-white/20 backdrop-blur flex items-center justify-center shrink-0">
-              <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
-            </span>
+      </div>
+      <div data-dash-block="kpis" class="space-y-1">
+        <div class="dash-edit-bar items-center justify-between px-2 py-1 rounded-lg bg-indigo-50 border border-indigo-200/80 text-[11px] font-bold text-indigo-800">
+          <span>Özet Kutucukları (Net / Gelir / Gider / Tasarruf)</span>
+          <div class="flex items-center gap-1">
+            <button type="button" data-block-move="up" data-block-key="kpis" class="w-6 h-6 rounded bg-white hover:bg-indigo-100 flex items-center justify-center" title="Yukarı taşı">↑</button>
+            <button type="button" data-block-move="down" data-block-key="kpis" class="w-6 h-6 rounded bg-white hover:bg-indigo-100 flex items-center justify-center" title="Aşağı taşı">↓</button>
+            <button type="button" data-block-toggle="kpis" class="px-2 h-6 rounded bg-white hover:bg-indigo-100 text-[10px]">Gizle</button>
           </div>
-          <p id="kpi-total-balance" class="text-base sm:text-xl font-extrabold tabular-nums relative leading-tight break-words">₺0,00</p>
-          <p id="kpi-month-net" class="text-[10px] sm:text-[11px] text-white/85 mt-0.5 font-medium relative truncate">Bu ay net: ₺0,00</p>
+        </div>
+      <!-- KPI Summary Bars (Modern & Thin 2x2) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5">
+        <button type="button" data-kpi-nav="balance" class="text-left hero-gradient rounded-xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-white shadow-sm shadow-indigo-500/20 flex items-center justify-between gap-1.5 relative overflow-hidden min-w-0 focus:outline-none focus:ring-2 focus:ring-indigo-400 active:scale-[0.99] transition-transform">
+          <div class="min-w-0">
+            <span class="block text-[9px] sm:text-[10px] font-bold text-white/85 uppercase tracking-wide truncate">Net Bakiye</span>
+            <p id="kpi-month-net" class="text-[9px] sm:text-[10px] text-white/80 font-medium truncate">Bu ay net: ₺0</p>
+          </div>
+          <p id="kpi-total-balance" class="text-xs sm:text-base font-extrabold tabular-nums shrink-0 leading-tight">₺0,00</p>
         </button>
 
-        <button type="button" data-kpi-nav="income" class="text-left bg-white/95 backdrop-blur rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 border border-emerald-100 shadow-sm card-pop min-w-0 focus:outline-none focus:ring-2 focus:ring-emerald-400">
-          <div class="flex items-center justify-between mb-1.5 gap-1">
-            <span class="text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Aylık Gelir</span>
-            <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-              <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
-            </span>
+        <button type="button" data-kpi-nav="income" class="text-left bg-emerald-50/70 rounded-xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 border border-emerald-200/80 shadow-sm flex items-center justify-between gap-1.5 min-w-0 focus:outline-none focus:ring-2 focus:ring-emerald-400 active:scale-[0.99] transition-transform">
+          <div class="min-w-0">
+            <span class="block text-[9px] sm:text-[10px] font-bold text-emerald-700 uppercase tracking-wide truncate">Aylık Gelir</span>
+            <p id="kpi-income-count" class="text-[9px] sm:text-[10px] text-emerald-600/80 font-medium truncate">0 işlem</p>
           </div>
-          <p id="kpi-income" class="text-base sm:text-xl font-extrabold text-emerald-600 tabular-nums leading-tight break-words">₺0,00</p>
-          <p id="kpi-income-count" class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 font-medium">0 işlem</p>
+          <p id="kpi-income" class="text-xs sm:text-base font-extrabold text-emerald-600 tabular-nums shrink-0 leading-tight">₺0,00</p>
         </button>
 
-        <button type="button" data-kpi-nav="expense" class="text-left bg-white/95 backdrop-blur rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 border border-rose-100 shadow-sm card-pop min-w-0 focus:outline-none focus:ring-2 focus:ring-rose-400">
-          <div class="flex items-center justify-between mb-1.5 gap-1">
-            <span class="text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Aylık Gider</span>
-            <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
-              <i data-lucide="trending-down" class="w-3.5 h-3.5"></i>
-            </span>
+        <button type="button" data-kpi-nav="expense" class="text-left bg-rose-50/70 rounded-xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 border border-rose-200/80 shadow-sm flex items-center justify-between gap-1.5 min-w-0 focus:outline-none focus:ring-2 focus:ring-rose-400 active:scale-[0.99] transition-transform">
+          <div class="min-w-0">
+            <span class="block text-[9px] sm:text-[10px] font-bold text-rose-700 uppercase tracking-wide truncate">Aylık Gider</span>
+            <p id="kpi-expense-count" class="text-[9px] sm:text-[10px] text-rose-600/80 font-medium truncate">0 işlem</p>
           </div>
-          <p id="kpi-expense" class="text-base sm:text-xl font-extrabold text-rose-600 tabular-nums leading-tight break-words">₺0,00</p>
-          <p id="kpi-expense-count" class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 font-medium">0 işlem</p>
+          <p id="kpi-expense" class="text-xs sm:text-base font-extrabold text-rose-600 tabular-nums shrink-0 leading-tight">₺0,00</p>
         </button>
 
-        <button type="button" data-kpi-nav="budget" class="text-left bg-white/95 backdrop-blur rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 border border-sky-100 shadow-sm card-pop min-w-0 focus:outline-none focus:ring-2 focus:ring-sky-400">
-          <div class="flex items-center justify-between mb-1.5 gap-1">
-            <span class="text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Tasarruf Oranı</span>
-            <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center shrink-0">
-              <i data-lucide="piggy-bank" class="w-3.5 h-3.5"></i>
-            </span>
+        <button type="button" data-kpi-nav="budget" class="text-left bg-sky-50/70 rounded-xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 border border-sky-200/80 shadow-sm flex items-center justify-between gap-1.5 min-w-0 focus:outline-none focus:ring-2 focus:ring-sky-400 active:scale-[0.99] transition-transform">
+          <div class="min-w-0">
+            <span class="block text-[9px] sm:text-[10px] font-bold text-sky-700 uppercase tracking-wide truncate">Tasarruf</span>
+            <p id="kpi-savings-note" class="text-[9px] sm:text-[10px] text-sky-600/80 font-medium truncate">Gelir-gider</p>
           </div>
-          <p id="kpi-savings-rate" class="text-base sm:text-xl font-extrabold text-slate-900 tabular-nums leading-tight">%0</p>
-          <p id="kpi-savings-note" class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 font-medium truncate">Gelirin giderden fazlası</p>
+          <p id="kpi-savings-rate" class="text-xs sm:text-base font-extrabold text-slate-900 tabular-nums shrink-0 leading-tight">%0</p>
         </button>
       </div>
 
+      </div>
+      <div data-dash-block="charts" class="space-y-1">
+        <div class="dash-edit-bar items-center justify-between px-2 py-1 rounded-lg bg-indigo-50 border border-indigo-200/80 text-[11px] font-bold text-indigo-800">
+          <span>Grafikler (Trend &amp; Kategori Dağılımı)</span>
+          <div class="flex items-center gap-1">
+            <button type="button" data-block-move="up" data-block-key="charts" class="w-6 h-6 rounded bg-white hover:bg-indigo-100 flex items-center justify-center" title="Yukarı taşı">↑</button>
+            <button type="button" data-block-move="down" data-block-key="charts" class="w-6 h-6 rounded bg-white hover:bg-indigo-100 flex items-center justify-center" title="Aşağı taşı">↓</button>
+            <button type="button" data-block-toggle="charts" class="px-2 h-6 rounded bg-white hover:bg-indigo-100 text-[10px]">Gizle</button>
+          </div>
+        </div>
       <!-- Charts Grid (Ultra-Compact & Dynamic) -->
       <div class="grid grid-cols-1 lg:grid-cols-5 gap-2.5 sm:gap-3">
         <div class="lg:col-span-3 bg-white/95 backdrop-blur rounded-xl sm:rounded-2xl p-3 sm:p-3.5 border border-slate-200/80 shadow-sm card-pop">
@@ -321,6 +465,16 @@
         </div>
       </div>
 
+      </div>
+      <div data-dash-block="recent" class="space-y-1">
+        <div class="dash-edit-bar items-center justify-between px-2 py-1 rounded-lg bg-indigo-50 border border-indigo-200/80 text-[11px] font-bold text-indigo-800">
+          <span>Son İşlemler</span>
+          <div class="flex items-center gap-1">
+            <button type="button" data-block-move="up" data-block-key="recent" class="w-6 h-6 rounded bg-white hover:bg-indigo-100 flex items-center justify-center" title="Yukarı taşı">↑</button>
+            <button type="button" data-block-move="down" data-block-key="recent" class="w-6 h-6 rounded bg-white hover:bg-indigo-100 flex items-center justify-center" title="Aşağı taşı">↓</button>
+            <button type="button" data-block-toggle="recent" class="px-2 h-6 rounded bg-white hover:bg-indigo-100 text-[10px]">Gizle</button>
+          </div>
+        </div>
       <!-- Recent Transactions -->
       <div class="bg-white/95 backdrop-blur rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -337,6 +491,7 @@
           </div>
         </div>
         <div id="recent-list" class="divide-y divide-slate-100"></div>
+      </div>
       </div>
     </section>
 
@@ -399,7 +554,7 @@
       </div>
 
       <!-- Payments Cards Grid -->
-      <div id="payments-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="payments-grid" class="flex flex-col gap-2"></div>
       <div id="payments-empty" class="hidden bg-white/90 rounded-2xl border border-dashed border-slate-300 py-14 text-center text-slate-400">
         <i data-lucide="calendar-check-2" class="w-10 h-10 mx-auto mb-2 opacity-60"></i>
         <p class="text-sm font-medium">Bu filtreye uygun ödeme kaydı yok.</p>
@@ -407,29 +562,36 @@
     </section>
 
     <!-- TAB: DEBTS (BORÇ-ALACAK) -->
-    <section id="view-debts" class="hidden space-y-5">
-      <!-- KPI Summary -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div class="hero-gradient rounded-2xl p-4 sm:p-5 text-white shadow-lg shadow-indigo-500/20 card-pop relative overflow-hidden min-w-0">
-          <div class="absolute -right-6 -top-6 w-20 h-20 rounded-full bg-white/15 pointer-events-none"></div>
-          <span class="text-[11px] sm:text-xs font-semibold text-white/85 uppercase tracking-wide relative">Alacağım (Aktif)</span>
-          <p id="debt-kpi-active" class="text-lg sm:text-2xl font-extrabold tabular-nums mt-1 relative break-words">₺0,00</p>
-          <p id="debt-kpi-active-count" class="text-[11px] sm:text-xs text-white/85 mt-1 relative">0 bekleyen</p>
+    <section id="view-debts" class="hidden space-y-3 sm:space-y-4">
+      <!-- Compact Summary Bars (Modern & Thin 2x2) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5">
+        <div class="hero-gradient rounded-xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-white shadow-sm shadow-indigo-500/20 flex items-center justify-between gap-1.5 min-w-0">
+          <div class="min-w-0">
+            <span class="block text-[9px] sm:text-[10px] font-bold text-white/85 uppercase tracking-wide truncate">Alacağım</span>
+            <p id="debt-kpi-active-count" class="text-[9px] sm:text-[10px] text-white/80 font-medium truncate">0 bekleyen</p>
+          </div>
+          <p id="debt-kpi-active" class="text-xs sm:text-base font-extrabold tabular-nums shrink-0 leading-tight">₺0,00</p>
         </div>
-        <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border border-rose-200/80 shadow-sm card-pop min-w-0">
-          <span class="text-[11px] sm:text-xs font-semibold text-rose-600 uppercase tracking-wide">Vereceğim (Borcum)</span>
-          <p id="debt-kpi-owed" class="text-lg sm:text-2xl font-extrabold text-rose-600 tabular-nums mt-1 break-words">₺0,00</p>
-          <p id="debt-kpi-owed-count" class="text-[11px] sm:text-xs text-slate-500 mt-1">0 bekleyen</p>
+        <div class="bg-rose-50/70 rounded-xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 border border-rose-200/80 shadow-sm flex items-center justify-between gap-1.5 min-w-0">
+          <div class="min-w-0">
+            <span class="block text-[9px] sm:text-[10px] font-bold text-rose-700 uppercase tracking-wide truncate">Borcum</span>
+            <p id="debt-kpi-owed-count" class="text-[9px] sm:text-[10px] text-rose-600/80 font-medium truncate">0 bekleyen</p>
+          </div>
+          <p id="debt-kpi-owed" class="text-xs sm:text-base font-extrabold text-rose-600 tabular-nums shrink-0 leading-tight">₺0,00</p>
         </div>
-        <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border border-emerald-200/80 shadow-sm card-pop min-w-0">
-          <span class="text-[11px] sm:text-xs font-semibold text-emerald-700 uppercase tracking-wide">Kapanan / Ödenen</span>
-          <p id="debt-kpi-collected" class="text-lg sm:text-2xl font-extrabold text-emerald-600 tabular-nums mt-1 break-words">₺0,00</p>
-          <p id="debt-kpi-collected-count" class="text-[11px] sm:text-xs text-slate-500 mt-1">0 tamamlandı</p>
+        <div class="bg-emerald-50/70 rounded-xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 border border-emerald-200/80 shadow-sm flex items-center justify-between gap-1.5 min-w-0">
+          <div class="min-w-0">
+            <span class="block text-[9px] sm:text-[10px] font-bold text-emerald-700 uppercase tracking-wide truncate">Kapanan</span>
+            <p id="debt-kpi-collected-count" class="text-[9px] sm:text-[10px] text-emerald-600/80 font-medium truncate">0 tamam</p>
+          </div>
+          <p id="debt-kpi-collected" class="text-xs sm:text-base font-extrabold text-emerald-600 tabular-nums shrink-0 leading-tight">₺0,00</p>
         </div>
-        <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border border-indigo-200/70 shadow-sm card-pop min-w-0">
-          <span class="text-[11px] sm:text-xs font-semibold text-indigo-700 uppercase tracking-wide">Net Durum</span>
-          <p id="debt-kpi-net" class="text-lg sm:text-2xl font-extrabold text-slate-900 tabular-nums mt-1 break-words">₺0,00</p>
-          <p id="debt-kpi-people" class="text-[11px] sm:text-xs text-slate-500 mt-1">0 kişi grubu</p>
+        <div class="bg-indigo-50/70 rounded-xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 border border-indigo-200/80 shadow-sm flex items-center justify-between gap-1.5 min-w-0">
+          <div class="min-w-0">
+            <span class="block text-[9px] sm:text-[10px] font-bold text-indigo-700 uppercase tracking-wide truncate">Net Durum</span>
+            <p id="debt-kpi-people" class="text-[9px] sm:text-[10px] text-indigo-600/80 font-medium truncate">0 kişi</p>
+          </div>
+          <p id="debt-kpi-net" class="text-xs sm:text-base font-extrabold text-slate-900 tabular-nums shrink-0 leading-tight">₺0,00</p>
         </div>
       </div>
 
@@ -509,7 +671,7 @@
       </div>
 
       <!-- Debts Grid (Grouped or List) -->
-      <div id="debts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="debts-grid" class="flex flex-col gap-2"></div>
       <div id="debts-empty" class="hidden bg-white/90 rounded-2xl border border-dashed border-slate-300 py-14 text-center text-slate-400">
         <i data-lucide="hand-coins" class="w-10 h-10 mx-auto mb-2 opacity-60"></i>
         <p class="text-sm font-medium">Bu kriterlere uygun borç-alacak kaydı bulunamadı.</p>
@@ -611,207 +773,247 @@
     </section>
 
     <!-- TAB 5: SETTINGS & BACKUP -->
-    <section id="view-settings" class="hidden space-y-6">
-      <!-- Cloud Sync Card -->
-      <div class="bg-white/95 rounded-2xl p-5 border border-indigo-200/70 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="flex items-start gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-            <i data-lucide="cloud" class="w-5 h-5"></i>
+    <section id="view-settings" class="hidden space-y-3">
+      <!-- Modern Customization Banner -->
+      <div class="hero-gradient rounded-2xl p-4 sm:p-5 text-white shadow-md shadow-indigo-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur flex items-center justify-center shrink-0">
+            <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
           </div>
-          <div>
-            <h2 class="text-base font-bold text-slate-900">Google Hesabı ile Bulut Senkronizasyonu</h2>
-            <p id="settings-sync-status" class="text-sm text-slate-500 mt-0.5">Giriş yapılmadı — verilerin yalnızca bu cihazda saklanıyor.</p>
+          <div class="min-w-0">
+            <h2 class="text-sm sm:text-base font-extrabold leading-tight">Görünüm ve Özelleştirme</h2>
+            <p class="text-[11px] sm:text-xs text-white/85 mt-0.5">Barların yerini değiştir, gizle/göster ve renk paletini kendi zevkine göre ayarla.</p>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button type="button" id="btn-cloud-signin" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl hero-gradient hover:opacity-95 text-white text-sm font-bold shadow-sm transition-all">
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="btn-reset-layout-settings" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/15 transition-colors">
+            Orijinale Dön
+          </button>
+          <button type="button" id="btn-enter-edit-mode" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-indigo-950 hover:bg-indigo-50 text-xs sm:text-sm font-extrabold shadow-sm transition-all active:scale-95">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            Özelleştir
+          </button>
+        </div>
+      </div>
+
+      <!-- 1. Cloud Sync Accordion -->
+      <details class="settings-acc bg-white/95 rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <summary class="px-4 py-3.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/70 transition-colors">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+              <i data-lucide="cloud" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-sm font-bold text-slate-900">Bulut Senkronizasyonu</h3>
+              <p id="settings-sync-status" class="text-[11px] text-slate-500 truncate">Giriş yapılmadı — verilerin yalnızca bu cihazda saklanıyor.</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-down" class="acc-chevron w-4 h-4 text-slate-400 transition-transform shrink-0"></i>
+        </summary>
+        <div class="px-4 pb-4 pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2">
+          <button type="button" id="btn-cloud-signin" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl hero-gradient hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-sm transition-all">
             <i data-lucide="log-in" class="w-4 h-4"></i>
             Google ile Giriş Yap
           </button>
-          <button type="button" id="btn-cloud-sync-now" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-sm font-semibold transition-colors">
+          <button type="button" id="btn-cloud-sync-now" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-semibold transition-colors">
             <i data-lucide="refresh-cw" class="w-4 h-4"></i>
             Şimdi Eşitle
           </button>
-          <button type="button" id="btn-cloud-signout" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-slate-700 text-sm font-semibold transition-colors">
+          <button type="button" id="btn-cloud-signout" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-slate-700 text-xs sm:text-sm font-semibold transition-colors">
             <i data-lucide="log-out" class="w-4 h-4"></i>
             Çıkış Yap
           </button>
         </div>
-      </div>
+      </details>
 
-      <!-- App Lock & Security Card -->
-      <div class="bg-white/95 rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-start gap-3">
-            <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
-              <i data-lucide="shield-check" class="w-5 h-5"></i>
+      <!-- 2. App Lock & Security Accordion -->
+      <details class="settings-acc bg-white/95 rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <summary class="px-4 py-3.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/70 transition-colors">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
             </div>
-            <div>
-              <div class="flex items-center gap-1.5"><h2 class="text-base font-bold text-slate-900">Uygulama Şifresi ve Güvenlik Paneli</h2><button type="button" data-info-key="security" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 inline-flex items-center justify-center transition-colors shrink-0"><i data-lucide="info" class="w-3 h-3"></i></button></div>
-              <p id="security-status-text" class="text-xs sm:text-sm text-slate-500 mt-0.5">Uygulama kilidi kapalı. İstersen girişe şifre koyabilirsin.</p>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <h3 class="text-sm font-bold text-slate-900">Uygulama Şifresi ve Güvenlik</h3>
+                <button type="button" data-info-key="security" aria-label="Bilgi" class="w-4 h-4 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 inline-flex items-center justify-center shrink-0"><i data-lucide="info" class="w-2.5 h-2.5"></i></button>
+              </div>
+              <p id="security-status-text" class="text-[11px] text-slate-500 truncate">Uygulama kilidi kapalı. İstersen girişe şifre koyabilirsin.</p>
             </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button type="button" id="btn-change-pin-toggle" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-semibold transition-colors">
-              <i data-lucide="key-round" class="w-4 h-4"></i>
+          <i data-lucide="chevron-down" class="acc-chevron w-4 h-4 text-slate-400 transition-transform shrink-0"></i>
+        </summary>
+        <div class="px-4 pb-4 pt-3 border-t border-slate-100 space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-change-pin-toggle" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold transition-colors">
+              <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
               Şifreni Değiştir
             </button>
-            <button type="button" id="btn-lock-now" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-colors">
-              <i data-lucide="lock" class="w-4 h-4"></i>
+            <button type="button" id="btn-lock-now" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors">
+              <i data-lucide="lock" class="w-3.5 h-3.5"></i>
               Şimdi Kilitle
             </button>
-            <button type="button" id="btn-disable-lock" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-semibold transition-colors">
+            <button type="button" id="btn-disable-lock" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition-colors">
               Kilidi Kapat
             </button>
           </div>
-        </div>
 
-        <form id="form-security-lock" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
-          <div>
-            <label for="sec-new-pin" class="block text-xs font-semibold text-slate-600 mb-1">Uygulama Şifresi / PIN</label>
-            <input type="password" id="sec-new-pin" minlength="4" placeholder="En az 4 karakter" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
-          </div>
-          <div>
-            <label for="sec-new-pin-confirm" class="block text-xs font-semibold text-slate-600 mb-1">Şifre Tekrar</label>
-            <input type="password" id="sec-new-pin-confirm" minlength="4" placeholder="Şifreyi tekrar yaz" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
-          </div>
-          <div>
-            <label for="sec-question" class="block text-xs font-semibold text-slate-600 mb-1">Güvenlik Sorusu (Şifremi Unuttum için)</label>
-            <select id="sec-question" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
-              <option value="İlk evcil hayvanınızın adı nedir?">İlk evcil hayvanınızın adı nedir?</option>
-              <option value="Doğduğunuz şehir neresidir?">Doğduğunuz şehir neresidir?</option>
-              <option value="İlkokul öğretmeninizin adı nedir?">İlkokul öğretmeninizin adı nedir?</option>
-              <option value="En sevdiğiniz film veya kitap nedir?">En sevdiğiniz film veya kitap nedir?</option>
-              <option value="Annenizin kızlık soyadı nedir?">Annenizin kızlık soyadı nedir?</option>
-            </select>
-          </div>
-          <div>
-            <label for="sec-answer" class="block text-xs font-semibold text-slate-600 mb-1">Güvenlik Sorusu Cevabı</label>
-            <input type="text" id="sec-answer" placeholder="Cevabınızı yazın" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
-          </div>
-          <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 pt-1">
-            <span class="text-[11px] text-slate-400">Şifren tüm cihazlarında (telefon &amp; PC) Firebase ile eşitlenir ve SHA-256 özeti olarak saklanır.</span>
-            <button type="submit" class="px-5 py-2 rounded-xl hero-gradient hover:opacity-95 text-white text-sm font-bold shadow-sm">Şifreyi Kaydet ve Etkinleştir</button>
-          </div>
-        </form>
+          <form id="form-security-lock" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="sec-new-pin" class="block text-xs font-semibold text-slate-600 mb-1">Uygulama Şifresi / PIN</label>
+              <input type="password" id="sec-new-pin" minlength="4" placeholder="En az 4 karakter" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+            </div>
+            <div>
+              <label for="sec-new-pin-confirm" class="block text-xs font-semibold text-slate-600 mb-1">Şifre Tekrar</label>
+              <input type="password" id="sec-new-pin-confirm" minlength="4" placeholder="Şifreyi tekrar yaz" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+            </div>
+            <div>
+              <label for="sec-question" class="block text-xs font-semibold text-slate-600 mb-1">Güvenlik Sorusu (Şifremi Unuttum için)</label>
+              <select id="sec-question" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+                <option value="İlk evcil hayvanınızın adı nedir?">İlk evcil hayvanınızın adı nedir?</option>
+                <option value="Doğduğunuz şehir neresidir?">Doğduğunuz şehir neresidir?</option>
+                <option value="İlkokul öğretmeninizin adı nedir?">İlkokul öğretmeninizin adı nedir?</option>
+                <option value="En sevdiğiniz film veya kitap nedir?">En sevdiğiniz film veya kitap nedir?</option>
+                <option value="Annenizin kızlık soyadı nedir?">Annenizin kızlık soyadı nedir?</option>
+              </select>
+            </div>
+            <div>
+              <label for="sec-answer" class="block text-xs font-semibold text-slate-600 mb-1">Güvenlik Sorusu Cevabı</label>
+              <input type="text" id="sec-answer" placeholder="Cevabınızı yazın" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+            </div>
+            <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span class="text-[11px] text-slate-400">Şifren tüm cihazlarında Firebase ile eşitlenir ve SHA-256 özeti olarak saklanır.</span>
+              <button type="submit" class="px-4 py-2 rounded-xl hero-gradient hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-sm">Şifreyi Kaydet ve Etkinleştir</button>
+            </div>
+          </form>
 
-        <!-- Change Password Form (shown when clicking Şifreni Değiştir) -->
-        <form id="form-change-pin" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-slate-100">
-          <div>
-            <label for="sec-curr-pin" class="block text-xs font-semibold text-slate-600 mb-1">Mevcut Şifre</label>
-            <input type="password" id="sec-curr-pin" minlength="4" placeholder="Mevcut şifreniz" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
-          </div>
-          <div>
-            <label for="sec-change-pin" class="block text-xs font-semibold text-slate-600 mb-1">Yeni Şifre</label>
-            <input type="password" id="sec-change-pin" minlength="4" placeholder="En az 4 karakter" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
-          </div>
-          <div>
-            <label for="sec-change-pin-confirm" class="block text-xs font-semibold text-slate-600 mb-1">Yeni Şifre Tekrar</label>
-            <input type="password" id="sec-change-pin-confirm" minlength="4" placeholder="Tekrar yazın" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
-          </div>
-          <div class="sm:col-span-3 flex flex-wrap items-center justify-end gap-2 pt-1">
-            <button type="button" id="btn-cancel-change-pin" class="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs sm:text-sm font-semibold">Vazgeç</button>
-            <button type="submit" class="px-5 py-2 rounded-xl hero-gradient hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-sm">Şifreyi Güncelle</button>
-          </div>
-        </form>
+          <form id="form-change-pin" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
+            <div>
+              <label for="sec-curr-pin" class="block text-xs font-semibold text-slate-600 mb-1">Mevcut Şifre</label>
+              <input type="password" id="sec-curr-pin" minlength="4" placeholder="Mevcut şifreniz" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+            </div>
+            <div>
+              <label for="sec-change-pin" class="block text-xs font-semibold text-slate-600 mb-1">Yeni Şifre</label>
+              <input type="password" id="sec-change-pin" minlength="4" placeholder="En az 4 karakter" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+            </div>
+            <div>
+              <label for="sec-change-pin-confirm" class="block text-xs font-semibold text-slate-600 mb-1">Yeni Şifre Tekrar</label>
+              <input type="password" id="sec-change-pin-confirm" minlength="4" placeholder="Tekrar yazın" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+            </div>
+            <div class="sm:col-span-3 flex flex-wrap items-center justify-end gap-2">
+              <button type="button" id="btn-cancel-change-pin" class="px-3.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-semibold">Vazgeç</button>
+              <button type="submit" class="px-4 py-1.5 rounded-xl hero-gradient hover:opacity-95 text-white text-xs font-bold shadow-sm">Şifreyi Güncelle</button>
+            </div>
+          </form>
 
-        <!-- Auto-Lock & Background Lock Controls -->
-        <div id="sec-autolock-panel" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-slate-100 items-center">
-          <div>
-            <label for="sec-autolock-timeout" class="block text-xs font-semibold text-slate-600 mb-1">Otomatik Kilitleme Süresi (30 sn – 5 dk)</label>
-            <select id="sec-autolock-timeout" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
-              <option value="30">30 saniye</option>
-              <option value="60">1 dakika</option>
-              <option value="120">2 dakika</option>
-              <option value="180">3 dakika</option>
-              <option value="300">5 dakika</option>
-            </select>
-          </div>
-          <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50/80 border border-slate-200/70 cursor-pointer">
-            <input type="checkbox" id="sec-lock-background" class="mt-0.5 w-4 h-4 accent-indigo-600 rounded" />
-            <span class="min-w-0">
-              <span class="block text-xs font-semibold text-slate-800">Arka planda otomatik kilitle</span>
-              <span class="block text-[11px] text-slate-500 mt-0.5">Telefonda uygulamayı arka plana veya başka sekmeye aldığında hemen kilitler.</span>
-            </span>
-          </label>
-        </div>
-      </div>
-
-      <!-- Reminder Settings Shortcut Card -->
-      <div class="bg-white/95 rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-start gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-            <i data-lucide="bell-ring" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h2 class="text-base font-bold text-slate-900">Otomatik Ödeme Bildirimi ve Hatırlatıcı</h2>
-            <p id="settings-notif-summary" class="text-xs sm:text-sm text-slate-500 mt-0.5">Ödeme günü sabahı ve 1 gün öncesi için hatırlatıcı ayarlayabilirsin.</p>
+          <div id="sec-autolock-panel" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100 items-center">
+            <div>
+              <label for="sec-autolock-timeout" class="block text-xs font-semibold text-slate-600 mb-1">Otomatik Kilitleme (30 sn – 5 dk)</label>
+              <select id="sec-autolock-timeout" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+                <option value="30">30 saniye</option>
+                <option value="60">1 dakika</option>
+                <option value="120">2 dakika</option>
+                <option value="180">3 dakika</option>
+                <option value="300">5 dakika</option>
+              </select>
+            </div>
+            <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50/80 border border-slate-200/70 cursor-pointer">
+              <input type="checkbox" id="sec-lock-background" class="mt-0.5 w-4 h-4 accent-indigo-600 rounded" />
+              <span class="min-w-0">
+                <span class="block text-xs font-semibold text-slate-800">Arka planda otomatik kilitle</span>
+                <span class="block text-[11px] text-slate-500 mt-0.5">Telefonda uygulamayı arka plana aldığında hemen kilitler.</span>
+              </span>
+            </label>
           </div>
         </div>
-        <button type="button" id="btn-settings-open-notif" class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-sm font-semibold transition-colors shrink-0">
-          Hatırlatıcı Ayarla
+      </details>
+
+      <!-- 3. Notifications & Reminders -->
+      <div class="bg-white/95 rounded-2xl px-4 py-3.5 border border-slate-200/80 shadow-sm flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+            <i data-lucide="bell-ring" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-sm font-bold text-slate-900">Bildirimler ve Hatırlatıcı</h3>
+            <p id="settings-notif-summary" class="text-[11px] text-slate-500 truncate">Ödeme günü sabahı ve 1 gün öncesi için hatırlatma ayarlı.</p>
+          </div>
+        </div>
+        <button type="button" id="btn-settings-open-notif" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold shrink-0">
+          Düzenle
         </button>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Categories Management -->
-        <div class="bg-white/95 rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
-          <h2 class="text-base font-bold text-slate-900">Kategori Yönetimi</h2>
+      <!-- 4. Categories Accordion -->
+      <details class="settings-acc bg-white/95 rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <summary class="px-4 py-3.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/70 transition-colors">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center shrink-0">
+              <i data-lucide="tags" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-sm font-bold text-slate-900">Kategoriler</h3>
+              <p class="text-[11px] text-slate-500 truncate">Gelir ve gider kategorilerini ekle veya düzenle.</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-down" class="acc-chevron w-4 h-4 text-slate-400 transition-transform shrink-0"></i>
+        </summary>
+        <div class="px-4 pb-4 pt-3 border-t border-slate-100 space-y-3">
           <form id="form-add-category" class="flex flex-wrap gap-2">
-            <input type="text" id="new-cat-name" required placeholder="Yeni kategori adı" class="flex-1 min-w-[140px] px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
             <select id="new-cat-type" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
               <option value="expense">Gider</option>
               <option value="income">Gelir</option>
             </select>
-            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">Ekle</button>
+            <input type="text" id="new-cat-name" placeholder="Yeni kategori adı..." required class="flex-1 min-w-[140px] px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+            <button type="submit" class="px-4 py-2 rounded-xl hero-gradient hover:opacity-95 text-white text-xs sm:text-sm font-bold transition-colors">Ekle</button>
           </form>
-
-          <div class="space-y-3 pt-2">
-            <div>
-              <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">Gider Kategorileri</h3>
-              <div id="settings-expense-cats" class="flex flex-wrap gap-2"></div>
-            </div>
-            <div>
-              <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">Gelir Kategorileri</h3>
-              <div id="settings-income-cats" class="flex flex-wrap gap-2"></div>
-            </div>
+          <div>
+            <h4 class="text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-1.5">Gider Kategorileri</h4>
+            <div id="settings-expense-cats" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div>
+            <h4 class="text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-1.5">Gelir Kategorileri</h4>
+            <div id="settings-income-cats" class="flex flex-wrap gap-1.5"></div>
           </div>
         </div>
+      </details>
 
-        <!-- Backup & Data Management -->
-        <div class="bg-white/95 rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
-          <h2 class="text-base font-bold text-slate-900">Yedekleme ve Veri Yönetimi</h2>
-          <p class="text-sm text-slate-500">Tüm uygulamadaki işlemler, ödeme planları, borç-alacak kayıtları, kategoriler ve bütçe limitleri tek tıkla dışa aktarılabilir.</p>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-            <button type="button" id="btn-export-all-csv" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm font-semibold transition-colors">
+      <!-- 5. Backup, Report & Data Management Accordion -->
+      <details class="settings-acc bg-white/95 rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <summary class="px-4 py-3.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/70 transition-colors">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+              <i data-lucide="database" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-sm font-bold text-slate-900">Yedekleme, Rapor ve Veri</h3>
+              <p class="text-[11px] text-slate-500 truncate">Sayfalı Excel raporu, JSON yedek alma/yükleme ve sıfırlama.</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-down" class="acc-chevron w-4 h-4 text-slate-400 transition-transform shrink-0"></i>
+        </summary>
+        <div class="px-4 pb-4 pt-3 border-t border-slate-100 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button type="button" id="btn-export-all-csv" class="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs sm:text-sm font-bold transition-colors">
               <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
               Tüm Raporu Excel İndir
             </button>
-            <button type="button" id="btn-export-json" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 text-slate-700 text-sm font-semibold transition-colors">
+            <button type="button" id="btn-export-json" class="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 text-slate-700 text-xs sm:text-sm font-semibold transition-colors">
               <i data-lucide="download" class="w-4 h-4"></i>
               JSON Yedek İndir
             </button>
-            <label class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 text-slate-700 text-sm font-semibold transition-colors cursor-pointer">
+            <label class="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 text-slate-700 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
               <i data-lucide="upload" class="w-4 h-4"></i>
               JSON Yedek Yükle
               <input type="file" id="input-import-json" accept="application/json,.json" class="hidden" />
             </label>
           </div>
-
-          <div class="border-t border-slate-100 pt-4 space-y-3">
-            <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Hızlı İşlemler</h3>
-            <div class="flex flex-wrap gap-3">
-              <button type="button" id="btn-load-sample" class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-sm font-semibold transition-colors">
-                Örnek Verileri Yükle
-              </button>
-              <button type="button" id="btn-clear-all" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-sm font-semibold transition-colors">
-                Tüm Verileri Sıfırla
-              </button>
-            </div>
+          <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+            <button type="button" id="btn-load-sample" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition-colors">Örnek Veri Yükle</button>
+            <button type="button" id="btn-clear-all" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition-colors">Tüm Verileri Sıfırla</button>
           </div>
         </div>
-      </div>
+      </details>
     </section>
   </main>
 
@@ -1423,6 +1625,7 @@
         modalDebtDir: 'lent',
         privacyMode: false,
         trendChartMode: 'bar',
+        uiPrefs: { palette: 'default', order: ['radar', 'kpis', 'charts', 'recent'], hidden: [] },
         notifPrefs: { enabled: true, lead: 'both', freq: 'once', customDate: '', time: '09:00', customNote: '', lastFiredDate: '' },
         appLock: { enabled: false, pinHash: '', question: '', answerHash: '', autoLockSeconds: 60, lockOnBackground: true }
       };
@@ -1493,6 +1696,7 @@
             isSample: state.isSample,
             notifPrefs: state.notifPrefs,
             appLock: state.appLock,
+            uiPrefs: state.uiPrefs,
             updatedAt: Date.now(),
             clientId: CLIENT_ID
           };
@@ -1552,9 +1756,11 @@
               budgets: state.budgets,
               isSample: state.isSample,
               notifPrefs: state.notifPrefs,
-              appLock: state.appLock
+              appLock: state.appLock,
+              uiPrefs: state.uiPrefs
             }));
           } catch (e) {}
+          if (data.uiPrefs) { state.uiPrefs = { palette: 'default', order: ['radar', 'kpis', 'charts', 'recent'], hidden: [], ...data.uiPrefs }; applyUIPrefs(); }
           updateCloudUI(`Bağlı: ${user.email} — son güncelleme: ${new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}`);
           updateSecurityUI();
           renderAll();
@@ -1695,7 +1901,8 @@
             budgets: state.budgets,
             isSample: state.isSample,
             notifPrefs: state.notifPrefs,
-            appLock: state.appLock
+            appLock: state.appLock,
+            uiPrefs: state.uiPrefs
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         } catch (err) {
@@ -1719,6 +1926,7 @@
               state.budgets = parsed.budgets || { ...DEFAULT_BUDGETS };
               if (parsed.notifPrefs) state.notifPrefs = { ...state.notifPrefs, ...parsed.notifPrefs };
               if (parsed.appLock) state.appLock = { ...state.appLock, ...parsed.appLock };
+              if (parsed.uiPrefs) state.uiPrefs = { palette: 'default', order: ['radar', 'kpis', 'charts', 'recent'], hidden: [], ...parsed.uiPrefs };
               state.privacyMode = localStorage.getItem('pararotam_privacy') === '1';
               state.isSample = Boolean(parsed.isSample);
               return;
@@ -1954,25 +2162,29 @@
         pillsContainer.innerHTML = displayItems.map(p => {
           const meta = getPaymentTypeMeta(p.type);
           const isOver = p.days < 0;
+          const isUrgent = p.days <= 2;
           const badgeCls = isOver
             ? 'bg-amber-300 text-rose-950'
-            : p.days <= 2
-              ? 'bg-rose-400 text-white'
-              : 'bg-white/20 text-white';
+            : isUrgent
+              ? 'bg-rose-400/95 text-white'
+              : 'bg-white/20 text-white/95';
+          const barColor = isOver ? 'bg-amber-300' : isUrgent ? 'bg-rose-400' : p.days <= 7 ? 'bg-pink-300' : 'bg-emerald-300/90';
+          const barWidth = isOver ? 100 : Math.max(18, Math.min(100, Math.round((1 - Math.min(p.days, 30) / 30) * 100)));
 
           return `
-            <div data-action="open-payments-tab" class="shrink-0 snap-start cursor-pointer bg-white/12 hover:bg-white/20 border border-white/15 backdrop-blur-sm rounded-xl px-3 py-2 flex items-center gap-2.5 transition-colors min-w-[215px] sm:min-w-[235px]">
-              <span class="text-xl leading-none">${meta.emoji}</span>
+            <div data-action="open-payments-tab" class="shrink-0 snap-start cursor-pointer group relative overflow-hidden bg-white/[0.11] hover:bg-white/[0.19] border border-white/15 backdrop-blur-md rounded-xl px-2.5 py-2 flex items-center gap-2 transition-all min-w-[200px] sm:min-w-[220px] shadow-sm">
+              <span class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center text-base leading-none shrink-0">${meta.emoji}</span>
               <div class="min-w-0 flex-1">
-                <p class="text-xs font-bold text-white truncate">${escapeHtml(p.title)}</p>
-                <div class="flex items-center gap-1.5 mt-0.5">
-                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${badgeCls}">${getDueBadgeText(p.days)}</span>
-                  <span class="text-xs font-bold text-white/95 tabular-nums">${formatCurrency(p.amount)}</span>
+                <p class="text-[11px] font-bold text-white truncate leading-tight">${escapeHtml(p.title)}</p>
+                <div class="flex items-center gap-1.5 mt-1">
+                  <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-full leading-none ${badgeCls}">${getDueBadgeText(p.days)}</span>
+                  <span class="text-[11px] font-extrabold text-white tabular-nums leading-none">${formatCurrency(p.amount)}</span>
                 </div>
               </div>
-              <button type="button" data-action="quick-pay" data-id="${escapeHtml(p.id)}" class="px-2.5 py-1.5 rounded-xl bg-white text-indigo-950 hover:bg-emerald-50 text-xs font-bold transition-colors shadow-sm shrink-0">
+              <button type="button" data-action="quick-pay" data-id="${escapeHtml(p.id)}" class="px-2.5 py-1 rounded-lg bg-white text-indigo-950 hover:bg-emerald-50 text-[11px] font-extrabold transition-all shadow-sm shrink-0 active:scale-95">
                 Öde
               </button>
+              <span class="absolute left-0 bottom-0 h-[2px] ${barColor} transition-all" style="width:${barWidth}%"></span>
             </div>`;
         }).join('');
       }
@@ -2335,62 +2547,54 @@
           const repeatText = p.repeat === 'monthly' ? 'Aylık' : p.repeat === 'yearly' ? 'Yıllık' : 'Tek Sefer';
 
           return `
-            <div class="rounded-2xl p-5 border shadow-sm card-pop flex flex-col justify-between gap-4 ${borderCls}">
-              <div class="space-y-3">
-                <div class="flex items-start justify-between gap-2">
-                  <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-10 h-10 rounded-2xl shrink-0 flex items-center justify-center text-lg ${meta.color}">${meta.emoji}</span>
-                    <div class="min-w-0">
-                      <h3 class="text-sm font-bold text-slate-900 truncate">${escapeHtml(p.title)}</h3>
-                      <p class="text-xs text-slate-500 truncate">${escapeHtml(meta.label)}${p.institution ? ' · ' + escapeHtml(p.institution) : ''}</p>
+            <div class="rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 border shadow-sm transition-all hover:shadow ${borderCls} flex flex-col gap-2">
+              <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3">
+                <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                  <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg shrink-0 flex items-center justify-center text-base ${meta.color}">${meta.emoji}</span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <h3 class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(p.title)}</h3>
+                      ${statusPill}
                     </div>
+                    <p class="text-[10px] sm:text-xs text-slate-500 truncate mt-0.5">${escapeHtml(meta.label)}${p.institution ? ' · ' + escapeHtml(p.institution) : ''} · ${formatDateTR(p.dueDate)} · ${repeatText}</p>
                   </div>
-                  ${statusPill}
                 </div>
 
-                <div class="flex items-baseline justify-between">
-                  <p class="text-2xl font-extrabold tabular-nums ${isPaid ? 'text-emerald-700' : 'text-slate-900'}">${formatCurrency(p.amount)}</p>
-                  <span class="text-xs font-medium text-slate-500">${formatDateTR(p.dueDate)} · ${repeatText}</span>
-                </div>
-
-                ${hasInst ? `
-                  <div class="space-y-1.5 pt-1">
-                    <div class="flex items-center justify-between text-[11px] font-semibold">
-                      <span class="text-slate-600">Taksit İlerlemesi</span>
-                      <span class="text-indigo-700">${Number(p.instCurrent || 0)} / ${Number(p.instTotal)} taksit (%${instPct})</span>
-                    </div>
-                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                      <div class="h-full rounded-full transition-all duration-300 ${isPaid ? 'bg-emerald-500' : 'bg-gradient-to-r from-indigo-500 to-pink-500'}" style="width: ${instPct}%"></div>
-                    </div>
+                <div class="flex items-center gap-2 sm:gap-3 ml-auto shrink-0">
+                  <p class="text-sm sm:text-base font-extrabold tabular-nums ${isPaid ? 'text-emerald-700' : 'text-slate-900'}">${formatCurrency(p.amount)}</p>
+                  <div class="flex items-center gap-0.5">
+                    <button type="button" data-action="edit-pay" data-id="${escapeHtml(p.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors" title="Düzenle">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button type="button" data-action="delete-pay" data-id="${escapeHtml(p.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="Sil">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                    ${!isPaid ? `
+                    <button type="button" data-action="cal-remind" data-id="${escapeHtml(p.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 transition-colors" title="Google Takvim Hatırlatıcı Ekle">
+                      <i data-lucide="bell-plus" class="w-3.5 h-3.5"></i>
+                    </button>` : ''}
                   </div>
-                ` : ''}
+                  ${isPaid ? `
+                    <button type="button" data-action="toggle-unpaid" data-id="${escapeHtml(p.id)}" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-semibold text-slate-600 transition-colors shrink-0">
+                      Geri Al
+                    </button>
+                  ` : `
+                    <button type="button" data-action="mark-paid" data-id="${escapeHtml(p.id)}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-sm transition-all active:scale-95 shrink-0">
+                      <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                      <span>Öde</span>
+                    </button>
+                  `}
+                </div>
               </div>
 
-              <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
-                <div class="flex items-center gap-1">
-                  <button type="button" data-action="edit-pay" data-id="${escapeHtml(p.id)}" class="p-2 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors" title="Düzenle">
-                    <i data-lucide="pencil" class="w-4 h-4"></i>
-                  </button>
-                  <button type="button" data-action="delete-pay" data-id="${escapeHtml(p.id)}" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="Sil">
-                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                  </button>
-                  ${!isPaid ? `
-                  <button type="button" data-action="cal-remind" data-id="${escapeHtml(p.id)}" class="p-2 rounded-xl text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 transition-colors" title="Google Takvim Hatırlatıcı Ekle">
-                    <i data-lucide="bell-plus" class="w-4 h-4"></i>
-                  </button>` : ''}
+              ${hasInst ? `
+                <div class="flex items-center gap-2.5 pl-10 sm:pl-11">
+                  <div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full rounded-full transition-all duration-300 ${isPaid ? 'bg-emerald-500' : 'bg-gradient-to-r from-indigo-500 to-pink-500'}" style="width: ${instPct}%"></div>
+                  </div>
+                  <span class="text-[10px] font-bold text-indigo-700 tabular-nums shrink-0">${Number(p.instCurrent || 0)}/${Number(p.instTotal)} taksit (%${instPct})</span>
                 </div>
-
-                ${isPaid ? `
-                  <button type="button" data-action="toggle-unpaid" data-id="${escapeHtml(p.id)}" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 transition-colors">
-                    Geri Al
-                  </button>
-                ` : `
-                  <button type="button" data-action="mark-paid" data-id="${escapeHtml(p.id)}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-all active:scale-95">
-                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
-                    Ödendi İşaretle
-                  </button>
-                `}
-              </div>
+              ` : ''}
             </div>`;
         }).join('');
       }
@@ -2644,36 +2848,29 @@
                 : 'border-emerald-200/80 bg-emerald-50/30';
 
             return `
-              <button type="button" data-action="open-person" data-person="${escapeHtml(g.person)}" class="text-left rounded-2xl p-5 border shadow-sm card-pop flex flex-col justify-between gap-4 w-full transition-all hover:border-indigo-400 ${statusCls}">
-                <div class="flex items-start justify-between gap-2 w-full">
-                  <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-11 h-11 rounded-2xl hero-gradient text-white font-extrabold text-base flex items-center justify-center shrink-0 shadow-sm">
-                      ${escapeHtml(g.person.charAt(0).toUpperCase())}
-                    </div>
-                    <div class="min-w-0">
-                      <h3 class="text-sm sm:text-base font-bold text-slate-900 truncate">${escapeHtml(g.person)}</h3>
-                      <p class="text-xs text-slate-500">${g.count} kayıt · ${g.activeCount} açık${g.lastDate ? ' · ' + formatDateTR(g.lastDate) : ''}</p>
-                    </div>
+              <button type="button" data-action="open-person" data-person="${escapeHtml(g.person)}" class="text-left rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 border shadow-sm w-full transition-all hover:border-indigo-400 hover:shadow ${statusCls} flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3">
+                <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                  <div class="w-9 h-9 rounded-xl hero-gradient text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
+                    ${escapeHtml(g.person.charAt(0).toUpperCase())}
                   </div>
-                  <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 shrink-0 mt-1"></i>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2 w-full text-xs">
-                  <div class="bg-indigo-50/70 rounded-xl px-3 py-2">
-                    <span class="block text-[10px] font-semibold text-indigo-600">Alacağım</span>
-                    <strong class="text-indigo-900 tabular-nums">${formatCurrency(g.lentRem)}</strong>
-                  </div>
-                  <div class="bg-rose-50/70 rounded-xl px-3 py-2">
-                    <span class="block text-[10px] font-semibold text-rose-600">Borcum</span>
-                    <strong class="text-rose-900 tabular-nums">${formatCurrency(g.owedRem)}</strong>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <h3 class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(g.person)}</h3>
+                      ${bankTags}
+                    </div>
+                    <p class="text-[10px] sm:text-xs text-slate-500 truncate mt-0.5">${g.count} kayıt · ${g.activeCount} açık${g.lastDate ? ' · ' + formatDateTR(g.lastDate) : ''}</p>
                   </div>
                 </div>
 
-                <div class="flex items-center justify-between gap-2 w-full pt-2 border-t border-slate-100">
-                  <div class="flex flex-wrap gap-1">${bankTags}</div>
-                  <span class="text-sm font-extrabold tabular-nums shrink-0 ${net > 0 ? 'text-indigo-700' : net < 0 ? 'text-rose-600' : 'text-emerald-600'}">
-                    Net: ${net >= 0 ? '+' : ''}${formatCurrency(net)}
+                <div class="flex items-center gap-2 sm:gap-3 ml-auto shrink-0">
+                  <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold">
+                    ${g.lentRem > 0 ? `<span class="bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-lg tabular-nums">Alacak: ${formatCurrency(g.lentRem)}</span>` : ''}
+                    ${g.owedRem > 0 ? `<span class="bg-rose-50 text-rose-600 px-2 py-0.5 rounded-lg tabular-nums">Borç: ${formatCurrency(g.owedRem)}</span>` : ''}
+                  </div>
+                  <span class="text-xs sm:text-sm font-extrabold tabular-nums shrink-0 ${net > 0 ? 'text-indigo-700' : net < 0 ? 'text-rose-600' : 'text-emerald-600'}">
+                    ${net >= 0 ? '+' : ''}${formatCurrency(net)}
                   </span>
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
                 </div>
               </button>`;
           }).join('');
@@ -2709,60 +2906,55 @@
                 : `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Alacağım</span>`;
 
           return `
-            <div class="rounded-2xl p-4 sm:p-5 border shadow-sm card-pop flex flex-col justify-between gap-3.5 min-w-0 ${borderCls}">
-              <div class="space-y-3 min-w-0">
-                <div class="flex items-start justify-between gap-2">
-                  <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-10 h-10 rounded-2xl shrink-0 flex items-center justify-center text-lg ${meta.color}">${meta.emoji}</span>
-                    <div class="min-w-0">
-                      <h3 class="text-sm font-bold text-slate-900 truncate">${escapeHtml(d.person)}</h3>
-                      <p class="text-xs text-slate-500 truncate">${escapeHtml(meta.label)} · ${formatDateTR(d.date)}</p>
+            <div class="rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 border shadow-sm transition-all hover:shadow flex flex-col gap-1.5 min-w-0 ${borderCls}">
+              <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3">
+                <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                  <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg shrink-0 flex items-center justify-center text-base ${meta.color}">${meta.emoji}</span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <h3 class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(d.person)}</h3>
+                      ${badge}
                     </div>
-                  </div>
-                  ${badge}
-                </div>
-
-                <div class="flex flex-wrap items-baseline justify-between gap-2">
-                  <div>
-                    <p class="text-xl sm:text-2xl font-extrabold tabular-nums ${isCollected ? 'text-emerald-700' : isBorrowed ? 'text-rose-600' : 'text-slate-900'}">${isBorrowed ? '-' : '+'}${formatCurrency(amt)}</p>
-                    ${!isCollected && paid > 0 ? `<p class="text-xs font-semibold text-amber-700 mt-0.5">Kalan: ${formatCurrency(rem)} (Ödenen: ${formatCurrency(paid)})</p>` : ''}
-                  </div>
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    ${d.bank ? `<span class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded-full">🏦 ${escapeHtml(d.bank)}</span>` : ''}
-                    ${d.dueDate ? `<span class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">Vade: ${formatDateTR(d.dueDate)}</span>` : ''}
+                    <p class="text-[10px] sm:text-xs text-slate-500 truncate mt-0.5">${escapeHtml(meta.label)} · ${formatDateTR(d.date)}${d.bank ? ' · 🏦 ' + escapeHtml(d.bank) : ''}${d.dueDate ? ' · Vade: ' + formatDateTR(d.dueDate) : ''}</p>
                   </div>
                 </div>
 
-                ${isPartial ? `
-                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div class="flex items-center gap-2 sm:gap-3 ml-auto shrink-0">
+                  <div class="text-right">
+                    <p class="text-sm sm:text-base font-extrabold tabular-nums leading-tight ${isCollected ? 'text-emerald-700' : isBorrowed ? 'text-rose-600' : 'text-slate-900'}">${isBorrowed ? '-' : '+'}${formatCurrency(amt)}</p>
+                    ${!isCollected && paid > 0 ? `<p class="text-[10px] font-semibold text-amber-700 tabular-nums">Kalan: ${formatCurrency(rem)}</p>` : ''}
+                  </div>
+                  <div class="flex items-center gap-0.5">
+                    <button type="button" data-action="edit-debt" data-id="${escapeHtml(d.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors" title="Düzenle">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button type="button" data-action="delete-debt" data-id="${escapeHtml(d.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="Sil">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                  ${isCollected ? `
+                    <button type="button" data-action="reopen-debt" data-id="${escapeHtml(d.id)}" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-semibold text-slate-600 shrink-0">
+                      Geri Al
+                    </button>
+                  ` : `
+                    <button type="button" data-action="collect-debt" data-id="${escapeHtml(d.id)}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-sm transition-all active:scale-95 shrink-0">
+                      <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                      <span>${isBorrowed ? 'Öde' : 'Tahsil'}</span>
+                    </button>
+                  `}
+                </div>
+              </div>
+
+              ${isPartial ? `
+                <div class="flex items-center gap-2 pl-10 sm:pl-11">
+                  <div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
                     <div class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
                   </div>
-                ` : ''}
-
-                ${d.note ? `<p class="text-xs text-slate-600 bg-slate-50 rounded-xl px-3 py-2 border border-slate-100 leading-relaxed break-words">${escapeHtml(d.note)}</p>` : ''}
-              </div>
-
-              <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
-                <div class="flex items-center gap-1">
-                  <button type="button" data-action="edit-debt" data-id="${escapeHtml(d.id)}" class="p-2 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors" title="Düzenle">
-                    <i data-lucide="pencil" class="w-4 h-4"></i>
-                  </button>
-                  <button type="button" data-action="delete-debt" data-id="${escapeHtml(d.id)}" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="Sil">
-                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                  </button>
+                  <span class="text-[10px] font-bold text-amber-700 tabular-nums shrink-0">Ödenen: ${formatCurrency(paid)} (%${pct})</span>
                 </div>
+              ` : ''}
 
-                ${isCollected ? `
-                  <button type="button" data-action="reopen-debt" data-id="${escapeHtml(d.id)}" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600">
-                    Geri Al
-                  </button>
-                ` : `
-                  <button type="button" data-action="collect-debt" data-id="${escapeHtml(d.id)}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-all active:scale-95">
-                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
-                    ${isBorrowed ? 'Ödendi' : 'Tahsil Edildi'}
-                  </button>
-                `}
-              </div>
+              ${d.note ? `<p class="text-[11px] text-slate-600 bg-slate-50/90 rounded-lg px-2.5 py-1 border border-slate-100 ml-10 sm:ml-11 break-words">${escapeHtml(d.note)}</p>` : ''}
             </div>`;
         }).join('');
       }
@@ -3715,8 +3907,11 @@
         if (document.body) document.body.scrollTop = 0;
       }
 
-      function navigateToTab(nextTab, pushHist = true) {
+      function navigateToTab(nextTab, pushHist = true, dirHint = null) {
         if (!TAB_ORDER.includes(nextTab) || nextTab === state.activeTab) return;
+        const oldIdx = TAB_ORDER.indexOf(state.activeTab);
+        const newIdx = TAB_ORDER.indexOf(nextTab);
+        const dir = dirHint || (newIdx > oldIdx ? 'right' : 'left');
         if (pushHist) {
           tabHistory.push(state.activeTab);
           if (tabHistory.length > 20) tabHistory.shift();
@@ -3724,6 +3919,17 @@
         state.activeTab = nextTab;
         renderAll();
         scrollToTopInstant();
+
+        // Trigger smooth directional slide-in animation on the incoming tab section
+        const incoming = document.getElementById(`view-${nextTab}`);
+        if (incoming) {
+          incoming.style.transform = '';
+          incoming.style.opacity = '';
+          incoming.classList.remove('tab-anim-right', 'tab-anim-left', 'tab-dragging', 'tab-snap-back');
+          void incoming.offsetWidth; // restart animation cleanly
+          incoming.classList.add(dir === 'right' ? 'tab-anim-right' : 'tab-anim-left');
+          setTimeout(() => incoming.classList.remove('tab-anim-right', 'tab-anim-left'), 300);
+        }
       }
 
       function initLiveDateWatcher() {
@@ -3746,30 +3952,358 @@
         });
       }
 
+      const DEFAULT_UI_PREFS = {
+        palette: 'default',
+        order: ['radar', 'kpis', 'charts', 'recent'],
+        pageOrders: {},
+        hidden: [],
+        scales: {}
+      };
+      let editModeBackup = null;
+
+      const EDITABLE_PAGES = {
+        dashboard: 'Özet',
+        payments: 'Ödemelerim',
+        debts: 'Borç-Alacak',
+        transactions: 'İşlemler',
+        budgets: 'Bütçe'
+      };
+
+      const BLOCK_LABELS = {
+        radar: 'Canlı Ödeme Radarı',
+        kpis: 'Özet Kutucukları',
+        charts: 'Grafikler',
+        recent: 'Son İşlemler'
+      };
+
+      function getBlockKey(page, el, idx) {
+        if (el.dataset.dashBlock) return `${page}:${el.dataset.dashBlock}`;
+        if (!el.dataset.autoBlockKey) el.dataset.autoBlockKey = `${page}:blk_${idx}`;
+        return el.dataset.autoBlockKey;
+      }
+
+      function enhanceAllPagesForEdit() {
+        Object.keys(EDITABLE_PAGES).forEach(page => {
+          const sec = document.getElementById(`view-${page}`);
+          if (!sec) return;
+          const children = [...sec.children].filter(el => el.tagName === 'DIV' && el.id !== 'payments-empty' && el.id !== 'debts-empty' && el.id !== 'debt-person-header');
+          children.forEach((el, idx) => {
+            if (el.dataset.editReady === '1') return;
+            const rawKey = el.dataset.dashBlock || `blk_${idx}`;
+            const fullKey = `${page}:${rawKey}`;
+            el.dataset.editBlock = fullKey;
+            el.dataset.editPage = page;
+            el.dataset.editReady = '1';
+
+            // Remove legacy dash-edit-bar if present
+            const oldBar = el.querySelector(':scope > .dash-edit-bar');
+            if (oldBar) oldBar.remove();
+
+            const bar = document.createElement('div');
+            bar.className = 'edit-block-bar items-center justify-between gap-1.5 px-2 py-1 mb-1 rounded-lg bg-indigo-50/95 border border-indigo-200/80 text-[10px] sm:text-[11px] font-bold text-indigo-800';
+            const title = BLOCK_LABELS[rawKey] || `${EDITABLE_PAGES[page]} Bölümü ${idx + 1}`;
+            bar.innerHTML = `
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="edit-drag-handle px-1 py-0.5 rounded bg-white border border-indigo-200 text-indigo-600 select-none shrink-0" data-drag-key="${fullKey}" title="Tut ve sürükle">⋮⋮</span>
+                <span class="truncate">${title}</span>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-scale-step="-0.1" data-scale-key="${fullKey}" class="w-6 h-6 rounded bg-white hover:bg-indigo-100 border border-indigo-200 text-xs font-extrabold flex items-center justify-center" title="Küçült">−</button>
+                <span data-scale-label="${fullKey}" class="text-[10px] font-extrabold text-indigo-700 tabular-nums w-8 text-center">100%</span>
+                <button type="button" data-scale-step="0.1" data-scale-key="${fullKey}" class="w-6 h-6 rounded bg-white hover:bg-indigo-100 border border-indigo-200 text-xs font-extrabold flex items-center justify-center" title="Büyüt">+</button>
+                <button type="button" data-block-toggle="${fullKey}" class="px-1.5 h-6 rounded bg-white hover:bg-indigo-100 border border-indigo-200 text-[10px]">Gizle</button>
+              </div>`;
+            el.insertBefore(bar, el.firstChild);
+
+            const rz = document.createElement('button');
+            rz.type = 'button';
+            rz.className = 'edit-resize-handle';
+            rz.setAttribute('data-resize-key', fullKey);
+            rz.title = 'Boyutlandırmak için sürükle';
+            rz.textContent = '⤢';
+            el.appendChild(rz);
+          });
+        });
+      }
+
+      function applyUIPrefs() {
+        enhanceAllPagesForEdit();
+        const prefs = state.uiPrefs || DEFAULT_UI_PREFS;
+        if (!prefs.pageOrders) prefs.pageOrders = {};
+        if (!prefs.scales) prefs.scales = {};
+        document.body.setAttribute('data-palette', prefs.palette || 'default');
+
+        const hiddenSet = new Set(Array.isArray(prefs.hidden) ? prefs.hidden : []);
+
+        // Apply per-page order, visibility, and proportional scale
+        Object.keys(EDITABLE_PAGES).forEach(page => {
+          const sec = document.getElementById(`view-${page}`);
+          if (!sec) return;
+          const savedOrder = prefs.pageOrders[page];
+          if (Array.isArray(savedOrder) && savedOrder.length > 0) {
+            savedOrder.forEach(fullKey => {
+              const el = sec.querySelector(`[data-edit-block="${fullKey}"]`);
+              if (el) sec.appendChild(el);
+            });
+          }
+          // Keep empty placeholders at the bottom
+          ['payments-empty', 'debts-empty'].forEach(id => {
+            const emp = document.getElementById(id);
+            if (emp && emp.parentElement === sec) sec.appendChild(emp);
+          });
+
+          sec.querySelectorAll('[data-edit-block]').forEach(el => {
+            const key = el.dataset.editBlock;
+            const isHidden = hiddenSet.has(key);
+            el.classList.toggle('dash-hidden-block', isHidden);
+            const tbtn = el.querySelector(`[data-block-toggle="${key}"]`);
+            if (tbtn) tbtn.textContent = isHidden ? 'Göster' : 'Gizle';
+
+            const scale = Math.max(0.75, Math.min(1.25, Number(prefs.scales[key]) || 1));
+            el.style.zoom = scale === 1 ? '' : String(scale);
+            const lbl = el.querySelector(`[data-scale-label="${key}"]`);
+            if (lbl) lbl.textContent = `${Math.round(scale * 100)}%`;
+          });
+        });
+
+        document.querySelectorAll('.palette-chip').forEach(btn => {
+          const active = btn.getAttribute('data-palette-pick') === (prefs.palette || 'default');
+          btn.className = active
+            ? 'palette-chip inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-extrabold bg-white text-slate-900 shadow-sm ring-2 ring-emerald-400 transition-all'
+            : 'palette-chip inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-white transition-all';
+        });
+      }
+
+      function saveCurrentPageOrder(page) {
+        const sec = document.getElementById(`view-${page}`);
+        if (!sec) return;
+        if (!state.uiPrefs.pageOrders) state.uiPrefs.pageOrders = {};
+        state.uiPrefs.pageOrders[page] = [...sec.querySelectorAll(':scope > [data-edit-block]')].map(el => el.dataset.editBlock);
+      }
+
+      function setEditMode(on, isCancel = false) {
+        if (on) {
+          editModeBackup = JSON.parse(JSON.stringify(state.uiPrefs || DEFAULT_UI_PREFS));
+          document.body.classList.add('edit-mode');
+          document.getElementById('edit-mode-toolbar').classList.remove('hidden');
+          if (state.activeTab === 'settings') navigateToTab('dashboard', true);
+          applyUIPrefs();
+          showToast('Düzenleme modu açık — her sayfada sürükleyip boyutlandırabilirsiniz', 'info');
+        } else {
+          if (isCancel && editModeBackup) {
+            state.uiPrefs = JSON.parse(JSON.stringify(editModeBackup));
+            applyUIPrefs();
+            showToast('Değişiklikler iptal edildi', 'info');
+          } else {
+            saveState();
+            if (currentUser && cloudReady) pushToCloud(true);
+            showToast('Özelleştirmeler kaydedildi ✓');
+          }
+          editModeBackup = null;
+          document.body.classList.remove('edit-mode');
+          document.getElementById('edit-mode-toolbar').classList.add('hidden');
+        }
+      }
+
+      function resetUIPrefsToDefault() {
+        state.uiPrefs = JSON.parse(JSON.stringify(DEFAULT_UI_PREFS));
+        // Reset DOM order cleanly by removing saved zoom & reloading order
+        document.querySelectorAll('[data-edit-block]').forEach(el => {
+          el.style.zoom = '';
+          el.classList.remove('dash-hidden-block');
+        });
+        applyUIPrefs();
+        saveState();
+        if (currentUser && cloudReady) pushToCloud(true);
+        showToast('Tüm sayfalar orijinal haline döndürüldü');
+      }
+
+      function initEditModeHandlers() {
+        const enterBtn = document.getElementById('btn-enter-edit-mode');
+        const resetSettingsBtn = document.getElementById('btn-reset-layout-settings');
+        const doneBtn = document.getElementById('btn-edit-done');
+        const cancelBtn = document.getElementById('btn-edit-cancel');
+        const resetBtn = document.getElementById('btn-edit-reset');
+
+        if (enterBtn) enterBtn.addEventListener('click', () => setEditMode(true));
+        if (resetSettingsBtn) resetSettingsBtn.addEventListener('click', resetUIPrefsToDefault);
+        if (doneBtn) doneBtn.addEventListener('click', () => setEditMode(false, false));
+        if (cancelBtn) cancelBtn.addEventListener('click', () => setEditMode(false, true));
+        if (resetBtn) resetBtn.addEventListener('click', resetUIPrefsToDefault);
+
+        document.querySelectorAll('[data-palette-pick]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!state.uiPrefs) state.uiPrefs = JSON.parse(JSON.stringify(DEFAULT_UI_PREFS));
+            state.uiPrefs.palette = btn.getAttribute('data-palette-pick') || 'default';
+            applyUIPrefs();
+          });
+        });
+
+        // Scale (- / +) and Hide/Show buttons
+        document.addEventListener('click', e => {
+          const scBtn = e.target.closest('[data-scale-step]');
+          if (scBtn) {
+            e.stopPropagation();
+            const key = scBtn.getAttribute('data-scale-key');
+            const step = Number(scBtn.getAttribute('data-scale-step')) || 0;
+            if (!state.uiPrefs.scales) state.uiPrefs.scales = {};
+            const curr = Number(state.uiPrefs.scales[key]) || 1;
+            const next = Math.max(0.75, Math.min(1.25, Math.round((curr + step) * 20) / 20));
+            state.uiPrefs.scales[key] = next;
+            applyUIPrefs();
+            return;
+          }
+          const tg = e.target.closest('[data-block-toggle]');
+          if (tg) {
+            e.stopPropagation();
+            const key = tg.getAttribute('data-block-toggle');
+            const hidden = new Set(Array.isArray(state.uiPrefs.hidden) ? state.uiPrefs.hidden : []);
+            if (hidden.has(key)) hidden.delete(key);
+            else hidden.add(key);
+            state.uiPrefs.hidden = [...hidden];
+            applyUIPrefs();
+          }
+        });
+
+        // Pointer-based Drag & Drop Reorder (Mouse & Touch)
+        let dragEl = null;
+        let dragPage = null;
+        document.addEventListener('pointerdown', e => {
+          if (!document.body.classList.contains('edit-mode')) return;
+          const handle = e.target.closest('[data-drag-key]');
+          if (!handle) return;
+          const block = handle.closest('[data-edit-block]');
+          if (!block) return;
+          e.preventDefault();
+          dragEl = block;
+          dragPage = block.dataset.editPage;
+          dragEl.classList.add('drag-active');
+        });
+        document.addEventListener('pointermove', e => {
+          if (!dragEl || !dragPage) return;
+          const sec = document.getElementById(`view-${dragPage}`);
+          if (!sec) return;
+          const siblings = [...sec.querySelectorAll(':scope > [data-edit-block]')];
+          for (const sib of siblings) {
+            if (sib === dragEl) continue;
+            const rect = sib.getBoundingClientRect();
+            const midY = rect.top + rect.height / 2;
+            if (e.clientY >= rect.top && e.clientY <= rect.bottom) {
+              if (e.clientY < midY) sec.insertBefore(dragEl, sib);
+              else sec.insertBefore(dragEl, sib.nextSibling);
+              break;
+            }
+          }
+        });
+        const finishDrag = () => {
+          if (!dragEl) return;
+          dragEl.classList.remove('drag-active');
+          if (dragPage) saveCurrentPageOrder(dragPage);
+          dragEl = null;
+          dragPage = null;
+        };
+        document.addEventListener('pointerup', finishDrag);
+        document.addEventListener('pointercancel', finishDrag);
+
+        // Pointer-based Corner Resize Handle (auto-scales text proportionally!)
+        let resizeKey = null, startX = 0, startY = 0, startScale = 1;
+        document.addEventListener('pointerdown', e => {
+          if (!document.body.classList.contains('edit-mode')) return;
+          const h = e.target.closest('[data-resize-key]');
+          if (!h) return;
+          e.preventDefault();
+          e.stopPropagation();
+          resizeKey = h.getAttribute('data-resize-key');
+          startX = e.clientX;
+          startY = e.clientY;
+          if (!state.uiPrefs.scales) state.uiPrefs.scales = {};
+          startScale = Number(state.uiPrefs.scales[resizeKey]) || 1;
+        });
+        document.addEventListener('pointermove', e => {
+          if (!resizeKey) return;
+          const delta = ((e.clientX - startX) + (e.clientY - startY)) / 420;
+          const next = Math.max(0.75, Math.min(1.25, Math.round((startScale + delta) * 20) / 20));
+          state.uiPrefs.scales[resizeKey] = next;
+          applyUIPrefs();
+        });
+        const finishResize = () => { resizeKey = null; };
+        document.addEventListener('pointerup', finishResize);
+        document.addEventListener('pointercancel', finishResize);
+      }
+
       function initSwipeNavigation() {
         const mainEl = document.getElementById('app-main');
         if (!mainEl) return;
-        let sx = 0, sy = 0, ignore = false;
+        let sx = 0, sy = 0, ignore = false, dragging = false, activeSec = null;
+
+        const resetDrag = () => {
+          if (activeSec) {
+            activeSec.classList.remove('tab-dragging');
+            activeSec.classList.add('tab-snap-back');
+            activeSec.style.transform = '';
+            activeSec.style.opacity = '';
+            const secRef = activeSec;
+            setTimeout(() => secRef.classList.remove('tab-snap-back'), 240);
+          }
+          dragging = false;
+          activeSec = null;
+        };
+
         mainEl.addEventListener('touchstart', e => {
+          if (document.body.classList.contains('edit-mode')) { ignore = true; return; }
           if (e.touches.length !== 1) { ignore = true; return; }
           const t = e.target;
           ignore = Boolean(t.closest('#live-payments-pills, .nav-scroll, .overflow-x-auto, input, select, textarea, canvas, [data-trend-mode]'));
           sx = e.touches[0].clientX;
           sy = e.touches[0].clientY;
+          dragging = false;
+          activeSec = document.getElementById(`view-${state.activeTab}`);
         }, { passive: true });
-        mainEl.addEventListener('touchend', e => {
-          if (ignore || !e.changedTouches.length) return;
-          const dx = e.changedTouches[0].clientX - sx;
-          const dy = e.changedTouches[0].clientY - sy;
-          if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.9) {
-            const idx = TAB_ORDER.indexOf(state.activeTab);
-            if (dx < 0 && idx < TAB_ORDER.length - 1) {
-              navigateToTab(TAB_ORDER[idx + 1], true);
-            } else if (dx > 0 && idx > 0) {
-              navigateToTab(TAB_ORDER[idx - 1], true);
+
+        mainEl.addEventListener('touchmove', e => {
+          if (ignore || !e.touches.length || !activeSec) return;
+          const dx = e.touches[0].clientX - sx;
+          const dy = e.touches[0].clientY - sy;
+          if (!dragging) {
+            if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+              dragging = true;
+              activeSec.classList.remove('tab-snap-back', 'tab-anim-right', 'tab-anim-left');
+              activeSec.classList.add('tab-dragging');
+            } else if (Math.abs(dy) > 14) {
+              ignore = true;
+              return;
             }
           }
+          if (dragging) {
+            const idx = TAB_ORDER.indexOf(state.activeTab);
+            const atEdge = (dx > 0 && idx === 0) || (dx < 0 && idx === TAB_ORDER.length - 1);
+            const resistance = atEdge ? 0.14 : 0.42;
+            const offset = Math.max(-110, Math.min(110, dx * resistance));
+            activeSec.style.transform = `translateX(${offset}px)`;
+            activeSec.style.opacity = String(Math.max(0.55, 1 - Math.abs(offset) / 220));
+          }
         }, { passive: true });
+
+        mainEl.addEventListener('touchend', e => {
+          if (ignore || !e.changedTouches.length) { resetDrag(); return; }
+          const dx = e.changedTouches[0].clientX - sx;
+          const dy = e.changedTouches[0].clientY - sy;
+          if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+            const idx = TAB_ORDER.indexOf(state.activeTab);
+            if (dx < 0 && idx < TAB_ORDER.length - 1) {
+              dragging = false; activeSec = null;
+              navigateToTab(TAB_ORDER[idx + 1], true, 'right');
+              return;
+            } else if (dx > 0 && idx > 0) {
+              dragging = false; activeSec = null;
+              navigateToTab(TAB_ORDER[idx - 1], true, 'left');
+              return;
+            }
+          }
+          resetDrag();
+        }, { passive: true });
+
+        mainEl.addEventListener('touchcancel', resetDrag, { passive: true });
       }
 
       function hideLockScreen() {
@@ -4775,6 +5309,8 @@
           if (state.appLock && state.appLock.enabled && state.appLock.pinHash) showLockScreen();
           initAutoLockWatchers();
           initLiveDateWatcher();
+          applyUIPrefs();
+          initEditModeHandlers();
           initSwipeNavigation();
         } catch (e) {}
         try { initFirebase(); } catch (e) {}
