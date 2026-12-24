@@ -16,6 +16,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <!-- Firebase Compat SDK for Auth & Cloud Sync -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -628,6 +629,10 @@
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="btn-change-pin-toggle" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-semibold transition-colors">
+              <i data-lucide="key-round" class="w-4 h-4"></i>
+              Şifreni Değiştir
+            </button>
             <button type="button" id="btn-lock-now" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-colors">
               <i data-lucide="lock" class="w-4 h-4"></i>
               Şimdi Kilitle
@@ -662,10 +667,51 @@
             <input type="text" id="sec-answer" placeholder="Cevabınızı yazın" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
           </div>
           <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 pt-1">
-            <span class="text-[11px] text-slate-400">Şifren ve güvenlik cevabın açık metin değil, SHA-256 özeti olarak saklanır.</span>
+            <span class="text-[11px] text-slate-400">Şifren tüm cihazlarında (telefon &amp; PC) Firebase ile eşitlenir ve SHA-256 özeti olarak saklanır.</span>
             <button type="submit" class="px-5 py-2 rounded-xl hero-gradient hover:opacity-95 text-white text-sm font-bold shadow-sm">Şifreyi Kaydet ve Etkinleştir</button>
           </div>
         </form>
+
+        <!-- Change Password Form (shown when clicking Şifreni Değiştir) -->
+        <form id="form-change-pin" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-slate-100">
+          <div>
+            <label for="sec-curr-pin" class="block text-xs font-semibold text-slate-600 mb-1">Mevcut Şifre</label>
+            <input type="password" id="sec-curr-pin" minlength="4" placeholder="Mevcut şifreniz" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <div>
+            <label for="sec-change-pin" class="block text-xs font-semibold text-slate-600 mb-1">Yeni Şifre</label>
+            <input type="password" id="sec-change-pin" minlength="4" placeholder="En az 4 karakter" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <div>
+            <label for="sec-change-pin-confirm" class="block text-xs font-semibold text-slate-600 mb-1">Yeni Şifre Tekrar</label>
+            <input type="password" id="sec-change-pin-confirm" minlength="4" placeholder="Tekrar yazın" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <div class="sm:col-span-3 flex flex-wrap items-center justify-end gap-2 pt-1">
+            <button type="button" id="btn-cancel-change-pin" class="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs sm:text-sm font-semibold">Vazgeç</button>
+            <button type="submit" class="px-5 py-2 rounded-xl hero-gradient hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-sm">Şifreyi Güncelle</button>
+          </div>
+        </form>
+
+        <!-- Auto-Lock & Background Lock Controls -->
+        <div id="sec-autolock-panel" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-slate-100 items-center">
+          <div>
+            <label for="sec-autolock-timeout" class="block text-xs font-semibold text-slate-600 mb-1">Otomatik Kilitleme Süresi (30 sn – 5 dk)</label>
+            <select id="sec-autolock-timeout" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+              <option value="30">30 saniye</option>
+              <option value="60">1 dakika</option>
+              <option value="120">2 dakika</option>
+              <option value="180">3 dakika</option>
+              <option value="300">5 dakika</option>
+            </select>
+          </div>
+          <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50/80 border border-slate-200/70 cursor-pointer">
+            <input type="checkbox" id="sec-lock-background" class="mt-0.5 w-4 h-4 accent-indigo-600 rounded" />
+            <span class="min-w-0">
+              <span class="block text-xs font-semibold text-slate-800">Arka planda otomatik kilitle</span>
+              <span class="block text-[11px] text-slate-500 mt-0.5">Telefonda uygulamayı arka plana veya başka sekmeye aldığında hemen kilitler.</span>
+            </span>
+          </label>
+        </div>
       </div>
 
       <!-- Reminder Settings Shortcut Card -->
@@ -717,7 +763,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
             <button type="button" id="btn-export-all-csv" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm font-semibold transition-colors">
               <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-              Tüm Verileri CSV İndir
+              Tüm Raporu Excel İndir
             </button>
             <button type="button" id="btn-export-json" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 text-slate-700 text-sm font-semibold transition-colors">
               <i data-lucide="download" class="w-4 h-4"></i>
@@ -1066,7 +1112,7 @@
     <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-6 space-y-5">
       <div class="flex flex-col items-center text-center gap-2">
         <div class="w-16 h-16 rounded-2xl overflow-hidden shadow-lg ring-2 ring-indigo-100">
-          <img src="{logo_uri}" alt="ParaRotam Logo" class="w-full h-full object-cover" />
+          <img src="data:image/jpeg;base64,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" alt="ParaRotam Logo" class="w-full h-full object-cover" />
         </div>
         <h2 class="text-xl font-extrabold bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-600 bg-clip-text text-transparent">ParaRotam</h2>
         <p id="lock-screen-sub" class="text-xs text-slate-500">Devam etmek için uygulama şifreni gir.</p>
@@ -1348,7 +1394,7 @@
         privacyMode: false,
         trendChartMode: 'bar',
         notifPrefs: { enabled: true, lead: 'both', freq: 'once', customDate: '', time: '09:00', customNote: '', lastFiredDate: '' },
-        appLock: { enabled: false, pinHash: '', question: '', answerHash: '' }
+        appLock: { enabled: false, pinHash: '', question: '', answerHash: '', autoLockSeconds: 60, lockOnBackground: true }
       };
 
       let trendChartInstance = null;
@@ -1455,7 +1501,17 @@
           if (data.budgets) state.budgets = data.budgets;
           state.isSample = Boolean(data.isSample);
           if (data.notifPrefs) state.notifPrefs = { ...state.notifPrefs, ...data.notifPrefs };
-          if (data.appLock) state.appLock = { ...state.appLock, ...data.appLock };
+          if (data.appLock) {
+            const prevEnabled = Boolean(state.appLock && state.appLock.enabled && state.appLock.pinHash);
+            const prevHash = state.appLock && state.appLock.pinHash;
+            state.appLock = { autoLockSeconds: 60, lockOnBackground: true, ...state.appLock, ...data.appLock };
+            const nowEnabled = Boolean(state.appLock.enabled && state.appLock.pinHash);
+            if (!nowEnabled) {
+              hideLockScreen();
+            } else if ((!prevEnabled || prevHash !== state.appLock.pinHash) && !isLockScreenOpen()) {
+              showLockScreen();
+            }
+          }
           cloudReady = true;
           try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -1464,10 +1520,13 @@
               debts: state.debts,
               categories: state.categories,
               budgets: state.budgets,
-              isSample: state.isSample
+              isSample: state.isSample,
+              notifPrefs: state.notifPrefs,
+              appLock: state.appLock
             }));
           } catch (e) {}
           updateCloudUI(`Bağlı: ${user.email} — son güncelleme: ${new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}`);
+          updateSecurityUI();
           renderAll();
         }, err => {
           cloudReady = false;
@@ -3223,67 +3282,173 @@
         downloadCSVFile(`pararotam-butce-${monthKey}.csv`, [csvRow(headers), ...rows], 'Bütçe tablosu CSV olarak indirildi');
       }
 
-      function exportAllCSV() {
-        const lines = [];
-        lines.push(csvRow(['PARAROTAM - TÜM VERİLER DIŞA AKTARIMI']));
-        lines.push(csvRow(['Dışa Aktarma Tarihi', new Date().toLocaleString('tr-TR')]));
-        lines.push(csvRow(['İşlem Sayısı', (state.transactions || []).length]));
-        lines.push(csvRow(['Ödeme Planı Sayısı', (state.payments || []).length]));
-        lines.push(csvRow(['Borç-Alacak Sayısı', (state.debts || []).length]));
-        lines.push('');
+      function setSheetColWidths(ws, widths) {
+        ws['!cols'] = widths.map(w => ({ wch: w }));
+        return ws;
+      }
 
-        // 1. Transactions
-        lines.push(csvRow(['=== 1. İŞLEMLER (GELİR & GİDER) ===']));
+      function exportAllCSV() {
+        const monthKey = getMonthKey(state.year, state.month);
+        const monthLabel = `${MONTHS_TR[state.month]} ${state.year}`;
+        const repeatMap = { once: 'Tek Sefer', monthly: 'Aylık', yearly: 'Yıllık' };
+        const dStatusMap = { pending: 'Bekliyor', partial: 'Kısmi Ödendi', collected: 'Tamamlandı' };
+        const expCats = (state.categories && Array.isArray(state.categories.expense) && state.categories.expense.length > 0)
+          ? state.categories.expense
+          : DEFAULT_CATEGORIES.expense;
+        const incCats = (state.categories && Array.isArray(state.categories.income) && state.categories.income.length > 0)
+          ? state.categories.income
+          : DEFAULT_CATEGORIES.income;
+
+        const allIncome = (state.transactions || []).filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount || 0), 0);
+        const allExpense = (state.transactions || []).filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount || 0), 0);
+        const monthTx = getTransactionsForMonth(state.year, state.month);
+        const monthInc = monthTx.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount || 0), 0);
+        const monthExp = monthTx.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount || 0), 0);
+        const savingsRate = monthInc > 0 ? Math.round(((monthInc - monthExp) / monthInc) * 100) : 0;
+
+        // If SheetJS loaded, create real multi-sheet .xlsx workbook (one tab per app page)
+        if (typeof XLSX !== 'undefined' && XLSX.utils) {
+          const wb = XLSX.utils.book_new();
+
+          // Sheet 1: Özet
+          const catMap = {};
+          monthTx.filter(t => t.type === 'expense').forEach(t => {
+            catMap[t.category] = (catMap[t.category] || 0) + Number(t.amount || 0);
+          });
+          const ozetRows = [
+            ['PARAROTAM — GENEL FİNANSAL RAPOR', monthLabel],
+            ['Rapor Tarihi', new Date().toLocaleString('tr-TR')],
+            [],
+            ['ÖZET METRİKLER', 'DEĞER'],
+            ['Toplam Net Bakiye (TRY)', Number((allIncome - allExpense).toFixed(2))],
+            ['Toplam Gelir (Tüm Zamanlar, TRY)', Number(allIncome.toFixed(2))],
+            ['Toplam Gider (Tüm Zamanlar, TRY)', Number(allExpense.toFixed(2))],
+            [`${monthLabel} Gelir (TRY)`, Number(monthInc.toFixed(2))],
+            [`${monthLabel} Gider (TRY)`, Number(monthExp.toFixed(2))],
+            [`${monthLabel} Net (TRY)`, Number((monthInc - monthExp).toFixed(2))],
+            [`${monthLabel} Tasarruf Oranı (%)`, savingsRate],
+            [],
+            ['KAYIT SAYILARI', 'ADET'],
+            ['İşlemler (Gelir & Gider)', (state.transactions || []).length],
+            ['Ödemelerim & Taksitler', (state.payments || []).length],
+            ['Borç-Alacak Kayıtları', (state.debts || []).length],
+            ['Bütçe Kategorisi', expCats.length],
+            [],
+            [`${monthLabel.toUpperCase()} GİDER DAĞILIMI`, 'TUTAR (TRY)', 'ORAN (%)']
+          ];
+          Object.entries(catMap).sort((a, b) => b[1] - a[1]).forEach(([cat, amt]) => {
+            ozetRows.push([cat, Number(amt.toFixed(2)), monthExp > 0 ? Math.round((amt / monthExp) * 100) : 0]);
+          });
+          const wsOzet = setSheetColWidths(XLSX.utils.aoa_to_sheet(ozetRows), [38, 22, 12]);
+          XLSX.utils.book_append_sheet(wb, wsOzet, 'Özet');
+
+          // Sheet 2: Ödemelerim
+          const payRows = [
+            ['Başlık', 'Ödeme Türü', 'Kurum', 'Vade Tarihi', 'Tutar (TRY)', 'Taksit', 'Tekrar', 'Durum', 'Oto Gider']
+          ];
+          [...(state.payments || [])].sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || '')).forEach(p => {
+            const inst = Number(p.instTotal || 0) > 0 ? `${p.instCurrent || 0}/${p.instTotal}` : '-';
+            const st = p.status === 'paid' ? 'Ödendi' : ((p.dueDate && p.dueDate < TODAY_ISO) ? 'Gecikmiş' : 'Bekliyor');
+            payRows.push([
+              p.title || '',
+              getPaymentTypeMeta(p.type).label,
+              p.institution || '',
+              p.dueDate || '',
+              Number(Number(p.amount || 0).toFixed(2)),
+              inst,
+              repeatMap[p.repeat] || p.repeat || '',
+              st,
+              p.autoLog ? 'Evet' : 'Hayır'
+            ]);
+          });
+          const wsPay = setSheetColWidths(XLSX.utils.aoa_to_sheet(payRows), [26, 20, 20, 14, 15, 10, 12, 12, 10]);
+          XLSX.utils.book_append_sheet(wb, wsPay, 'Ödemelerim');
+
+          // Sheet 3: Borç-Alacak
+          const debtRows = [
+            ['Tarih', 'Yön', 'Kişi', 'Tür', 'Banka', 'Durum', 'Toplam Tutar (TRY)', 'Ödenen (TRY)', 'Kalan (TRY)', 'Vade Tarihi', 'Açıklama']
+          ];
+          [...(state.debts || [])].sort((a, b) => (b.date || '').localeCompare(a.date || '')).forEach(d => {
+            const amt = Number(d.amount || 0);
+            const paid = d.status === 'collected' ? amt : Math.min(Number(d.paidAmount || 0), amt);
+            const rem = Math.max(0, amt - paid);
+            debtRows.push([
+              d.date || '',
+              getDebtDirection(d) === 'borrowed' ? 'Borcum' : 'Alacağım',
+              d.person || '',
+              getDebtTypeMeta(d.type).label,
+              d.bank || '',
+              dStatusMap[d.status] || d.status,
+              Number(amt.toFixed(2)),
+              Number(paid.toFixed(2)),
+              Number(rem.toFixed(2)),
+              d.dueDate || '',
+              d.note || ''
+            ]);
+          });
+          const wsDebt = setSheetColWidths(XLSX.utils.aoa_to_sheet(debtRows), [13, 12, 22, 18, 18, 14, 18, 15, 15, 13, 28]);
+          XLSX.utils.book_append_sheet(wb, wsDebt, 'Borç-Alacak');
+
+          // Sheet 4: İşlemler
+          const txRows = [
+            ['Tarih', 'Tür', 'Kategori', 'Açıklama', 'Yöntem', 'Tutar (TRY)']
+          ];
+          [...(state.transactions || [])].sort((a, b) => (b.date || '').localeCompare(a.date || '')).forEach(t => {
+            txRows.push([
+              t.date || '',
+              t.type === 'income' ? 'Gelir' : 'Gider',
+              t.category || '',
+              t.desc || '',
+              t.method || '',
+              Number(Number(t.amount || 0).toFixed(2))
+            ]);
+          });
+          const wsTx = setSheetColWidths(XLSX.utils.aoa_to_sheet(txRows), [13, 10, 20, 32, 16, 15]);
+          XLSX.utils.book_append_sheet(wb, wsTx, 'İşlemler');
+
+          // Sheet 5: Bütçe
+          const spentMap = {};
+          monthTx.filter(t => t.type === 'expense').forEach(t => {
+            spentMap[t.category] = (spentMap[t.category] || 0) + Number(t.amount || 0);
+          });
+          const budgetRows = [
+            ['Kategori', 'Dönem', 'Aylık Limit (TRY)', 'Harcanan (TRY)', 'Kalan (TRY)', 'Kullanım Oranı (%)']
+          ];
+          expCats.forEach(cat => {
+            const limit = Number((state.budgets && state.budgets[cat]) || 0);
+            const spent = Number(spentMap[cat] || 0);
+            const rem = limit - spent;
+            const pct = limit > 0 ? Math.round((spent / limit) * 100) : 0;
+            budgetRows.push([cat, monthLabel, Number(limit.toFixed(2)), Number(spent.toFixed(2)), Number(rem.toFixed(2)), pct]);
+          });
+          const wsBudget = setSheetColWidths(XLSX.utils.aoa_to_sheet(budgetRows), [22, 16, 18, 16, 16, 18]);
+          XLSX.utils.book_append_sheet(wb, wsBudget, 'Bütçe');
+
+          // Sheet 6: Kategoriler
+          const maxLen = Math.max(incCats.length, expCats.length);
+          const catRows = [['Gelir Kategorileri', 'Gider Kategorileri']];
+          for (let i = 0; i < maxLen; i++) {
+            catRows.push([incCats[i] || '', expCats[i] || '']);
+          }
+          const wsCats = setSheetColWidths(XLSX.utils.aoa_to_sheet(catRows), [24, 24]);
+          XLSX.utils.book_append_sheet(wb, wsCats, 'Kategoriler');
+
+          XLSX.writeFile(wb, `pararotam-tum-rapor-${TODAY_ISO}.xlsx`);
+          showToast('Sayfalı Excel raporu (6 sekme) indirildi 📊');
+          return;
+        }
+
+        // Offline fallback: clean sectioned CSV
+        const lines = [];
+        lines.push(csvRow(['PARAROTAM - TÜM VERİLER RAPORU', monthLabel]));
+        lines.push(csvRow(['Rapor Tarihi', new Date().toLocaleString('tr-TR')]));
+        lines.push('');
+        lines.push(csvRow(['=== İŞLEMLER ===']));
         lines.push(csvRow(['Tarih', 'Tür', 'Kategori', 'Açıklama', 'Yöntem', 'Tutar (TRY)']));
         [...(state.transactions || [])].sort((a, b) => (b.date || '').localeCompare(a.date || '')).forEach(t => {
           lines.push(csvRow([t.date, t.type === 'income' ? 'Gelir' : 'Gider', t.category, t.desc, t.method || '', csvNum(t.amount)]));
         });
-        lines.push('');
-
-        // 2. Payments
-        lines.push(csvRow(['=== 2. ÖDEMELERİM & TAKSİTLER ===']));
-        lines.push(csvRow(['Başlık', 'Tür', 'Kurum', 'Vade Tarihi', 'Tutar (TRY)', 'Taksit', 'Tekrar', 'Durum', 'Oto Gider']));
-        const repeatMap = { once: 'Tek Sefer', monthly: 'Aylık', yearly: 'Yıllık' };
-        [...(state.payments || [])].sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || '')).forEach(p => {
-          const inst = Number(p.instTotal || 0) > 0 ? `${p.instCurrent || 0}/${p.instTotal}` : '-';
-          const st = p.status === 'paid' ? 'Ödendi' : ((p.dueDate && p.dueDate < TODAY_ISO) ? 'Gecikmiş' : 'Bekliyor');
-          lines.push(csvRow([p.title || '', getPaymentTypeMeta(p.type).label, p.institution || '', p.dueDate || '', csvNum(p.amount), inst, repeatMap[p.repeat] || p.repeat || '', st, p.autoLog ? 'Evet' : 'Hayır']));
-        });
-        lines.push('');
-
-        // 3. Debts
-        lines.push(csvRow(['=== 3. BORÇ-ALACAK KAYITLARI ===']));
-        lines.push(csvRow(['Tarih', 'Yön', 'Kişi', 'Tür', 'Banka', 'Durum', 'Tutar (TRY)', 'Ödenen (TRY)', 'Kalan (TRY)', 'Vade', 'Açıklama']));
-        const dStatusMap = { pending: 'Bekliyor', partial: 'Kısmi Ödendi', collected: 'Tamamlandı' };
-        [...(state.debts || [])].forEach(d => {
-          const amt = Number(d.amount || 0);
-          const paid = d.status === 'collected' ? amt : Math.min(Number(d.paidAmount || 0), amt);
-          const rem = Math.max(0, amt - paid);
-          lines.push(csvRow([d.date || '', getDebtDirection(d) === 'borrowed' ? 'Borcum' : 'Alacağım', d.person || '', getDebtTypeMeta(d.type).label, d.bank || '', dStatusMap[d.status] || d.status, csvNum(amt), csvNum(paid), csvNum(rem), d.dueDate || '', d.note || '']));
-        });
-        lines.push('');
-
-        // 4. Budgets
-        lines.push(csvRow(['=== 4. BÜTÇE LİMİTLERİ ===']));
-        lines.push(csvRow(['Kategori', 'Aylık Limit (TRY)']));
-        const expCats = (state.categories && Array.isArray(state.categories.expense) && state.categories.expense.length > 0)
-          ? state.categories.expense
-          : DEFAULT_CATEGORIES.expense;
-        expCats.forEach(cat => {
-          lines.push(csvRow([cat, csvNum((state.budgets && state.budgets[cat]) || 0)]));
-        });
-        lines.push('');
-
-        // 5. Categories
-        lines.push(csvRow(['=== 5. KATEGORİLER ===']));
-        lines.push(csvRow(['Tür', 'Kategori']));
-        const incCats = (state.categories && Array.isArray(state.categories.income) && state.categories.income.length > 0)
-          ? state.categories.income
-          : DEFAULT_CATEGORIES.income;
-        incCats.forEach(cat => lines.push(csvRow(['Gelir', cat])));
-        expCats.forEach(cat => lines.push(csvRow(['Gider', cat])));
-
-        downloadCSVFile(`pararotam-tum-veriler-${TODAY_ISO}.csv`, lines, 'Tüm uygulama verileri CSV olarak indirildi');
+        downloadCSVFile(`pararotam-tum-veriler-${TODAY_ISO}.csv`, lines, 'Çevrimdışı mod: CSV raporu indirildi');
       }
 
       function exportJSON() {
@@ -3347,21 +3512,47 @@
         return 'fb_' + (h >>> 0).toString(16);
       }
 
+      let lastUserActivityAt = Date.now();
+      let autoLockIntervalId = null;
+
+      function isLockScreenOpen() {
+        const el = document.getElementById('app-lock-screen');
+        return Boolean(el && !el.classList.contains('hidden'));
+      }
+
+      function getAutoLockSeconds() {
+        const v = Number(state.appLock && state.appLock.autoLockSeconds);
+        if ([30, 60, 120, 180, 300].includes(v)) return v;
+        return 60;
+      }
+
       function updateSecurityUI() {
         const enabled = Boolean(state.appLock && state.appLock.enabled && state.appLock.pinHash);
         const statusEl = document.getElementById('security-status-text');
         const btnLockNow = document.getElementById('btn-lock-now');
         const btnDisable = document.getElementById('btn-disable-lock');
+        const btnChangePin = document.getElementById('btn-change-pin-toggle');
+        const setupForm = document.getElementById('form-security-lock');
+        const changeForm = document.getElementById('form-change-pin');
         const headerLock = document.getElementById('btn-header-lock');
+        const timeoutSel = document.getElementById('sec-autolock-timeout');
+        const bgChk = document.getElementById('sec-lock-background');
 
+        const secs = getAutoLockSeconds();
+        const label = secs < 60 ? `${secs} sn` : `${secs / 60} dk`;
         if (statusEl) {
           statusEl.textContent = enabled
-            ? `Uygulama kilidi AKTİF. Güvenlik sorusu: "${state.appLock.question}"`
+            ? `Uygulama kilidi AKTİF (${label} otomatik · bulut eşitli). Güvenlik sorusu: "${state.appLock.question}"`
             : 'Uygulama kilidi kapalı. İstersen girişe şifre koyabilirsin.';
         }
         if (btnLockNow) btnLockNow.classList.toggle('hidden', !enabled);
         if (btnDisable) btnDisable.classList.toggle('hidden', !enabled);
+        if (btnChangePin) btnChangePin.classList.toggle('hidden', !enabled);
+        if (setupForm) setupForm.classList.toggle('hidden', enabled);
+        if (!enabled && changeForm) changeForm.classList.add('hidden');
         if (headerLock) headerLock.classList.toggle('hidden', !enabled);
+        if (timeoutSel) timeoutSel.value = String(secs);
+        if (bgChk) bgChk.checked = state.appLock.lockOnBackground !== false;
       }
 
       function showLockScreen() {
@@ -3374,7 +3565,43 @@
       }
 
       function hideLockScreen() {
+        lastUserActivityAt = Date.now();
         document.getElementById('app-lock-screen').classList.add('hidden');
+      }
+
+      function initAutoLockWatchers() {
+        const markActive = () => {
+          if (!isLockScreenOpen()) lastUserActivityAt = Date.now();
+        };
+        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(evt => {
+          document.addEventListener(evt, markActive, { passive: true });
+        });
+
+        if (autoLockIntervalId) clearInterval(autoLockIntervalId);
+        autoLockIntervalId = setInterval(() => {
+          if (!state.appLock || !state.appLock.enabled || !state.appLock.pinHash) return;
+          if (isLockScreenOpen()) return;
+          const elapsedMs = Date.now() - lastUserActivityAt;
+          if (elapsedMs >= getAutoLockSeconds() * 1000) {
+            showLockScreen();
+          }
+        }, 5000);
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden') {
+            if (state.appLock && state.appLock.enabled && state.appLock.pinHash && state.appLock.lockOnBackground !== false) {
+              showLockScreen();
+            }
+          } else {
+            lastUserActivityAt = Date.now();
+          }
+        });
+
+        window.addEventListener('pagehide', () => {
+          if (state.appLock && state.appLock.enabled && state.appLock.pinHash && state.appLock.lockOnBackground !== false) {
+            showLockScreen();
+          }
+        });
       }
 
       // Notification & Reminder Preferences Modal
@@ -3663,19 +3890,81 @@
           }
           const pinHash = await hashSecret(pin);
           const answerHash = await hashSecret(answer);
-          state.appLock = { enabled: true, pinHash, question, answerHash };
+          const autoLockSeconds = Number(document.getElementById('sec-autolock-timeout').value) || 60;
+          const lockOnBackground = document.getElementById('sec-lock-background').checked;
+          state.appLock = { enabled: true, pinHash, question, answerHash, autoLockSeconds, lockOnBackground };
           saveState();
+          if (currentUser && cloudReady) pushToCloud(true);
           updateSecurityUI();
           renderIcons();
           document.getElementById('form-security-lock').reset();
-          showToast('Uygulama kilidi etkinleştirildi 🔒');
+          showToast('Uygulama kilidi etkinleştirildi ve eşitlendi 🔒');
+        });
+
+        document.getElementById('btn-change-pin-toggle').addEventListener('click', () => {
+          const cf = document.getElementById('form-change-pin');
+          if (!cf) return;
+          cf.classList.toggle('hidden');
+          if (!cf.classList.contains('hidden')) {
+            document.getElementById('sec-curr-pin').focus();
+          }
+        });
+
+        document.getElementById('btn-cancel-change-pin').addEventListener('click', () => {
+          const cf = document.getElementById('form-change-pin');
+          if (cf) { cf.reset(); cf.classList.add('hidden'); }
+        });
+
+        document.getElementById('form-change-pin').addEventListener('submit', async e => {
+          e.preventDefault();
+          const currPin = document.getElementById('sec-curr-pin').value;
+          const newPin = document.getElementById('sec-change-pin').value;
+          const newPin2 = document.getElementById('sec-change-pin-confirm').value;
+
+          const currHash = await hashSecret(currPin);
+          if (currHash !== state.appLock.pinHash) {
+            showToast('Mevcut şifreniz yanlış.', 'error');
+            return;
+          }
+          if (!newPin || newPin.length < 4) {
+            showToast('Yeni şifre en az 4 karakter olmalıdır.', 'error');
+            return;
+          }
+          if (newPin !== newPin2) {
+            showToast('Yeni şifreler birbiriyle eşleşmiyor.', 'error');
+            return;
+          }
+          state.appLock.pinHash = await hashSecret(newPin);
+          saveState();
+          if (currentUser && cloudReady) pushToCloud(true);
+          const cf = document.getElementById('form-change-pin');
+          if (cf) { cf.reset(); cf.classList.add('hidden'); }
+          showToast('Şifreniz güncellendi ve tüm cihazlarda eşitlendi 🔑');
+        });
+
+        document.getElementById('sec-autolock-timeout').addEventListener('change', e => {
+          const val = Number(e.target.value) || 60;
+          state.appLock.autoLockSeconds = val;
+          saveState();
+          if (currentUser && cloudReady) pushToCloud(true);
+          updateSecurityUI();
+          const lbl = val < 60 ? `${val} saniye` : `${val / 60} dakika`;
+          showToast(`Otomatik kilitleme: ${lbl}`);
+        });
+
+        document.getElementById('sec-lock-background').addEventListener('change', e => {
+          state.appLock.lockOnBackground = Boolean(e.target.checked);
+          saveState();
+          if (currentUser && cloudReady) pushToCloud(true);
+          showToast(state.appLock.lockOnBackground ? 'Arka planda kilitleme açıldı' : 'Arka planda kilitleme kapatıldı', 'info');
         });
 
         document.getElementById('btn-lock-now').addEventListener('click', showLockScreen);
         document.getElementById('btn-disable-lock').addEventListener('click', () => {
-          openConfirm('Uygulama Kilidini Kapat', 'Girişte şifre sorulması kapatılacak. Emin misiniz?', () => {
-            state.appLock = { enabled: false, pinHash: '', question: '', answerHash: '' };
+          openConfirm('Uygulama Kilidini Kapat', 'Tüm cihazlarda giriş şifresi kapatılacak. Emin misiniz?', () => {
+            state.appLock = { enabled: false, pinHash: '', question: '', answerHash: '', autoLockSeconds: getAutoLockSeconds(), lockOnBackground: state.appLock.lockOnBackground !== false };
             saveState();
+            if (currentUser && cloudReady) pushToCloud(true);
             updateSecurityUI();
             renderIcons();
             showToast('Uygulama kilidi kapatıldı', 'info');
@@ -3724,6 +4013,7 @@
           }
           state.appLock.pinHash = await hashSecret(newPin);
           saveState();
+          if (currentUser && cloudReady) pushToCloud(true);
           hideLockScreen();
           showToast('Şifreniz sıfırlandı ve giriş yapıldı! 🎉');
         });
@@ -4252,7 +4542,10 @@
         try { updateNotifButtonUI(); } catch (e) {}
         try { updateNotifModalUI(); } catch (e) {}
         try { renderAll(); } catch (e) {}
-        try { if (state.appLock && state.appLock.enabled && state.appLock.pinHash) showLockScreen(); } catch (e) {}
+        try {
+          if (state.appLock && state.appLock.enabled && state.appLock.pinHash) showLockScreen();
+          initAutoLockWatchers();
+        } catch (e) {}
         try { initFirebase(); } catch (e) {}
         try { setTimeout(checkAutoPaymentReminder, 1200); } catch (e) {}
       }
