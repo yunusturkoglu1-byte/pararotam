@@ -275,6 +275,177 @@
       border-color: #881337 !important;
       color: #ffe4e6 !important;
     }
+  
+    /* v24 Mobile-First Bottom Sheet Modals */
+    @keyframes modalSheetUp {
+      from { transform: translateY(28px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .app-modal-backdrop {
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+      overscroll-behavior: contain;
+    }
+    @media (min-width: 640px) {
+      .app-modal-backdrop {
+        align-items: center;
+        padding: 1rem;
+      }
+    }
+    .app-modal-sheet {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-height: 92dvh;
+      max-height: 92vh;
+      border-radius: 1.75rem 1.75rem 0 0;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 -10px 40px rgba(15, 23, 42, 0.22);
+      animation: modalSheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (min-width: 640px) {
+      .app-modal-sheet {
+        max-height: 88dvh;
+        border-radius: 1.75rem;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+      }
+    }
+    .app-modal-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      margin: 10px auto 0;
+      flex-shrink: 0;
+    }
+    @media (min-width: 640px) {
+      .app-modal-handle { display: none; }
+    }
+    .app-modal-header {
+      padding: 0.85rem 1.15rem 0.9rem;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-shrink: 0;
+      background: #ffffff;
+    }
+    .app-modal-form {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .app-modal-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 1rem 1.1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .app-modal-footer {
+      flex-shrink: 0;
+      padding: 0.75rem 1.1rem;
+      padding-bottom: max(0.85rem, env(safe-area-inset-bottom));
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+    }
+    .modal-section-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .modal-section-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .modal-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 0.35rem;
+      line-height: 1.25;
+    }
+    .modal-input,
+    .modal-select,
+    .modal-textarea {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      min-height: 46px;
+      padding: 0.6rem 0.85rem;
+      font-size: 16px;
+      line-height: 1.35;
+      color: #0f172a;
+      background-color: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.85rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .modal-input::placeholder,
+    .modal-textarea::placeholder {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+    .modal-input:focus,
+    .modal-select:focus,
+    .modal-textarea:focus {
+      outline: none;
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+      background-color: #ffffff;
+    }
+    .modal-textarea {
+      min-height: 82px;
+      resize: none;
+    }
+    .modal-input[type="date"] {
+      display: block;
+      -webkit-appearance: none;
+      appearance: none;
+      background-color: #f8fafc;
+      border-color: #a5b4fc;
+      color: #1e1b4b;
+      font-weight: 600;
+      padding-right: 0.75rem;
+    }
+    .modal-input[type="date"]:focus {
+      background-color: #ffffff;
+      border-color: #4f46e5;
+    }
+    @media (min-width: 640px) {
+      .modal-input,
+      .modal-select,
+      .modal-textarea {
+        min-height: 42px;
+        font-size: 14px;
+      }
+      .modal-textarea {
+        min-height: 76px;
+      }
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1083,219 +1254,260 @@
   </main>
 
   <!-- Transaction Modal -->
-  <div id="tx-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-        <h3 id="tx-modal-title" class="text-base font-bold text-slate-900">Yeni İşlem Ekle</h3>
-        <button type="button" id="btn-close-tx-modal" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">
+  <div id="tx-modal" class="hidden fixed inset-0 z-50 flex app-modal-backdrop bg-slate-900/55 backdrop-blur-sm">
+    <div class="app-modal-sheet max-w-md">
+      <div class="app-modal-handle"></div>
+      <div class="app-modal-header">
+        <div>
+          <h3 id="tx-modal-title" class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">Yeni İşlem Ekle</h3>
+          <p class="text-[11px] font-medium text-slate-500 mt-0.5">Gelir veya gider kaydını hızlıca gir</p>
+        </div>
+        <button type="button" id="btn-close-tx-modal" aria-label="Kapat" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <form id="form-tx" class="p-5 space-y-4">
+      <form id="form-tx" class="app-modal-form">
         <input type="hidden" id="tx-id" />
-
-        <!-- Type Toggle -->
-        <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-2xl">
-          <button type="button" data-tx-type="expense" class="tx-type-btn py-2 text-sm font-semibold rounded-xl transition-colors bg-white text-rose-600 shadow-sm">Gider</button>
-          <button type="button" data-tx-type="income" class="tx-type-btn py-2 text-sm font-semibold rounded-xl transition-colors text-slate-600">Gelir</button>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="tx-amount" class="block text-xs font-semibold text-slate-600 mb-1">Tutar (₺)</label>
-            <input type="number" id="tx-amount" step="0.01" min="0.01" required placeholder="0,00" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 tabular-nums" />
+        <div class="app-modal-body">
+          <!-- Type Toggle -->
+          <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-2xl border border-slate-200/80">
+            <button type="button" data-tx-type="expense" class="tx-type-btn min-h-[44px] py-2.5 text-sm font-bold rounded-xl transition-all bg-white text-rose-600 ring-1 ring-rose-200 shadow-sm">Gider</button>
+            <button type="button" data-tx-type="income" class="tx-type-btn min-h-[44px] py-2.5 text-sm font-bold rounded-xl transition-all text-slate-600">Gelir</button>
           </div>
-          <div>
-            <label for="tx-date" class="block text-xs font-semibold text-slate-600 mb-1">Tarih</label>
-            <input type="date" id="tx-date" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+
+          <!-- Tutar & Tarih -->
+          <div class="modal-section-card">
+            <div class="modal-section-title"><i data-lucide="wallet" class="w-3.5 h-3.5 text-indigo-600"></i> Tutar ve Tarih</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="tx-amount" class="modal-label">Tutar (₺)</label>
+                <input type="number" id="tx-amount" step="0.01" min="0.01" inputmode="decimal" required placeholder="0,00" class="modal-input tabular-nums font-bold" />
+              </div>
+              <div>
+                <label for="tx-date" class="modal-label">İşlem Tarihi</label>
+                <input type="date" id="tx-date" required class="modal-input" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Kategori & Ödeme Yöntemi -->
+          <div class="modal-section-card">
+            <div class="modal-section-title"><i data-lucide="tag" class="w-3.5 h-3.5 text-indigo-600"></i> Detaylar</div>
+            <div>
+              <label for="tx-category" class="modal-label">Kategori</label>
+              <select id="tx-category" required class="modal-select"></select>
+            </div>
+            <div>
+              <label for="tx-desc" class="modal-label">Açıklama</label>
+              <input type="text" id="tx-desc" required placeholder="Örn: Haftalık market alışverişi" class="modal-input" />
+            </div>
+            <div>
+              <label for="tx-method" class="modal-label">Ödeme Yöntemi</label>
+              <select id="tx-method" class="modal-select">
+                <option value="Kredi Kartı">Kredi Kartı</option>
+                <option value="Banka Kartı">Banka Kartı</option>
+                <option value="Nakit">Nakit</option>
+                <option value="Havale / EFT">Havale / EFT</option>
+              </select>
+            </div>
           </div>
         </div>
 
-        <div>
-          <label for="tx-category" class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label>
-          <select id="tx-category" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"></select>
-        </div>
-
-        <div>
-          <label for="tx-desc" class="block text-xs font-semibold text-slate-600 mb-1">Açıklama</label>
-          <input type="text" id="tx-desc" required placeholder="Örn: Haftalık market alışverişi" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
-        </div>
-
-        <div>
-          <label for="tx-method" class="block text-xs font-semibold text-slate-600 mb-1">Ödeme Yöntemi</label>
-          <select id="tx-method" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
-            <option value="Kredi Kartı">Kredi Kartı</option>
-            <option value="Banka Kartı">Banka Kartı</option>
-            <option value="Nakit">Nakit</option>
-            <option value="Havale / EFT">Havale / EFT</option>
-          </select>
-        </div>
-
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" id="btn-cancel-tx" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50">İptal</button>
-          <button type="submit" class="px-5 py-2 rounded-xl hero-gradient text-white text-sm font-semibold shadow-sm hover:opacity-95">Kaydet</button>
+        <div class="app-modal-footer">
+          <button type="button" id="btn-cancel-tx" class="flex-1 min-h-[46px] px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-700 hover:bg-slate-50">İptal</button>
+          <button type="submit" class="flex-[1.6] min-h-[46px] px-5 py-2.5 rounded-xl hero-gradient text-white text-sm font-bold shadow-md hover:opacity-95">Kaydet</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- Payment / Installment Modal -->
-  <div id="payment-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-        <h3 id="payment-modal-title" class="text-base font-bold text-slate-900">Yeni Ödeme Planla</h3>
-        <button type="button" id="btn-close-payment-modal" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">
+  <div id="payment-modal" class="hidden fixed inset-0 z-50 flex app-modal-backdrop bg-slate-900/55 backdrop-blur-sm">
+    <div class="app-modal-sheet max-w-md">
+      <div class="app-modal-handle"></div>
+      <div class="app-modal-header">
+        <div>
+          <h3 id="payment-modal-title" class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">Yeni Ödeme Planla</h3>
+          <p class="text-[11px] font-medium text-slate-500 mt-0.5">Fatura, taksit veya kredi ödemesi ekle</p>
+        </div>
+        <button type="button" id="btn-close-payment-modal" aria-label="Kapat" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <form id="form-payment" class="p-5 space-y-3.5 max-h-[80vh] overflow-y-auto">
+      <form id="form-payment" class="app-modal-form">
         <input type="hidden" id="pay-id" />
+        <div class="app-modal-body">
+          <!-- Temel Bilgiler -->
+          <div class="modal-section-card">
+            <div class="modal-section-title"><i data-lucide="receipt" class="w-3.5 h-3.5 text-indigo-600"></i> Ödeme Bilgileri</div>
+            <div>
+              <label for="pay-title" class="modal-label">Ödeme Adı</label>
+              <input type="text" id="pay-title" required placeholder="Örn: İhtiyaç Kredisi, Telefon Taksidi" class="modal-input" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="pay-type" class="modal-label">Ödeme Türü</label>
+                <select id="pay-type" required class="modal-select"></select>
+              </div>
+              <div>
+                <label for="pay-amount" class="modal-label">Tutar (₺)</label>
+                <input type="number" id="pay-amount" step="0.01" min="0.01" inputmode="decimal" required placeholder="0,00" class="modal-input tabular-nums font-bold" />
+              </div>
+            </div>
+          </div>
 
-        <div>
-          <label for="pay-title" class="block text-xs font-semibold text-slate-600 mb-1">Ödeme Adı</label>
-          <input type="text" id="pay-title" required placeholder="Örn: İhtiyaç Kredisi, Telefon Taksidi" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          <!-- Tarih & Kurum -->
+          <div class="modal-section-card">
+            <div class="modal-section-title"><i data-lucide="calendar" class="w-3.5 h-3.5 text-indigo-600"></i> Tarih ve Kurum</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="pay-due-date" class="modal-label">Son Ödeme Tarihi</label>
+                <input type="date" id="pay-due-date" required class="modal-input" />
+              </div>
+              <div>
+                <label for="pay-institution" class="modal-label">Kurum / Banka <span class="text-slate-400 font-normal">(ops.)</span></label>
+                <input type="text" id="pay-institution" placeholder="Örn: Garanti BBVA" class="modal-input" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Taksit & Durum -->
+          <div class="modal-section-card">
+            <div class="modal-section-title"><i data-lucide="layers" class="w-3.5 h-3.5 text-indigo-600"></i> Taksit ve Durum</div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="pay-inst-current" class="modal-label">Ödenen Taksit</label>
+                <input type="number" id="pay-inst-current" min="0" inputmode="numeric" value="0" class="modal-input tabular-nums" />
+              </div>
+              <div>
+                <label for="pay-inst-total" class="modal-label">Toplam Taksit</label>
+                <input type="number" id="pay-inst-total" min="0" inputmode="numeric" value="0" class="modal-input tabular-nums" />
+                <p class="text-[11px] text-slate-500 mt-1">Tek ödeme için 0 bırak</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="pay-repeat" class="modal-label">Tekrar Sıklığı</label>
+                <select id="pay-repeat" class="modal-select">
+                  <option value="monthly">Her Ay</option>
+                  <option value="once">Tek Seferlik</option>
+                  <option value="yearly">Her Yıl</option>
+                </select>
+              </div>
+              <div>
+                <label for="pay-status" class="modal-label">Durum</label>
+                <select id="pay-status" class="modal-select">
+                  <option value="pending">Bekliyor</option>
+                  <option value="paid">Ödendi</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <label class="flex items-start gap-3 text-xs font-medium text-slate-700 bg-indigo-50/70 px-3.5 py-3 rounded-2xl border border-indigo-200/80 cursor-pointer">
+            <input type="checkbox" id="pay-auto-log" checked class="mt-0.5 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 shrink-0" />
+            <span class="leading-snug">"Ödendi" işaretlendiğinde otomatik olarak gider işlemlere ekle</span>
+          </label>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="pay-type" class="block text-xs font-semibold text-slate-600 mb-1">Ödeme Türü</label>
-            <select id="pay-type" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"></select>
-          </div>
-          <div>
-            <label for="pay-amount" class="block text-xs font-semibold text-slate-600 mb-1">Tutar (₺)</label>
-            <input type="number" id="pay-amount" step="0.01" min="0.01" required placeholder="0,00" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 tabular-nums" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="pay-due-date" class="block text-xs font-semibold text-slate-600 mb-1">Son Ödeme Tarihi</label>
-            <input type="date" id="pay-due-date" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
-          </div>
-          <div>
-            <label for="pay-institution" class="block text-xs font-semibold text-slate-600 mb-1">Kurum / Banka</label>
-            <input type="text" id="pay-institution" placeholder="Örn: Garanti BBVA" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="pay-inst-current" class="block text-xs font-semibold text-slate-600 mb-1">Ödenen Taksit</label>
-            <input type="number" id="pay-inst-current" min="0" value="0" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 tabular-nums" />
-          </div>
-          <div>
-            <label for="pay-inst-total" class="block text-xs font-semibold text-slate-600 mb-1">Toplam Taksit (0 = Tek)</label>
-            <input type="number" id="pay-inst-total" min="0" value="0" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 tabular-nums" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="pay-repeat" class="block text-xs font-semibold text-slate-600 mb-1">Tekrar Sıklığı</label>
-            <select id="pay-repeat" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
-              <option value="monthly">Her Ay</option>
-              <option value="once">Tek Seferlik</option>
-              <option value="yearly">Her Yıl</option>
-            </select>
-          </div>
-          <div>
-            <label for="pay-status" class="block text-xs font-semibold text-slate-600 mb-1">Durum</label>
-            <select id="pay-status" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
-              <option value="pending">Bekliyor</option>
-              <option value="paid">Ödendi</option>
-            </select>
-          </div>
-        </div>
-
-        <label class="flex items-center gap-2 text-xs text-slate-600 bg-slate-50 px-3 py-2.5 rounded-xl border border-slate-200/70 cursor-pointer">
-          <input type="checkbox" id="pay-auto-log" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
-          <span>"Ödendi" işaretlendiğinde otomatik olarak gider işlemlere ekle</span>
-        </label>
-
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" id="btn-cancel-payment" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50">İptal</button>
-          <button type="submit" class="px-5 py-2 rounded-xl hero-gradient text-white text-sm font-semibold shadow-sm hover:opacity-95">Kaydet</button>
+        <div class="app-modal-footer">
+          <button type="button" id="btn-cancel-payment" class="flex-1 min-h-[46px] px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-700 hover:bg-slate-50">İptal</button>
+          <button type="submit" class="flex-[1.6] min-h-[46px] px-5 py-2.5 rounded-xl hero-gradient text-white text-sm font-bold shadow-md hover:opacity-95">Kaydet</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- Debt Modal -->
-  <div id="debt-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden flex flex-col max-h-[90dvh]">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
-        <h3 id="debt-modal-title" class="text-base font-bold text-slate-900">Borç-Alacak Kaydı Ekle</h3>
-        <button type="button" id="btn-close-debt-modal" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">
+  <div id="debt-modal" class="hidden fixed inset-0 z-50 flex app-modal-backdrop bg-slate-900/55 backdrop-blur-sm">
+    <div class="app-modal-sheet max-w-md">
+      <div class="app-modal-handle"></div>
+      <div class="app-modal-header">
+        <div>
+          <h3 id="debt-modal-title" class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">Borç-Alacak Kaydı Ekle</h3>
+          <p class="text-[11px] font-medium text-slate-500 mt-0.5">Kişi veya kurum bazlı borç / alacak takip et</p>
+        </div>
+        <button type="button" id="btn-close-debt-modal" aria-label="Kapat" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <form id="form-debt" class="p-5 space-y-3.5 overflow-y-auto flex-1">
+      <form id="form-debt" class="app-modal-form">
         <input type="hidden" id="debt-id" />
-
-        <!-- Direction Toggle -->
-        <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-2xl">
-          <button type="button" data-debt-dir="lent" class="debt-dir-btn py-2 px-2 text-xs sm:text-sm font-bold rounded-xl transition-colors bg-white text-indigo-700 shadow-sm">Verdiğim Borç</button>
-          <button type="button" data-debt-dir="borrowed" class="debt-dir-btn py-2 px-2 text-xs sm:text-sm font-bold rounded-xl transition-colors text-slate-600">Aldığım Borç</button>
-        </div>
-
-        <div>
-          <label for="debt-person" class="block text-xs font-semibold text-slate-600 mb-1">Kişi / Grup Adı</label>
-          <input type="text" id="debt-person" list="debt-people-datalist" required placeholder="Örn: Ahmet Yılmaz" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
-          <datalist id="debt-people-datalist"></datalist>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="debt-type" class="block text-xs font-semibold text-slate-600 mb-1">İşlem Türü</label>
-            <select id="debt-type" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"></select>
+        <div class="app-modal-body">
+          <!-- Direction Toggle -->
+          <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-2xl border border-slate-200/80">
+            <button type="button" data-debt-dir="lent" class="debt-dir-btn min-h-[44px] py-2.5 px-2 text-sm font-bold rounded-xl transition-all bg-white text-indigo-700 ring-1 ring-indigo-200 shadow-sm">Verdiğim Borç</button>
+            <button type="button" data-debt-dir="borrowed" class="debt-dir-btn min-h-[44px] py-2.5 px-2 text-sm font-bold rounded-xl transition-all text-slate-600">Aldığım Borç</button>
           </div>
-          <div>
-            <label for="debt-amount" class="block text-xs font-semibold text-slate-600 mb-1">Tutar (₺)</label>
-            <input type="number" id="debt-amount" step="0.01" min="0.01" required placeholder="0,00" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 tabular-nums" />
+
+          <!-- Kişi & Tutar -->
+          <div class="modal-section-card">
+            <div class="modal-section-title"><i data-lucide="user-round" class="w-3.5 h-3.5 text-indigo-600"></i> Kişi ve Tutar</div>
+            <div>
+              <label for="debt-person" class="modal-label">Kişi / Grup Adı</label>
+              <input type="text" id="debt-person" list="debt-people-datalist" required placeholder="Örn: Ahmet Yılmaz" class="modal-input" />
+              <datalist id="debt-people-datalist"></datalist>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="debt-type" class="modal-label">İşlem Türü</label>
+                <select id="debt-type" required class="modal-select"></select>
+              </div>
+              <div>
+                <label for="debt-amount" class="modal-label">Tutar (₺)</label>
+                <input type="number" id="debt-amount" step="0.01" min="0.01" inputmode="decimal" required placeholder="0,00" class="modal-input tabular-nums font-bold" />
+              </div>
+            </div>
+            <div id="debt-bank-wrap">
+              <label for="debt-bank" class="modal-label">Banka / Kurum <span class="text-slate-400 font-normal">(opsiyonel)</span></label>
+              <select id="debt-bank" class="modal-select">
+                <option value="">Banka seçilmedi</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Tarihler -->
+          <div class="modal-section-card">
+            <div class="modal-section-title"><i data-lucide="calendar-days" class="w-3.5 h-3.5 text-indigo-600"></i> Tarihler</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="debt-date" class="modal-label">İşlem Tarihi</label>
+                <input type="date" id="debt-date" required class="modal-input" />
+              </div>
+              <div>
+                <label for="debt-due" class="modal-label">Vade / Söz Tarihi <span class="text-slate-400 font-normal">(ops.)</span></label>
+                <input type="date" id="debt-due" class="modal-input" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Durum & Not -->
+          <div class="modal-section-card">
+            <div class="modal-section-title"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-indigo-600"></i> Durum ve Not</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="debt-status" class="modal-label">Durum</label>
+                <select id="debt-status" class="modal-select">
+                  <option value="pending">Bekliyor</option>
+                  <option value="partial">Kısmi Ödendi</option>
+                  <option value="collected">Tamamlandı</option>
+                </select>
+              </div>
+              <div>
+                <label for="debt-paid-amount" class="modal-label">Ödenen Tutar (₺)</label>
+                <input type="number" id="debt-paid-amount" step="0.01" min="0" inputmode="decimal" value="0" class="modal-input tabular-nums" />
+              </div>
+            </div>
+            <div>
+              <label for="debt-note" class="modal-label">Açıklama / Not <span class="text-slate-400 font-normal">(opsiyonel)</span></label>
+              <textarea id="debt-note" rows="3" placeholder="Örn: Havale ile gönderildi, ekstre desteği..." class="modal-textarea"></textarea>
+            </div>
           </div>
         </div>
 
-        <div id="debt-bank-wrap">
-          <label for="debt-bank" class="block text-xs font-semibold text-slate-600 mb-1">Banka / Kurum <span class="text-slate-400 font-normal">(opsiyonel)</span></label>
-          <select id="debt-bank" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
-            <option value="">Banka seçilmedi</option>
-          </select>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="debt-date" class="block text-xs font-semibold text-slate-600 mb-1">Tarih</label>
-            <input type="date" id="debt-date" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
-          </div>
-          <div>
-            <label for="debt-due" class="block text-xs font-semibold text-slate-600 mb-1">Vade / Söz Tarihi</label>
-            <input type="date" id="debt-due" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="debt-status" class="block text-xs font-semibold text-slate-600 mb-1">Durum</label>
-            <select id="debt-status" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
-              <option value="pending">Bekliyor</option>
-              <option value="partial">Kısmi Ödendi</option>
-              <option value="collected">Tamamlandı</option>
-            </select>
-          </div>
-          <div>
-            <label for="debt-paid-amount" class="block text-xs font-semibold text-slate-600 mb-1">Ödenen Tutar (₺)</label>
-            <input type="number" id="debt-paid-amount" step="0.01" min="0" value="0" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 tabular-nums" />
-          </div>
-        </div>
-
-        <div>
-          <label for="debt-note" class="block text-xs font-semibold text-slate-600 mb-1">Açıklama / Not</label>
-          <textarea id="debt-note" rows="3" placeholder="Örn: Havale ile gönderildi, kredi kartı ekstre desteği..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 resize-none"></textarea>
-        </div>
-
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" id="btn-cancel-debt" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50">İptal</button>
-          <button type="submit" class="px-5 py-2 rounded-xl hero-gradient text-white text-sm font-semibold shadow-sm hover:opacity-95">Kaydet</button>
+        <div class="app-modal-footer">
+          <button type="button" id="btn-cancel-debt" class="flex-1 min-h-[46px] px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-700 hover:bg-slate-50">İptal</button>
+          <button type="submit" class="flex-[1.6] min-h-[46px] px-5 py-2.5 rounded-xl hero-gradient text-white text-sm font-bold shadow-md hover:opacity-95">Kaydet</button>
         </div>
       </form>
     </div>
@@ -1497,24 +1709,32 @@
   </div>
 
   <!-- Budget Edit Modal -->
-  <div id="budget-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900">Bütçe Limiti Düzenle</h3>
-        <button type="button" id="btn-close-budget-modal" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">
+  <div id="budget-modal" class="hidden fixed inset-0 z-50 flex app-modal-backdrop bg-slate-900/55 backdrop-blur-sm">
+    <div class="app-modal-sheet max-w-sm">
+      <div class="app-modal-handle"></div>
+      <div class="app-modal-header">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">Bütçe Limiti Düzenle</h3>
+          <p class="text-[11px] font-medium text-slate-500 mt-0.5">Aylık harcama hedefini güncelle</p>
+        </div>
+        <button type="button" id="btn-close-budget-modal" aria-label="Kapat" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <form id="form-budget" class="p-5 space-y-4">
+      <form id="form-budget" class="app-modal-form">
         <input type="hidden" id="budget-cat-name" />
-        <p class="text-sm text-slate-600"><strong id="budget-cat-label" class="text-slate-900"></strong> kategorisi için aylık harcama limitinizi belirleyin:</p>
-        <div>
-          <label for="budget-limit-input" class="block text-xs font-semibold text-slate-600 mb-1">Aylık Limit (₺)</label>
-          <input type="number" id="budget-limit-input" min="0" step="50" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 tabular-nums" />
+        <div class="app-modal-body">
+          <div class="modal-section-card">
+            <p class="text-sm text-slate-700 leading-snug"><strong id="budget-cat-label" class="text-slate-900 font-extrabold"></strong> kategorisi için aylık harcama limitinizi belirleyin:</p>
+            <div>
+              <label for="budget-limit-input" class="modal-label">Aylık Limit (₺)</label>
+              <input type="number" id="budget-limit-input" min="0" step="50" inputmode="decimal" required class="modal-input tabular-nums font-bold" />
+            </div>
+          </div>
         </div>
-        <div class="flex items-center justify-end gap-2">
-          <button type="button" id="btn-cancel-budget" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50">İptal</button>
-          <button type="submit" class="px-5 py-2 rounded-xl hero-gradient text-white text-sm font-semibold">Kaydet</button>
+        <div class="app-modal-footer">
+          <button type="button" id="btn-cancel-budget" class="flex-1 min-h-[46px] px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-700 hover:bg-slate-50">İptal</button>
+          <button type="submit" class="flex-[1.6] min-h-[46px] px-5 py-2.5 rounded-xl hero-gradient text-white text-sm font-bold shadow-md hover:opacity-95">Kaydet</button>
         </div>
       </form>
     </div>
@@ -2790,8 +3010,8 @@
         document.querySelectorAll('.debt-dir-btn').forEach(btn => {
           const active = btn.dataset.debtDir === state.modalDebtDir;
           btn.className = active
-            ? `debt-dir-btn py-2 px-2 text-xs sm:text-sm font-bold rounded-xl transition-colors bg-white shadow-sm ${state.modalDebtDir === 'borrowed' ? 'text-rose-600' : 'text-indigo-700'}`
-            : 'debt-dir-btn py-2 px-2 text-xs sm:text-sm font-bold rounded-xl transition-colors text-slate-600';
+            ? `debt-dir-btn min-h-[44px] py-2.5 px-2 text-sm font-bold rounded-xl transition-all bg-white shadow-sm ${state.modalDebtDir === 'borrowed' ? 'text-rose-600 ring-1 ring-rose-200' : 'text-indigo-700 ring-1 ring-indigo-200'}`
+            : 'debt-dir-btn min-h-[44px] py-2.5 px-2 text-sm font-bold rounded-xl transition-all text-slate-600';
         });
       }
 
@@ -3403,8 +3623,8 @@
         document.querySelectorAll('.tx-type-btn').forEach(btn => {
           const active = btn.dataset.txType === type;
           btn.className = active
-            ? `tx-type-btn py-2 text-sm font-semibold rounded-xl transition-colors bg-white shadow-sm ${type === 'income' ? 'text-emerald-600' : 'text-rose-600'}`
-            : 'tx-type-btn py-2 text-sm font-semibold rounded-xl transition-colors text-slate-600';
+            ? `tx-type-btn min-h-[44px] py-2.5 text-sm font-bold rounded-xl transition-all bg-white shadow-sm ${type === 'income' ? 'text-emerald-600 ring-1 ring-emerald-200' : 'text-rose-600 ring-1 ring-rose-200'}`
+            : 'tx-type-btn min-h-[44px] py-2.5 text-sm font-bold rounded-xl transition-all text-slate-600';
         });
         const catSelect = document.getElementById('tx-category');
         const list = state.categories[type] || [];
@@ -5451,6 +5671,14 @@
           applyUIPrefs();
           initEditModeHandlers();
           initSwipeNavigation();
+          document.addEventListener('focusin', (e) => {
+            const el = e.target;
+            if (el && el.closest && el.closest('.app-modal-body') && /INPUT|SELECT|TEXTAREA/.test(el.tagName)) {
+              setTimeout(() => {
+                try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_) {}
+              }, 260);
+            }
+          });
         } catch (e) {}
         try { initFirebase(); } catch (e) {}
         try { setTimeout(checkAutoPaymentReminder, 1200); } catch (e) {}
