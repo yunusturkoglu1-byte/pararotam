@@ -166,7 +166,20 @@
   </div>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+  <main id="app-main" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+    <!-- Compact Back Button & Page Guide Bar (shown on non-dashboard tabs) -->
+    <div id="page-back-bar" class="hidden flex items-center justify-between gap-2 mb-3">
+      <button type="button" id="btn-page-back" class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 bg-white/95 hover:bg-indigo-50 border border-indigo-100 px-3 py-1.5 rounded-xl shadow-sm transition-colors">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+        <span>Geri Dön</span>
+      </button>
+      <div class="flex items-center gap-1.5">
+        <span id="page-back-title" class="text-xs font-bold text-slate-600"></span>
+        <button type="button" id="btn-page-info" class="w-6 h-6 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-600 flex items-center justify-center transition-colors" aria-label="Sayfa rehberi" title="Bu sayfa nasıl kullanılır?">
+          <i data-lucide="info" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
     <!-- TAB 1: DASHBOARD -->
     <section id="view-dashboard" class="space-y-3 sm:space-y-4">
       <!-- LIVE CRITICAL UPCOMING PAYMENTS BAR -->
@@ -182,6 +195,7 @@
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/15 text-white/95">Canlı Ödeme Radarı</span>
+                <button type="button" data-info-key="radar" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-white/20 hover:bg-white/30 text-white inline-flex items-center justify-center transition-colors shrink-0"><i data-lucide="info" class="w-3 h-3"></i></button>
                 <span id="live-bar-subtitle" class="text-xs text-white/80 font-medium">Kontrol ediliyor...</span>
               </div>
               <p id="live-bar-headline" class="text-base sm:text-lg font-bold mt-1 leading-snug">Yaklaşan ödemelerin hesaplanıyor</p>
@@ -269,6 +283,7 @@
           <div class="flex items-center justify-between gap-2 mb-2">
             <div class="flex items-center gap-2 min-w-0">
               <h2 class="text-xs sm:text-sm font-bold text-slate-900 truncate">Gelir ve Gider</h2>
+              <button type="button" data-info-key="trend" aria-label="Bilgi" class="w-4 h-4 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-600 inline-flex items-center justify-center transition-colors shrink-0"><i data-lucide="info" class="w-2.5 h-2.5"></i></button>
               <span class="hidden sm:inline-flex items-center gap-2 text-[10px] font-semibold text-slate-500">
                 <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Gelir</span>
                 <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Gider</span>
@@ -286,7 +301,7 @@
 
         <div class="lg:col-span-2 bg-white/95 backdrop-blur rounded-xl sm:rounded-2xl p-3 sm:p-3.5 border border-slate-200/80 shadow-sm card-pop flex flex-col justify-between">
           <div class="flex items-center justify-between gap-2 mb-2">
-            <h2 class="text-xs sm:text-sm font-bold text-slate-900">Kategori Dağılımı</h2>
+            <div class="flex items-center gap-1.5"><h2 class="text-xs sm:text-sm font-bold text-slate-900">Kategori Dağılımı</h2><button type="button" data-info-key="category" aria-label="Bilgi" class="w-4 h-4 rounded-full bg-pink-50 hover:bg-pink-100 text-pink-600 inline-flex items-center justify-center transition-colors shrink-0"><i data-lucide="info" class="w-2.5 h-2.5"></i></button></div>
             <span class="text-[10px] font-semibold text-pink-600 bg-pink-50 px-2 py-0.5 rounded-full">Giderler</span>
           </div>
           <div id="category-content" class="flex items-center gap-3 min-h-[6rem] sm:min-h-[7rem]">
@@ -326,28 +341,36 @@
     </section>
 
     <!-- TAB 2: PAYMENTS & INSTALLMENTS -->
-    <section id="view-payments" class="hidden space-y-6">
-      <!-- Summary KPIs -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white/95 rounded-2xl p-4 border border-slate-200/80 shadow-sm card-pop">
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Bekleyen Toplam</span>
-          <p id="pay-kpi-pending" class="text-2xl font-extrabold text-slate-900 tabular-nums mt-1">₺0,00</p>
-          <p id="pay-kpi-pending-count" class="text-xs text-slate-500 mt-1">0 ödeme bekliyor</p>
+    <section id="view-payments" class="hidden space-y-3 sm:space-y-4">
+      <!-- Compact Summary Bars (Thin on Mobile) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
+        <div class="bg-white/95 rounded-xl px-3 py-2 sm:p-3.5 border border-slate-200/80 shadow-sm flex items-center justify-between gap-2 min-w-0">
+          <div class="min-w-0">
+            <span class="block text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wide truncate">Bekleyen</span>
+            <p id="pay-kpi-pending-count" class="text-[10px] text-slate-400 truncate">0 ödeme</p>
+          </div>
+          <p id="pay-kpi-pending" class="text-sm sm:text-lg font-extrabold text-slate-900 tabular-nums shrink-0">₺0,00</p>
         </div>
-        <div class="bg-white/95 rounded-2xl p-4 border border-amber-200/80 shadow-sm card-pop">
-          <span class="text-xs font-semibold text-amber-700 uppercase tracking-wide">7 Gün İçinde</span>
-          <p id="pay-kpi-soon" class="text-2xl font-extrabold text-amber-600 tabular-nums mt-1">₺0,00</p>
-          <p id="pay-kpi-soon-count" class="text-xs text-slate-500 mt-1">Yaklaşan ödeme</p>
+        <div class="bg-amber-50/60 rounded-xl px-3 py-2 sm:p-3.5 border border-amber-200/80 shadow-sm flex items-center justify-between gap-2 min-w-0">
+          <div class="min-w-0">
+            <span class="block text-[10px] sm:text-[11px] font-bold text-amber-700 uppercase tracking-wide truncate">7 Gün</span>
+            <p id="pay-kpi-soon-count" class="text-[10px] text-amber-600/80 truncate">Yaklaşan</p>
+          </div>
+          <p id="pay-kpi-soon" class="text-sm sm:text-lg font-extrabold text-amber-600 tabular-nums shrink-0">₺0,00</p>
         </div>
-        <div class="bg-white/95 rounded-2xl p-4 border border-rose-200/80 shadow-sm card-pop">
-          <span class="text-xs font-semibold text-rose-600 uppercase tracking-wide">Gecikmiş</span>
-          <p id="pay-kpi-overdue" class="text-2xl font-extrabold text-rose-600 tabular-nums mt-1">₺0,00</p>
-          <p id="pay-kpi-overdue-count" class="text-xs text-slate-500 mt-1">0 gecikmiş ödeme</p>
+        <div class="bg-rose-50/60 rounded-xl px-3 py-2 sm:p-3.5 border border-rose-200/80 shadow-sm flex items-center justify-between gap-2 min-w-0">
+          <div class="min-w-0">
+            <span class="block text-[10px] sm:text-[11px] font-bold text-rose-600 uppercase tracking-wide truncate">Gecikmiş</span>
+            <p id="pay-kpi-overdue-count" class="text-[10px] text-rose-500/80 truncate">0 gecikmiş</p>
+          </div>
+          <p id="pay-kpi-overdue" class="text-sm sm:text-lg font-extrabold text-rose-600 tabular-nums shrink-0">₺0,00</p>
         </div>
-        <div class="bg-white/95 rounded-2xl p-4 border border-emerald-200/80 shadow-sm card-pop">
-          <span class="text-xs font-semibold text-emerald-700 uppercase tracking-wide">Ödenen</span>
-          <p id="pay-kpi-paid" class="text-2xl font-extrabold text-emerald-600 tabular-nums mt-1">₺0,00</p>
-          <p id="pay-kpi-paid-count" class="text-xs text-slate-500 mt-1">0 tamamlandı</p>
+        <div class="bg-emerald-50/60 rounded-xl px-3 py-2 sm:p-3.5 border border-emerald-200/80 shadow-sm flex items-center justify-between gap-2 min-w-0">
+          <div class="min-w-0">
+            <span class="block text-[10px] sm:text-[11px] font-bold text-emerald-700 uppercase tracking-wide truncate">Ödenen</span>
+            <p id="pay-kpi-paid-count" class="text-[10px] text-emerald-600/80 truncate">0 bitti</p>
+          </div>
+          <p id="pay-kpi-paid" class="text-sm sm:text-lg font-extrabold text-emerald-600 tabular-nums shrink-0">₺0,00</p>
         </div>
       </div>
 
@@ -624,7 +647,7 @@
               <i data-lucide="shield-check" class="w-5 h-5"></i>
             </div>
             <div>
-              <h2 class="text-base font-bold text-slate-900">Uygulama Şifresi ve Güvenlik Paneli</h2>
+              <div class="flex items-center gap-1.5"><h2 class="text-base font-bold text-slate-900">Uygulama Şifresi ve Güvenlik Paneli</h2><button type="button" data-info-key="security" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 inline-flex items-center justify-center transition-colors shrink-0"><i data-lucide="info" class="w-3 h-3"></i></button></div>
               <p id="security-status-text" class="text-xs sm:text-sm text-slate-500 mt-0.5">Uygulama kilidi kapalı. İstersen girişe şifre koyabilirsin.</p>
             </div>
           </div>
@@ -1237,7 +1260,14 @@
     (function () {
       const STORAGE_KEY = 'pararotam_muhasebe_v1';
       const LEGACY_STORAGE_KEY = 'hesabim_muhasebe_v2';
-      const TODAY_ISO = '2026-12-21';
+      function getTodayISO() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+      let TODAY_ISO = getTodayISO();
 
       const MONTHS_TR = [
         'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
@@ -1377,8 +1407,8 @@
       // App State
       let state = {
         activeTab: 'dashboard',
-        year: 2026,
-        month: 11,
+        year: new Date().getFullYear(),
+        month: new Date().getMonth(),
         transactions: [],
         payments: [],
         debts: [],
@@ -1731,6 +1761,7 @@
       }
 
       function daysUntil(isoDate) {
+        TODAY_ISO = getTodayISO();
         const today = new Date(TODAY_ISO + 'T00:00:00');
         const target = new Date(isoDate + 'T00:00:00');
         return Math.round((target - today) / (1000 * 60 * 60 * 24));
@@ -1848,6 +1879,20 @@
             : 'nav-btn relative w-full py-2.5 sm:py-3 px-1.5 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-slate-600 hover:bg-white/70 hover:text-slate-900';
         });
         document.getElementById('month-bar').classList.toggle('hidden', state.activeTab === 'settings' || state.activeTab === 'payments' || state.activeTab === 'debts');
+        const backBar = document.getElementById('page-back-bar');
+        const backTitle = document.getElementById('page-back-title');
+        const pageInfoBtn = document.getElementById('btn-page-info');
+        const tabLabels = {
+          dashboard: 'Özet',
+          payments: 'Ödemelerim',
+          debts: 'Borç-Alacak',
+          transactions: 'İşlemler',
+          budgets: 'Bütçe',
+          settings: 'Ayarlar'
+        };
+        if (backBar) backBar.classList.toggle('hidden', state.activeTab === 'dashboard');
+        if (backTitle) backTitle.textContent = tabLabels[state.activeTab] || '';
+        if (pageInfoBtn) pageInfoBtn.setAttribute('data-info-key', state.activeTab);
         updateNavBadge();
       }
 
@@ -3564,9 +3609,173 @@
         document.getElementById('app-lock-screen').classList.remove('hidden');
       }
 
+      const TAB_ORDER = ['dashboard', 'payments', 'debts', 'transactions', 'budgets', 'settings'];
+      let tabHistory = [];
+
+      const INFO_GUIDES = {
+        radar: {
+          title: 'Canlı Ödeme Radarı',
+          body: 'Yaklaşan ve gecikmiş tüm ödemelerinizi cihazınızın güncel tarihine göre canlı olarak takip eder.',
+          tips: [
+            'Kartları yana kaydırarak tüm yaklaşan ödemeleri görebilirsiniz.',
+            'Beyaz "Öde" butonuna basarak ödemeyi tek tıkla tamamlayabilirsiniz.',
+            'Kalan gün sayısı her gün otomatik güncellenir.'
+          ]
+        },
+        trend: {
+          title: 'Gelir ve Gider Grafiği',
+          body: 'Son 6 aylık gelir ve gider dengenizi tek bakışta karşılaştırmanızı sağlar.',
+          tips: [
+            'Sağ üstteki Çubuk / Çizgi anahtarı ile grafik görünümünü değiştirebilirsiniz.',
+            'Göz ikonu (gizlilik modu) aktifken tutarlar otomatik maskelenir.'
+          ]
+        },
+        category: {
+          title: 'Kategori Dağılımı',
+          body: 'Seçili aydaki giderlerinizin hangi kategorilerde yoğunlaştığını gösterir.',
+          tips: [
+            'Grafik dilimine veya sağdaki kategori adına tıklayarak o kategorinin işlemlerine gidebilirsiniz.',
+            'Halkanın ortasında aylık toplam gideriniz görünür.'
+          ]
+        },
+        payments: {
+          title: 'Ödemelerim ve Taksitler',
+          body: 'Kredi taksiti, fatura, abonelik, kira ve sigorta gibi planlı ödemelerinizi yönetir.',
+          tips: [
+            'Tüm geri sayımlar cihazınızın güncel tarihine göre otomatik hesaplanır.',
+            'Ödeme tamamlandığında dilerseniz otomatik gider olarak İşlemler tablosuna işlenir.',
+            'Sağ üstten CSV olarak dışa aktarabilirsiniz.'
+          ]
+        },
+        debts: {
+          title: 'Borç-Alacak Takibi',
+          body: 'Kişilere verdiğiniz borçları (Alacağım) ve aldığınız borçları (Borcum) düzenli tutar.',
+          tips: [
+            'Gruplu görünümde kişi bazlı toplam bakiyeyi görebilir, üzerine tıklayıp detay açabilirsiniz.',
+            'Kısmi ödeme ekleyebilir veya özeti panoya kopyalayabilirsiniz.'
+          ]
+        },
+        transactions: {
+          title: 'İşlemler',
+          body: 'Tüm gelir ve gider hareketlerinizin detaylı defteridir.',
+          tips: [
+            'Tür, dönem ve kategori filtreleriyle istediğiniz kaydı hızlıca bulabilirsiniz.',
+            'Üstteki CSV İndir butonuyla tüm hareketlerinizi dışa aktarabilirsiniz.'
+          ]
+        },
+        budgets: {
+          title: 'Aylık Bütçe Limitleri',
+          body: 'Her gider kategorisi için aylık harcama hedefi belirlemenizi sağlar.',
+          tips: [
+            'Limitinize yaklaştıkça ilerleme çubuğu renk değiştirerek uyarı verir.',
+            'Bütçe tablosunu CSV olarak indirebilirsiniz.'
+          ]
+        },
+        security: {
+          title: 'Uygulama Şifresi ve Güvenlik',
+          body: 'ParaRotam verilerinizi hem telefonda hem bilgisayarda şifreyle korur.',
+          tips: [
+            'Belirlediğiniz şifre Firebase ile tüm cihazlarınızda eşitlenir.',
+            '30 sn – 5 dk arası otomatik kilitleme ve arka planda anında kilitleme desteklenir.'
+          ]
+        },
+        settings: {
+          title: 'Ayarlar ve Yedekleme',
+          body: 'Bulut eşitleme, bildirimler, uygulama şifresi ve dışa aktarma işlemlerinin tamamı buradadır.',
+          tips: [
+            'Tüm Raporu Excel İndir ile 6 ayrı sekmeli (.xlsx) rapor alabilirsiniz.',
+            'Düzenli JSON yedek alarak verilerinizi ekstra güvenceye alabilirsiniz.'
+          ]
+        }
+      };
+
+      function openInfoGuide(key) {
+        const info = INFO_GUIDES[key];
+        if (!info) return;
+        document.getElementById('info-guide-title').textContent = info.title;
+        document.getElementById('info-guide-body').textContent = info.body;
+        document.getElementById('info-guide-tips').innerHTML = info.tips
+          .map(t => `<li class="flex items-start gap-2"><span class="text-indigo-500 font-bold">•</span><span>${escapeHtml(t)}</span></li>`)
+          .join('');
+        document.getElementById('info-guide-modal').classList.remove('hidden');
+        renderIcons();
+      }
+
+      function closeInfoGuide() {
+        document.getElementById('info-guide-modal').classList.add('hidden');
+      }
+
+      function scrollToTopInstant() {
+        try {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        } catch (e) {
+          window.scrollTo(0, 0);
+        }
+        if (document.documentElement) document.documentElement.scrollTop = 0;
+        if (document.body) document.body.scrollTop = 0;
+      }
+
+      function navigateToTab(nextTab, pushHist = true) {
+        if (!TAB_ORDER.includes(nextTab) || nextTab === state.activeTab) return;
+        if (pushHist) {
+          tabHistory.push(state.activeTab);
+          if (tabHistory.length > 20) tabHistory.shift();
+        }
+        state.activeTab = nextTab;
+        renderAll();
+        scrollToTopInstant();
+      }
+
+      function initLiveDateWatcher() {
+        let lastKnownDate = getTodayISO();
+        const checkDateChange = () => {
+          const nowISO = getTodayISO();
+          if (nowISO !== lastKnownDate) {
+            lastKnownDate = nowISO;
+            TODAY_ISO = nowISO;
+            renderAll();
+            try { checkAutoPaymentReminder(); } catch (e) {}
+          }
+        };
+        setInterval(checkDateChange, 60000);
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            checkDateChange();
+            scrollToTopInstant();
+          }
+        });
+      }
+
+      function initSwipeNavigation() {
+        const mainEl = document.getElementById('app-main');
+        if (!mainEl) return;
+        let sx = 0, sy = 0, ignore = false;
+        mainEl.addEventListener('touchstart', e => {
+          if (e.touches.length !== 1) { ignore = true; return; }
+          const t = e.target;
+          ignore = Boolean(t.closest('#live-payments-pills, .nav-scroll, .overflow-x-auto, input, select, textarea, canvas, [data-trend-mode]'));
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+        }, { passive: true });
+        mainEl.addEventListener('touchend', e => {
+          if (ignore || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - sx;
+          const dy = e.changedTouches[0].clientY - sy;
+          if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.9) {
+            const idx = TAB_ORDER.indexOf(state.activeTab);
+            if (dx < 0 && idx < TAB_ORDER.length - 1) {
+              navigateToTab(TAB_ORDER[idx + 1], true);
+            } else if (dx > 0 && idx > 0) {
+              navigateToTab(TAB_ORDER[idx - 1], true);
+            }
+          }
+        }, { passive: true });
+      }
+
       function hideLockScreen() {
         lastUserActivityAt = Date.now();
         document.getElementById('app-lock-screen').classList.add('hidden');
+        scrollToTopInstant();
       }
 
       function initAutoLockWatchers() {
@@ -3659,7 +3868,7 @@
       function checkAutoPaymentReminder() {
         const p = state.notifPrefs || {};
         if (!p.enabled) return;
-        const today = new Date().toISOString().slice(0, 10);
+        const today = getTodayISO();
         if (p.lastFiredDate === today) return;
 
         // Custom date reminder
@@ -3778,8 +3987,7 @@
       function bindEvents() {
         document.querySelectorAll('.nav-btn').forEach(btn => {
           btn.addEventListener('click', () => {
-            state.activeTab = btn.dataset.tab;
-            renderAll();
+            navigateToTab(btn.dataset.tab, true);
           });
         });
 
@@ -4543,8 +4751,31 @@
         try { updateNotifModalUI(); } catch (e) {}
         try { renderAll(); } catch (e) {}
         try {
+          if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+          scrollToTopInstant();
+          window.addEventListener('pageshow', () => scrollToTopInstant());
+
+          document.addEventListener('click', e => {
+            const infoBtn = e.target.closest('[data-info-key]');
+            if (infoBtn) {
+              e.stopPropagation();
+              openInfoGuide(infoBtn.getAttribute('data-info-key'));
+            }
+          });
+          document.getElementById('btn-close-info-modal').addEventListener('click', closeInfoGuide);
+          document.getElementById('btn-ok-info-modal').addEventListener('click', closeInfoGuide);
+          document.getElementById('info-guide-modal').addEventListener('click', e => {
+            if (e.target.id === 'info-guide-modal') closeInfoGuide();
+          });
+          document.getElementById('btn-page-back').addEventListener('click', () => {
+            const prev = tabHistory.pop();
+            navigateToTab(prev && prev !== state.activeTab ? prev : 'dashboard', false);
+          });
+
           if (state.appLock && state.appLock.enabled && state.appLock.pinHash) showLockScreen();
           initAutoLockWatchers();
+          initLiveDateWatcher();
+          initSwipeNavigation();
         } catch (e) {}
         try { initFirebase(); } catch (e) {}
         try { setTimeout(checkAutoPaymentReminder, 1200); } catch (e) {}
@@ -4556,5 +4787,25 @@
       }
     })();
   </script>
+  <!-- Info Guide Pop-up Modal -->
+  <div id="info-guide-modal" class="hidden fixed inset-0 z-[90] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-slate-200/80 p-5 space-y-3 animate-[fadeIn_0.18s_ease-out]">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+            <i data-lucide="info" class="w-5 h-5"></i>
+          </span>
+          <h3 id="info-guide-title" class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">Kullanım Rehberi</h3>
+        </div>
+        <button type="button" id="btn-close-info-modal" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p id="info-guide-body" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+      <ul id="info-guide-tips" class="space-y-1.5 text-xs text-slate-600 bg-slate-50 rounded-2xl p-3 border border-slate-100"></ul>
+      <button type="button" id="btn-ok-info-modal" class="w-full py-2.5 rounded-xl hero-gradient hover:opacity-95 text-white text-sm font-bold shadow-sm transition-all">Anladım</button>
+    </div>
+  </div>
+
 </body>
 </html>
